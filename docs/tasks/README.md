@@ -2,20 +2,53 @@
 
 <!-- 재개 지점입니다. 세션 시작 시 이 파일과 진행 중 TASK 파일만 읽습니다. 짧게 유지합니다. -->
 
-진행 방식: 미정 · 진행 중: 없음
+진행 방식: 미션 · Claude 구현 · 진행 중: 없음 (다음: TASK-001 계획)
 
 ## 요구사항
 
 <!-- 미션 원문의 필수·선택·보너스·제약. 사용자 테스트로 확인된 것만 체크하고 TASK를 붙입니다. -->
 
-- [ ] REQ-001 <요구사항 한 줄> (원문 N절) — TASK-
+- [ ] REQ-001 REPL: `mini-git>` 반복 입력, exit/quit 종료 (2절) — TASK-001
+- [ ] REQ-002 CLI 규칙: 대소문자 무시, 따옴표 인자, `--author=`/`--sort-by=` 형식, 표준 에러 문구 (4절) — TASK-001
+- [ ] REQ-003 커밋 그래프: hash/message/author/timestamp/parents, 0개 이상 부모, DAG, hash 조회용 dict, hash 유일 (4절) — TASK-001
+- [ ] REQ-004 INIT: main 브랜치·HEAD·author 설정 (4절) — TASK-001
+- [ ] REQ-005 BRANCH / SWITCH (4절) — TASK-001
+- [ ] REQ-006 COMMIT: HEAD를 부모로 새 커밋, 역색인 갱신 (4절) — TASK-001, 인덱스 갱신은 TASK-004
+- [ ] REQ-007 LOG: 부모가 자식보다 먼저(위상 정렬) (4절) — TASK-002
+- [ ] REQ-008 ANCESTORS: 도달 가능한 모든 조상 (4절) — TASK-002
+- [ ] REQ-009 PATH: 무방향 최단 경로, 동률이면 `hash1->hash2->...` 사전순 최소, 없으면 `No path` (4절) — TASK-003
+- [ ] REQ-010 역색인 2종(keyword, author) + `SEARCH <keyword>` / `SEARCH --author=<name>` (4절) — TASK-004
+- [ ] REQ-011 정렬 직접 구현(`sorted()`·`list.sort()` 금지) + `LOG --sort-by=date|author` (4·7절) — TASK-005
+- [ ] REQ-012 제약: 그래프 라이브러리 금지, 알고리즘 로직 분리, docstring, Python 3.10 이상 (6·7절) — 전 TASK
+- [ ] REQ-013 제출물: 엔트리 포인트 `main.py` + `README.md` (2절) — 전 TASK
+- [ ] BONUS-1 `merge <branch_name>`: 부모 2개인 merge commit (5절) — TASK-006
+- [ ] BONUS-2 `diff <file1> <file2>`: 줄 단위 추가/삭제/공통 (5절) — TASK-007
+- [ ] BONUS-3 정렬 알고리즘 2개 이상 + 입력 크기별 실행 시간 비교 (5절) — TASK-008
 
 ## TASK
 
 | TASK | 목표 | 상태 |
 | --- | --- | --- |
-| [TASK-001](/docs/tasks/TASK-001.md) | <한 줄> | 계획 / 진행 / 테스트 대기 / 완료 |
+| TASK-001 | REPL·파서 + INIT/BRANCH/SWITCH/COMMIT, Commit·Repository, hash 생성 (`main.py`, `repository.py`) | 계획 전 |
+| TASK-002 | LOG(Kahn 위상 정렬) + ANCESTORS(BFS) (`graph.py`) | 계획 전 |
+| TASK-003 | PATH: 무방향 BFS + 사전순 최소 경로 (`graph.py`) | 계획 전 |
+| TASK-004 | 역색인 + SEARCH keyword / --author, COMMIT 시 갱신 (`index.py`) | 계획 전 |
+| TASK-005 | 안정 병합 정렬 직접 구현 + LOG --sort-by (`sorting.py`) | 계획 전 |
+| TASK-006 | (보너스) MERGE: 두 HEAD를 부모로 (`repository.py`) | 계획 전 |
+| TASK-007 | (보너스) DIFF: LCS 줄 비교 (`diff.py`) | 계획 전 |
+| TASK-008 | (보너스) 정렬 2종 이상 실행 시간 비교 (`sorting.py`, 실행 방식은 TASK 계획 때 결정) | 계획 전 |
+
+TASK 파일은 각 TASK 계획 승인 후 `docs/tasks/TASK-NNN.md`로 만듭니다. 학습 파일은 TASK마다 `docs/study-note.md`를 보완합니다.
 
 ## 메모
 
-- 원문 모호함·열린 문제·커밋 보류만 짧게
+원문 모호함은 아래 기본값으로 정했습니다. 바꾸고 싶으면 해당 TASK 계획 때 알려 주세요.
+
+- timestamp: 실제 시각 `YYYY-MM-DD HH:MM:SS`. 정렬 동률은 생성 순서 유지(안정 정렬)
+- LOG: 저장소 전체 커밋 대상(예시처럼 다른 브랜치 커밋도 출력). 서로 독립인 커밋은 생성 순서. `[branch]`는 커밋 생성 당시 브랜치
+- hash: sha1 앞 6자리, 중복이면 카운터를 올려 다시 생성. 비교는 6자리 전체 일치만(접두어 검색 없음)
+- 빈 HEAD(첫 커밋 전)에서 BRANCH 허용 → 그 브랜치의 첫 COMMIT은 부모 0개인 루트 (`No path` 시연 가능)
+- SEARCH: 메시지를 공백 split + lower한 토큰과 정확 일치(부분 문자열 아님). 여러 단어는 AND. author도 lower로 정규화
+- ANCESTORS: 자기 자신 제외, 가까운 순(BFS)
+- INIT 전 명령은 `Not initialized`, INIT 두 번째는 `Already initialized`
+- 실행: 기본 `python3`는 3.9.6이라 `python3.12 main.py`로 실행(미션은 3.10 이상)

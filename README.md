@@ -1,6 +1,29 @@
-<!-- harness:placeholder — 시작 단계에서 프로젝트 README로 교체합니다 -->
-# 프로젝트 이름
+# Mini Git
 
-이 README는 미션·프로젝트 시작 단계에서 작성됩니다.
+커밋 그래프(DAG), 브랜치, 위상 정렬 로그, 최단 경로, 역색인 검색, 직접 구현한 정렬을 지원하는 CLI 기반 Mini Git입니다.
 
-작업 방식: [docs/HARNESS.md](/docs/HARNESS.md)
+## 구조
+
+```text
+.
+├── main.py          # REPL 진입점 (예정)
+├── repository.py    # 커밋·브랜치·HEAD (예정)
+├── graph.py         # 위상 정렬·BFS·최단 경로 (예정)
+├── index.py         # 역색인 (예정)
+├── sorting.py       # 직접 구현한 정렬 (예정)
+├── diff.py          # 보너스: 줄 단위 비교 (예정)
+└── docs/
+```
+
+## 실행
+
+Python 3.10 이상, 외부 의존성 없음. 저장소 루트에서 실행합니다.
+
+```bash
+# [PC] 저장소 루트 — REPL 시작 (기본 python3가 3.9라면 python3.12 사용)
+python3.12 main.py
+```
+
+## 기능과 사용법
+
+<!-- 기능이 구현되는 TASK마다 명령·기능·출력 표를 채웁니다. -->
