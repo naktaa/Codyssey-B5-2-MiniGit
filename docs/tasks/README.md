@@ -2,7 +2,7 @@
 
 <!-- 재개 지점입니다. 세션 시작 시 이 파일과 진행 중 TASK 파일만 읽습니다. 짧게 유지합니다. -->
 
-진행 방식: 미션 · Claude 구현 · 진행 중: 없음 (다음: TASK-001 계획)
+진행 방식: 미션 · Claude 구현 · 진행 중: TASK-001 테스트 대기 (다음: 사용자 기능 테스트)
 
 ## 요구사항
 
@@ -29,7 +29,7 @@
 
 | TASK | 목표 | 상태 |
 | --- | --- | --- |
-| TASK-001 | REPL·파서 + INIT/BRANCH/SWITCH/COMMIT, Commit·Repository, hash 생성 (`main.py`, `repository.py`) | 계획 전 |
+| TASK-001 | REPL·파서 + INIT/BRANCH/SWITCH/COMMIT, Commit·Repository, hash 생성 (`main.py`, `repository.py`) | 테스트 대기 |
 | TASK-002 | LOG(Kahn 위상 정렬) + ANCESTORS(BFS) (`graph.py`) | 계획 전 |
 | TASK-003 | PATH: 무방향 BFS + 사전순 최소 경로 (`graph.py`) | 계획 전 |
 | TASK-004 | 역색인 + SEARCH keyword / --author, COMMIT 시 갱신 (`index.py`) | 계획 전 |
