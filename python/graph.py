@@ -1,4 +1,4 @@
-"""커밋 그래프 탐색 알고리즘: 위상 정렬(LOG), 조상 탐색(ANCESTORS).
+"""커밋 그래프 탐색 알고리즘: 위상 정렬(LOG), 조상 탐색(ANCESTORS), 최단 경로(PATH).
 
 cpp-practice/Graph.cpp(사용자 직접 구현)를 Python으로 포팅한 것이다.
 그래프 라이브러리 없이 dict·list·set·deque만 쓴다.
@@ -69,5 +69,62 @@ def ancestors(commits: dict[str, Commit], start: str) -> list[str]:
             visited.add(parent)
             result.append(parent)
             queue.append(parent)
+
+    return result
+
+
+def shortest_path(commits: dict[str, Commit], start: str, goal: str) -> list[str]:
+    """부모-자식 연결을 무방향으로 본 start → goal 최단 경로를 hash 목록으로 돌려준다.
+
+    최단 경로가 여러 개면 사전순으로 가장 작은 경로. start == goal이면 [start], 경로가 없으면 빈 목록.
+    1) goal에서 BFS로 모든 커밋의 "goal까지 거리"를 구한다.
+    2) start부터 한 칸씩, 거리가 1 작은 이웃 중 hash가 가장 작은 것으로 간다.
+    정렬 없이 최솟값만 고르므로 O(V+E). hash 길이가 모두 같아(6자리) 칸마다 작은 것을 고르면
+    "h1->h2->..." 문자열 전체도 사전순 최소가 된다.
+    """
+    result: list[str] = []
+    dist: dict[str, int] = {}
+    edges: defaultdict[str, list[str]] = defaultdict(list)
+
+    # 무방향: 연결 한 쌍마다 양쪽에 넣는다(LOG의 edges는 부모 → 자식 한쪽만).
+    for h, commit in commits.items():
+        for parent in commit.parents:
+            edges[parent].append(h)
+            edges[h].append(parent)
+
+    # 1) goal에서 BFS. dist에 있으면 방문한 커밋이라 visited를 따로 두지 않는다.
+    queue: deque[str] = deque([goal])
+    dist[goal] = 0
+
+    while queue:
+        now = queue.popleft()
+
+        for nxt in edges[now]:
+            if nxt in dist:
+                continue
+            dist[nxt] = dist[now] + 1
+            queue.append(nxt)
+
+    # goal에서 퍼진 BFS가 start에 닿지 않았으면 연결이 없다(No path).
+    if start not in dist:
+        return result
+
+    # 2) start부터 전진. 거리가 매번 1씩 줄어 되돌아갈 수 없으므로 visited가 필요 없다.
+    now = start
+    result.append(now)
+
+    while now != goal:
+        best = ""  # "" = 아직 후보 없음
+
+        for nxt in edges[now]:
+            # 거리가 1 작은 이웃만 최단 경로 위에 있다
+            if dist[nxt] != dist[now] - 1:
+                continue
+            # ""는 어떤 문자열보다 작아서 비교 전에 먼저 채운다
+            if best == "" or nxt < best:
+                best = nxt
+
+        now = best
+        result.append(now)
 
     return result

@@ -2,7 +2,7 @@
 
 import shlex
 
-from graph import ancestors, topological_order
+from graph import ancestors, shortest_path, topological_order
 from repository import MiniGitError, Repository
 
 
@@ -79,6 +79,20 @@ def execute(repo: Repository, tokens: list[str]) -> str:
             lines.append(f"- {h}: {repo.commits[h].message}")
 
         return "\n".join(lines)
+
+    if command == "path":
+        if len(args) != 2:
+            raise MiniGitError("Invalid args")
+
+        # 두 hash 모두 확인(INIT 전이면 Not initialized, 없으면 Unknown commit)
+        start = repo.get_commit(args[0])
+        goal = repo.get_commit(args[1])
+        found = shortest_path(repo.commits, start.hash, goal.hash)
+
+        if not found:
+            return "No path"
+
+        return "Path: " + " -> ".join(found)
 
     raise MiniGitError(f"Unknown command: {tokens[0]}")
 

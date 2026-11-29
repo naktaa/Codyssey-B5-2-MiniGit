@@ -7,7 +7,7 @@
 ## 실행
 
 ```bash
-python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002는 demo2.py)
+python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002는 demo2.py, TASK-003은 demo3.py)
 python3.12 scripts/demo1.py --auto                        # 끝까지 자동
 python3.12 scripts/demo1.py --auto | tee build/demo.log   # 한 줄 로그로 저장
 ```
@@ -125,7 +125,8 @@ hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main 
 | 종료(`exit`·`quit`·Ctrl-D) | 명령 결과를 보여 주는 시연이 아님. 직접 입력해 확인 |
 | hash 유일, 부모 2개(merge) | hash 유일은 구현 때 단위 확인, merge는 보너스 TASK-006 |
 | LOG·ANCESTORS | TASK-002 시연 [demo2.py](/scripts/demo2.py)에서 확인 (아래 절) |
-| PATH·SEARCH·정렬·보너스 | 구현 전 (TASK-003~008) |
+| PATH | TASK-003 시연 [demo3.py](/scripts/demo3.py)에서 확인 (아래 절) |
+| SEARCH·정렬·보너스 | 구현 전 (TASK-004~008) |
 
 TASK가 끝날 때마다 `scripts/demoN.py`(N = TASK 번호)를 같은 형식으로 새로 만들고 이 문서에 그 TASK 절을 더합니다. 시연에는 그 TASK 완료 기준의 정상 동작과 에러 문구를 빠짐없이 넣고(종료 제외), 입력하는 명령은 모두 단계로 보여 줍니다.
 
@@ -200,3 +201,58 @@ c1 ─┬─ c2 (feature)
 | LOG 판정 `log_out` | [L43-57](/scripts/demo2.py#L43) |
 | 시나리오 목록(INVALID 포함) | [L60-95](/scripts/demo2.py#L60) |
 | hash 자리표시 → 실제 hash, 단계 실행 | [L109-128](/scripts/demo2.py#L109), [L277-278](/scripts/demo2.py#L277) |
+
+## TASK-003 시연 (demo3.py)
+
+```bash
+python3.12 scripts/demo3.py            # 엔터로 한 단계씩
+python3.12 scripts/demo3.py --auto     # 끝까지 자동
+```
+
+[demo3.py](/scripts/demo3.py)는 demo2.py와 화면·색·조작·로그 형식, `{c1}` hash 자리표시가 같습니다. 바뀐 것은 시나리오뿐입니다. 시나리오 3개에 단계 24개이고, [TASK-003](/docs/tasks/TASK-003.md) 완료 기준 2~5를 모두 덮습니다. PATH 출력은 한 줄이라 화면 높이는 29줄로 고정입니다.
+
+시나리오 1은 demo2와 같은 그래프에서 분기를 건너는 경로를 봅니다.
+
+```text
+c1 ─┬─ c2 (feature)
+    └─ c3 ── c4 (main)
+```
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 001-008 | `init` → `commit` → `branch feature` → `switch feature` → `commit` → `switch main` → `commit` ×2 | demo2와 같은 그래프(c1~c4) |
+| 009 | `path {c2} {c4}` | 무방향: 부모 c1로 올라갔다 c3, c4로 내려감 → `Path: c2 -> c1 -> c3 -> c4` |
+| 010 | `path {c4} {c2}` | 반대 방향도 같은 길을 거꾸로 |
+| 011 | `path {c1} {c3}` | 직접 연결은 한 칸 |
+| 012 | `PATH {c1} {c1}` | 같은 커밋 → `Path: c1`, 명령어 대소문자 무시 |
+
+시나리오 2(No path)는 첫 커밋 전에 만든 브랜치로 서로 연결되지 않은 루트 2개를 만듭니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 013-014 | `init "Alice"` → `branch other` | HEAD가 비어 있는 브랜치 |
+| 015 | `commit "Main root"` | main 루트 c1 |
+| 016-017 | `switch other` → `commit "Other root"` | 부모 없는 두 번째 루트 c2 |
+| 018 | `path {c1} {c2}` | `No path` |
+
+시나리오 3(에러 문구)은 빈 저장소에서 시작합니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 019 | `path a1b2c3 d4e5f6` | INIT 전 → `Not initialized` |
+| 020-021 | `init "Alice"` → `commit "Initial commit"` | 루트 c1 |
+| 022-023 | `path {c1}`, `path {c1} {c1} {c1}` | 인자가 2개가 아니면 `Invalid args` |
+| 024 | `path {c1} zzzzzz` | `Unknown commit: zzzzzz` |
+
+| 미션 원문 | 보여 주는 것 | TASK |
+| --- | --- | --- |
+| 4절 PATH — REQ-009 | 무방향 최단 경로, 경로가 없으면 `No path` | 009-012, 018 |
+| 4절 CLI 공통 규칙 — REQ-002 | 대소문자 무시, 표준 에러 문구(`Not initialized`, `Invalid args`, `Unknown commit: <hash>`) | 012, 019-024 |
+| 8절 결과 예시 | `Path: a1b2c3 -> g7h8i9` 형식 | 009-012 |
+
+넣지 않은 것: 최단 경로가 여러 개인 동률(사전순 최소)은 merge 커밋이 있어야 생깁니다. 지금 명령으로 만드는 그래프는 트리라 최단 경로가 하나뿐이어서, 동률은 C++ 확인 케이스(`cpp-practice/graph_test.cpp`의 다이아몬드·짧은 길이 우선)와 Python 단위 확인으로 봤습니다. 시연은 보너스 TASK-006(MERGE)에서 더합니다.
+
+| 내용 | 코드 |
+| --- | --- |
+| 시나리오 목록(INVALID 포함) | [L43-82](/scripts/demo3.py#L43) |
+| hash 자리표시 → 실제 hash, 단계 실행 | [L96-115](/scripts/demo3.py#L96), [L265-272](/scripts/demo3.py#L265) |
