@@ -26,8 +26,10 @@ TTY = sys.stdout.isatty()
 def commit_out(branch, msg):
     """COMMIT 출력 `[branch xxxxxx] msg`. hash는 시각에 따라 달라서 6자리 16진수로 판정한다."""
     pattern = re.compile(r"\[%s [0-9a-f]{6}\] %s" % (re.escape(branch), re.escape(msg)))
+
     f = lambda out: pattern.fullmatch(out) is not None
     f.desc = "[%s xxxxxx] %s (xxxxxx = 6자리 hash)" % (branch, msg)
+
     return f
 
 
@@ -46,6 +48,7 @@ SCENARIOS = [
         ('commit "Add login"', "따옴표 안 공백은 한 인자. 부모는 직전 HEAD(Initial commit)", commit_out("feature", "Add login")),
     ]),
 ]
+
 COLOR = TTY and "NO_COLOR" not in os.environ  # 터미널일 때만 색을 입힌다 (파이프·로그에는 색 코드가 섞이지 않음)
 CLEAR = "\033[2J\033[H"
 RULE = "─" * 72
@@ -66,7 +69,9 @@ def run(repo, cmd, expected):
         out = execute(repo, tokens) if tokens else ""
     except MiniGitError as e:
         out = str(e)
+
     ok = expected(out) if callable(expected) else out == expected
+
     return out, ok, getattr(expected, "desc", expected)
 
 
@@ -112,6 +117,7 @@ def state_lines(repo, before=None):
     widths = [max(width(h), width(v)) for h, v in zip(header, values)]
     old_values = before["values"] if before else values
     cells = [mark(pad(v, w), v != old) for v, w, old in zip(values, widths, old_values)]
+
     lines = ["| " + " | ".join(pad(h, w) for h, w in zip(header, widths)) + " |",
              "|" + "|".join("-" * (w + 2) for w in widths) + "|",
              "| " + " | ".join(cells) + " |",
@@ -121,6 +127,7 @@ def state_lines(repo, before=None):
     old_branches = before["branches"] if before else repo.branches
     moved = before is not None and before["current"] != repo.current_branch
     shown = list(repo.branches.items())[:LIST_MAX]
+
     for name, h in shown:
         is_new = name not in old_branches
         name_cell = mark(pad(name, 8), is_new)
@@ -133,16 +140,19 @@ def state_lines(repo, before=None):
     lines.append("  %s %s %s %s" % (pad("hash", 6), pad("부모", 6), pad("브랜치", 8), "메시지"))
     commits = list(repo.commits.values())
     old_hashes = before["hashes"] if before else set(repo.commits)
+
     for c in commits[-LIST_MAX:]:
         row = "%s %s %s %s" % (pad(c.hash, 6), pad(",".join(c.parents) or "-", 6), pad(c.branch, 8), c.message)
         lines.append("  " + mark(row, c.hash not in old_hashes))
     lines += [""] * (LIST_MAX - len(commits[-LIST_MAX:]))
+
     if len(commits) > LIST_MAX:
         hidden = len(commits) - LIST_MAX
         old_hidden = max(0, len(old_hashes) - LIST_MAX)
         lines.append("  " + mark("… 앞의 %d개 생략" % hidden, hidden != old_hidden))
     else:
         lines.append("")
+
     return lines
 
 
@@ -150,17 +160,20 @@ def render(task, no, repo, result, new_scen, before):
     """한 화면: TASK와 명령 → 출력 칸(높이 고정) → 저장소 상태.
     result가 None이면 실행 전 화면이라 바뀐 부분 표시가 없다."""
     scen, cmd, note, _ = task
+
     print(CLEAR, end="")
     print("[%s]%s" % (scen, "  빈 저장소에서 시작" if new_scen else ""))
     print("TASK-%03d  %s" % (no, note))
     print("  mini-git> %s" % paint(cmd, PINK))
 
     lines = []
+
     if result is not None:
         out, ok, desc = result
         lines = ["  " + line for line in (out.splitlines() or [""])]
         if not ok:  # 기대와 다를 때만 표시
             lines.append(paint("  ✗ 기대: %s" % str(desc).replace("\n", " / "), PINK))
+
     height = 4  # INIT 출력 3줄 + 실패 표시 1줄
     for line in (lines + [""] * height)[:max(height, len(lines))]:
         print(line)
@@ -175,7 +188,9 @@ def log_line(no, task, result):
     """터미널이 아닐 때(파일 로그) 한 줄 기록."""
     scen, cmd, _, _ = task
     out, ok, desc = result
+
     print("%s TASK-%03d [%s] %s → %s" % ("✓" if ok else "✗", no, scen, cmd, out.replace("\n", " / ")))
+
     if not ok:
         print("    기대: %s" % str(desc).replace("\n", " / "))
 
@@ -187,6 +202,7 @@ def wait(auto):
     if auto:
         time.sleep(0.5)
         return True
+
     try:
         return input().strip().lower() == "a"  # 안내 문구 없이 입력만 받는다
     except EOFError:  # 입력이 없으면(< /dev/null 등) 끝까지 자동
@@ -201,8 +217,10 @@ def main():
 
     for idx, task in enumerate(tasks):
         new_scen = idx == 0 or tasks[idx - 1][0] != task[0]
+
         if new_scen:                          # 시나리오마다 빈 저장소로 시작
             repo = Repository()
+
         if TTY:                               # 엔터 1: 이 TASK 실행
             render(task, idx + 1, repo, None, new_scen, None)
             auto = wait(auto)
@@ -219,10 +237,13 @@ def main():
 
     if TTY:
         print(CLEAR, end="")
+
     failed = [i for i, (_, ok, _) in enumerate(results, 1) if not ok]
     print("결과: %d / %d 통과" % (len(results) - len(failed), len(results)))
+
     if failed:
         print("실패: " + ", ".join("TASK-%03d" % n for n in failed))
+
     sys.exit(1 if failed else 0)
 
 

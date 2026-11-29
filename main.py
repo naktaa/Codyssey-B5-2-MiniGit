@@ -23,6 +23,7 @@ def execute(repo: Repository, tokens: list[str]) -> str:
         # 네 명령 모두 인자는 정확히 1개(빈 문자열 제외)
         if len(args) != 1 or args[0] == "":
             raise MiniGitError("Invalid args")
+
         arg = args[0]
 
         if command == "init":
@@ -32,12 +33,15 @@ def execute(repo: Repository, tokens: list[str]) -> str:
                 f"Current branch: {repo.current_branch}\n"
                 f"Current user: {repo.author}"
             )
+
         if command == "branch":
             repo.branch(arg)
             return f"Created branch: {arg}"
+
         if command == "switch":
             repo.switch(arg)
             return f"Switched to branch: {arg}"
+
         new = repo.commit(arg)
         return f"[{new.branch} {new.hash}] {new.message}"
 
@@ -47,6 +51,7 @@ def execute(repo: Repository, tokens: list[str]) -> str:
 def main() -> None:
     """mini-git> 프롬프트에서 명령을 반복해서 읽고 실행한다."""
     repo = Repository()
+
     while True:
         try:
             line = input("mini-git> ")
@@ -57,10 +62,13 @@ def main() -> None:
 
         try:
             tokens = parse_line(line)
+
             if not tokens:
                 continue
+
             if tokens[0].lower() in ("exit", "quit"):
                 break
+
             print(execute(repo, tokens))
         except MiniGitError as e:
             print(e)

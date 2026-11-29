@@ -31,11 +31,14 @@ class Repository:
     def __init__(self) -> None:
         self.initialized = False
         self.author = ""
+
         # hash -> Commit. 해시맵이라 hash 조회가 O(1)이고,
         # dict는 삽입 순서를 유지하므로 생성 순서 목록을 따로 두지 않는다.
         self.commits: dict[str, Commit] = {}
+
         # 브랜치 이름 -> 그 브랜치가 가리키는 커밋 hash (첫 커밋 전에는 None)
         self.branches: dict[str, str | None] = {}
+
         self.current_branch = ""
         self._counter = 0  # hash 재시도용 카운터
 
@@ -47,6 +50,7 @@ class Repository:
         """저장소를 초기화한다: main 브랜치 생성, HEAD 설정, author 설정."""
         if self.initialized:
             raise MiniGitError("Already initialized")
+
         self.initialized = True
         self.author = author
         self.branches = {"main": None}
@@ -55,24 +59,30 @@ class Repository:
     def branch(self, name: str) -> None:
         """현재 HEAD가 가리키는 커밋에서 새 브랜치를 만든다."""
         self._require_init()
+
         if name in self.branches:
             raise MiniGitError(f"Branch already exists: {name}")
+
         self.branches[name] = self.branches[self.current_branch]
 
     def switch(self, name: str) -> None:
         """HEAD를 지정한 브랜치로 옮긴다."""
         self._require_init()
+
         if name not in self.branches:
             raise MiniGitError(f"Unknown branch: {name}")
+
         self.current_branch = name
 
     def commit(self, message: str) -> Commit:
         """현재 HEAD를 부모로 하는 새 커밋을 만들고 브랜치를 앞으로 옮긴다."""
         self._require_init()
+
         head = self.branches[self.current_branch]
         # 첫 커밋 전(HEAD 없음)이면 부모 0개인 루트 커밋이 된다.
         parents = [head] if head is not None else []
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
         new = Commit(
             hash=self._new_hash(message, timestamp),
             message=message,
@@ -81,8 +91,10 @@ class Repository:
             parents=parents,
             branch=self.current_branch,
         )
+
         self.commits[new.hash] = new
         self.branches[self.current_branch] = new.hash
+
         return new
 
     def _new_hash(self, message: str, timestamp: str) -> str:
@@ -92,5 +104,6 @@ class Repository:
             self._counter += 1
             raw = f"{message}|{self.author}|{timestamp}|{self._counter}"
             candidate = hashlib.sha1(raw.encode()).hexdigest()[:6]
+
             if candidate not in self.commits:
                 return candidate
