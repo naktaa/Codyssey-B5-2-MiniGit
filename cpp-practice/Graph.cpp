@@ -65,3 +65,55 @@ vector<string> ancestors(const CommitGraph& graph, const string& start) {
 
     return res;
 }
+
+vector<string> shortest_path(const CommitGraph& graph, const string& from, const string& to) {
+    vector<string> res;
+    unordered_map<string, int> dist;
+    unordered_map<string, vector<string>> edges;
+
+    for (const auto& hash : graph.order) {
+        const Commit& commit = graph.commits.at(hash);
+
+        for (const auto& parent : commit.parents) {
+            edges[parent].push_back(hash);
+            edges[hash].push_back(parent);
+        }
+    }
+
+    // dist
+    queue<string> q;
+    q.push(to);
+    dist[to]++;
+
+    while (!q.empty()) {
+        string now = q.front();
+        q.pop();
+
+        for (const string& next : edges[now]) {
+            if (dist.find(next) != dist.end()) continue;
+            dist[next] = dist[now] + 1;
+            q.push(next);
+        }
+    }
+
+    // 경로 없을경우 빈 목록
+    if (dist.find(from) == dist.end()) return {};
+
+    // from 부터 시작
+    string now = from;
+    res.push_back(now);
+
+    while (now != to) {
+        string hash = "";
+
+        for (const string& next : edges[now]) {
+            if (dist[now] != dist[next] + 1) continue;
+            if (hash == "" || next < hash) hash = next;
+        }
+
+        now = hash;
+        res.push_back(now);
+    }
+
+    return res;
+}

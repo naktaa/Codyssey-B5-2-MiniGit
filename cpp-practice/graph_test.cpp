@@ -69,5 +69,32 @@ int main(void) {
     CommitGraph e;
     printf("log          -> "); print_list(topological_order(e)); printf("  (기대: [])\n");
 
+    // ---- PATH (TASK-003). hash는 길이를 맞춰야 문자열 사전순 = hash 하나씩 비교 순서가 된다. ----
+    printf("\n== PATH: 분기 그래프 (위 g 재사용) ==\n");
+    printf("path c2 c4   -> "); print_list(shortest_path(g, "c2", "c4")); printf("  (기대: [c2, c1, c3, c4])  부모로 올라갔다 내려옴\n");
+    printf("path c4 c2   -> "); print_list(shortest_path(g, "c4", "c2")); printf("  (기대: [c4, c3, c1, c2])\n");
+    printf("path c1 c4   -> "); print_list(shortest_path(g, "c1", "c4")); printf("  (기대: [c1, c3, c4])\n");
+    printf("path c1 c1   -> "); print_list(shortest_path(g, "c1", "c1")); printf("  (기대: [c1])  같은 커밋\n");
+
+    printf("\n== PATH: 동률 다이아몬드 (위 m 재사용) ==\n");
+    printf("path a m     -> "); print_list(shortest_path(m, "a", "m")); printf("  (기대: [a, b, m])  a->c->m과 길이 같음, b < c\n");
+    printf("path m a     -> "); print_list(shortest_path(m, "m", "a")); printf("  (기대: [m, b, a])\n");
+    printf("path b c     -> "); print_list(shortest_path(m, "b", "c")); printf("  (기대: [b, a, c])  b->m->c보다 작음\n");
+
+    printf("\n== PATH: 짧은 길이가 사전순보다 먼저 ==\n");
+    // r0 ─┬─ a1 ── a2 ─┬─ m0   (m0 부모: a2, b1)
+    //     └─ b1 ───────┘
+    CommitGraph s;
+    add(s, "r0", {});
+    add(s, "a1", {"r0"});
+    add(s, "a2", {"a1"});
+    add(s, "b1", {"r0"});
+    add(s, "m0", {"a2", "b1"});
+    printf("path r0 m0   -> "); print_list(shortest_path(s, "r0", "m0")); printf("  (기대: [r0, b1, m0])  a1 쪽이 사전순은 작지만 더 김\n");
+    printf("path a1 b1   -> "); print_list(shortest_path(s, "a1", "b1")); printf("  (기대: [a1, r0, b1])\n");
+
+    printf("\n== PATH: 연결 안 됨 (위 r 재사용) ==\n");
+    printf("path x2 y    -> "); print_list(shortest_path(r, "x2", "y")); printf("  (기대: [])  No path\n");
+
     return 0;
 }

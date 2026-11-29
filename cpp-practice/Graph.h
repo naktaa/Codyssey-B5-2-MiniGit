@@ -33,4 +33,13 @@ vector<string> topological_order(const CommitGraph& graph);
  */
 vector<string> ancestors(const CommitGraph& graph, const string& start);
 
+/*
+ * PATH: 커밋-부모 연결을 무방향 간선으로 보고 from에서 to까지의 최단 경로(간선 수 최소)를 돌려준다.
+ * 최단 경로가 여러 개면 hash를 앞에서부터 비교해 사전순으로 가장 작은 경로.
+ * (hash 길이가 모두 같아서 "h1->h2->..." 문자열 비교와 결과가 같다.)
+ * from == to면 [from], 경로가 없으면 빈 목록.
+ * from·to는 graph.commits에 있는 hash라고 가정한다.
+ */
+vector<string> shortest_path(const CommitGraph& graph, const string& from, const string& to);
+
 #endif
