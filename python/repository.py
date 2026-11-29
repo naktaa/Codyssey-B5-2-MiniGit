@@ -8,6 +8,8 @@ import hashlib
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from index import InvertedIndex
+
 
 class MiniGitError(Exception):
     """사용자에게 그대로 보여줄 에러 문구를 담는 예외."""
@@ -41,6 +43,9 @@ class Repository:
 
         self.current_branch = ""
         self._counter = 0  # hash 재시도용 카운터
+
+        # SEARCH용 역색인(keyword/author -> hash 목록). COMMIT 때 갱신한다.
+        self.index = InvertedIndex()
 
     def require_init(self) -> None:
         """INIT 전이면 Not initialized 에러를 낸다."""
@@ -103,6 +108,7 @@ class Repository:
         )
 
         self.commits[new.hash] = new
+        self.index.add(new.hash, new.message, new.author)
         self.branches[self.current_branch] = new.hash
 
         return new

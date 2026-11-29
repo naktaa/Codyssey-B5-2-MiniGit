@@ -94,6 +94,35 @@ def execute(repo: Repository, tokens: list[str]) -> str:
 
         return "Path: " + " -> ".join(found)
 
+    if command == "search":
+        if len(args) != 1:
+            raise MiniGitError("Invalid args")
+
+        # --author="Alice Kim"은 shlex가 따옴표를 벗겨 한 토큰으로 묶어 준다.
+        prefix = "--author="
+        arg = args[0]
+        value = arg[len(prefix):] if arg.startswith(prefix) else arg
+
+        if value.strip() == "":
+            raise MiniGitError("Invalid args")
+
+        repo.require_init()
+
+        if arg.startswith(prefix):
+            found = repo.index.search_author(value)
+        else:
+            found = repo.index.search_keyword(value)
+
+        if not found:
+            return "No commits found"
+
+        noun = "commit" if len(found) == 1 else "commits"
+        lines = [f"Found {len(found)} {noun}:", ""]
+        for h in found:
+            lines.append(f"- {h}: {repo.commits[h].message}")
+
+        return "\n".join(lines)
+
     raise MiniGitError(f"Unknown command: {tokens[0]}")
 
 

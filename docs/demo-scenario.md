@@ -7,7 +7,7 @@
 ## 실행
 
 ```bash
-python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002는 demo2.py, TASK-003은 demo3.py)
+python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002는 demo2.py, TASK-003은 demo3.py, TASK-004는 demo4.py)
 python3.12 scripts/demo1.py --auto                        # 끝까지 자동
 python3.12 scripts/demo1.py --auto | tee build/demo.log   # 한 줄 로그로 저장
 ```
@@ -126,7 +126,8 @@ hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main 
 | hash 유일, 부모 2개(merge) | hash 유일은 구현 때 단위 확인, merge는 보너스 TASK-006 |
 | LOG·ANCESTORS | TASK-002 시연 [demo2.py](/scripts/demo2.py)에서 확인 (아래 절) |
 | PATH | TASK-003 시연 [demo3.py](/scripts/demo3.py)에서 확인 (아래 절) |
-| SEARCH·정렬·보너스 | 구현 전 (TASK-004~008) |
+| SEARCH | TASK-004 시연 [demo4.py](/scripts/demo4.py)에서 확인 (아래 절) |
+| 정렬·보너스 | 구현 전 (TASK-005~008) |
 
 TASK가 끝날 때마다 `scripts/demoN.py`(N = TASK 번호)를 같은 형식으로 새로 만들고 이 문서에 그 TASK 절을 더합니다. 시연에는 그 TASK 완료 기준의 정상 동작과 에러 문구를 빠짐없이 넣고(종료 제외), 입력하는 명령은 모두 단계로 보여 줍니다.
 
@@ -256,3 +257,62 @@ c1 ─┬─ c2 (feature)
 | --- | --- |
 | 시나리오 목록(INVALID 포함) | [L43-82](/scripts/demo3.py#L43) |
 | hash 자리표시 → 실제 hash, 단계 실행 | [L96-115](/scripts/demo3.py#L96), [L265-272](/scripts/demo3.py#L265) |
+
+## TASK-004 시연 (demo4.py)
+
+```bash
+python3.12 scripts/demo4.py            # 엔터로 한 단계씩
+python3.12 scripts/demo4.py --auto     # 끝까지 자동
+```
+
+[demo4.py](/scripts/demo4.py)는 demo3.py와 색·조작·로그 형식, `{c1}` hash 자리표시가 같습니다. 바뀐 것은 세 가지입니다.
+
+- 상태 칸 아래에 **역색인 keyword·author**(키 → hash 목록)를 보여 줍니다. COMMIT으로 목록이 바뀐 키만 초록으로 칠합니다. keyword는 앞의 6개 키만 보이고, 더 있으면 `… 키 N개 생략`이 붙습니다.
+- SEARCH 출력은 최대 5줄(`Found` 줄, 빈 줄, 커밋 3개)이라 출력 칸을 6줄로 늘렸습니다. 화면 높이는 43줄로 고정입니다.
+- 결과가 없을 때의 기대값은 `NONE`(`No commits found`)으로 씁니다.
+
+시나리오 3개에 단계 26개이고, [TASK-004](/docs/tasks/TASK-004.md) 완료 기준 1~6을 모두 덮습니다.
+
+시나리오 1은 미션 8절 흐름으로 커밋 3개를 만든 뒤 검색합니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 001-007 | `init "Alice"` → `commit "Initial commit"` → `branch feature` → `switch feature` → `commit "Add login feature"` → `switch main` → `commit "Add payment feature"` | COMMIT마다 색인 키가 늘어남(c3에서 add·feature 목록에 이어 붙음) |
+| 008 | `search "login"` | 미션 8절 예시와 같은 `Found 1 commit:` 형식 |
+| 009 | `SEARCH LOGIN` | 명령어·키워드 대소문자 무시 |
+| 010 | `search "add feature"` | 여러 단어는 AND → c2, c3 (생성 순서) |
+| 011 | `search "login payment"` | 둘 다 가진 커밋 없음 → `No commits found` |
+| 012 | `search log` | 토큰 정확 일치만(부분 문자열 아님) |
+| 013-014 | `search --author=Alice`, `search --author=alice` | author 색인, 이름도 대소문자 무시 → 3개 |
+| 015 | `search --author=Bob` | 없는 작성자 |
+
+시나리오 2는 같은 단어가 두 번 나오는 메시지와 공백 있는 작성자 이름을 봅니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 016-017 | `init "Alice Kim"` → `commit "fix bug, fix test"` | 색인의 fix 목록에 c1이 한 번만 들어감 |
+| 018 | `search fix` | 결과가 중복되지 않음 |
+| 019 | `search --author="Alice Kim"` | 따옴표로 감싼 공백 포함 이름 |
+
+시나리오 3(에러 문구)은 빈 저장소에서 시작합니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 020 | `search login` | INIT 전 → `Not initialized` |
+| 021 | `init "Alice"` | 초기화 |
+| 022-025 | `search`, `search login feature`, `search --author=`, `search ""` | 인자 개수, 빈 이름·키워드 → `Invalid args` |
+| 026 | `search login` | 커밋이 없으면 `No commits found` |
+
+| 미션 원문 | 보여 주는 것 | TASK |
+| --- | --- | --- |
+| 4절 역색인 — REQ-010 | keyword·author 두 색인, 공백 split + lower 토큰, 순회 없이 조회 | 001-019 (상태 칸 색인) |
+| 4절 COMMIT — REQ-006 | 생성할 때 역색인 갱신 | 002, 005, 007, 017 |
+| 4절 SEARCH `<keyword>` / `--author=<name>` — REQ-010 | 키워드·작성자 검색 | 008-019 |
+| 4절 CLI 공통 규칙 — REQ-002 | `--author=` 옵션 형식, 따옴표 인자, 표준 에러 문구 | 009, 013, 019-025 |
+| 8절 결과 예시 | `search "login"` → `Found 1 commit:` / 빈 줄 / `- hash: message` | 008 |
+
+| 내용 | 코드 |
+| --- | --- |
+| 시나리오 목록(INVALID·NONE 포함) | [L47-87](/scripts/demo4.py#L47) |
+| 실행 전 스냅샷(색인 복사) | [L146-156](/scripts/demo4.py#L146) |
+| 역색인 칸 | [L212-231](/scripts/demo4.py#L212) |

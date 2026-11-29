@@ -2,7 +2,7 @@
 
 <!-- 재개 지점입니다. 세션 시작 시 이 파일과 진행 중 TASK 파일만 읽습니다. 짧게 유지합니다. -->
 
-진행 방식: 미션 · Claude 구현 · 진행 중: 없음 (다음: TASK-004 역색인·SEARCH 계획)
+진행 방식: 미션 · Claude 구현 · 진행 중: TASK-004 (사용자 테스트 대기)
 
 ## 요구사항
 
@@ -32,7 +32,7 @@
 | TASK-001 | REPL·파서 + INIT/BRANCH/SWITCH/COMMIT, Commit·Repository, hash 생성 (`python/main.py`, `python/repository.py`) | 완료 |
 | TASK-002 | LOG(Kahn 위상 정렬) + ANCESTORS(BFS). C++ 실습(`cpp-practice/Graph.cpp`) → 포팅(`python/graph.py`) | 완료 |
 | TASK-003 | PATH: 무방향 BFS + 사전순 최소 경로. C++ 실습 → 포팅(`python/graph.py`) | 완료 |
-| TASK-004 | 역색인 + SEARCH keyword / --author, COMMIT 시 갱신 (`python/index.py`) | 계획 전 |
+| TASK-004 | 역색인 + SEARCH keyword / --author, COMMIT 시 갱신 (`python/index.py`) | 테스트 대기 |
 | TASK-005 | 안정 병합 정렬 직접 구현 + LOG --sort-by (`python/sorting.py`) | 계획 전 |
 | TASK-006 | (보너스) MERGE: 두 HEAD를 부모로 (`python/repository.py`) | 계획 전 |
 | TASK-007 | (보너스) DIFF: LCS 줄 비교 (`python/diff.py`) | 계획 전 |

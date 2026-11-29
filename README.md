@@ -10,7 +10,7 @@
 │   ├── main.py          # REPL 진입점
 │   ├── repository.py    # 커밋·브랜치·HEAD
 │   ├── graph.py         # 위상 정렬·BFS·최단 경로
-│   ├── index.py         # 역색인 (예정)
+│   ├── index.py         # 역색인 (keyword·author)
 │   ├── sorting.py       # 직접 구현한 정렬 (예정)
 │   └── diff.py          # 보너스: 줄 단위 비교 (예정)
 ├── cpp-practice/        # 그래프 알고리즘 C++ 학습 구현 (Python으로 포팅)
