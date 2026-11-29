@@ -1,15 +1,15 @@
 # Mini Git 시연 시나리오
 
-[demo.py](/scripts/demo.py)는 미리 정한 명령을 엔터를 칠 때마다 하나씩 실행하고, 실행 전후의 저장소 내부 상태(현재 브랜치, 브랜치별 HEAD, 커밋 그래프)를 한 화면에 보여 줍니다. 명령 1개가 TASK 1개이고, 지금은 시나리오 1개에 TASK 5개입니다. REPL에 실제로 입력하는 명령과 그 결과만 다루고, 종료와 단순한 에러 처리는 넣지 않습니다. 결과는 기대값과 비교해 판정합니다.
+[demo1.py](/scripts/demo1.py)는 미리 정한 명령을 엔터를 칠 때마다 하나씩 실행하고, 실행 전후의 저장소 내부 상태(현재 브랜치, 브랜치별 HEAD, 커밋 그래프)를 한 화면에 보여 줍니다. 명령 1개가 TASK 1개이고, 지금은 시나리오 2개에 TASK 15개입니다. REPL에 실제로 입력하는 명령과 그 결과만 다루고, TASK 완료 기준의 정상 동작과 에러 문구를 모두 확인합니다(종료는 제외). 결과는 기대값과 비교해 판정합니다.
 
-명령은 [main.py](/main.py)의 `parse_line`·`execute`로 실행합니다. CLI에 직접 입력했을 때와 파싱·출력이 같고, 같은 프로세스 안이라 Repository 내부를 바로 읽어 화면에 그릴 수 있습니다.
+명령은 [main.py](/python/main.py)의 `parse_line`·`execute`로 실행합니다. CLI에 직접 입력했을 때와 파싱·출력이 같고, 같은 프로세스 안이라 Repository 내부를 바로 읽어 화면에 그릴 수 있습니다.
 
 ## 실행
 
 ```bash
-python3.12 scripts/demo.py                               # 엔터로 한 단계씩
-python3.12 scripts/demo.py --auto                        # 끝까지 자동
-python3.12 scripts/demo.py --auto | tee build/demo.log   # 한 줄 로그로 저장
+python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002는 demo2.py)
+python3.12 scripts/demo1.py --auto                        # 끝까지 자동
+python3.12 scripts/demo1.py --auto | tee build/demo.log   # 한 줄 로그로 저장
 ```
 
 기본 `python3`는 3.9.6이라 `python3.12`로 실행합니다.
@@ -85,6 +85,7 @@ TASK-003  현재 HEAD에서 브랜치 생성
 | 003 | `branch feature` | feature 줄 전체 |
 | 004 | `switch feature` | 표의 현재 브랜치, 옮겨 간 `← 현재` |
 | 005 | `commit "Add login"` | 커밋 수, feature의 HEAD hash, 새 커밋 줄(부모 열에 Initial commit의 hash) |
+| 010 | `branch feature` (두 번째) | 없음 (`Branch already exists`) |
 
 파이프로 저장한 로그는 TASK마다 한 줄입니다. 실패한 TASK에만 `기대:` 줄이 붙습니다.
 
@@ -99,6 +100,9 @@ hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main 
 | # | TASK | 시나리오 | 입력하는 명령 |
 | --- | --- | --- | --- |
 | 1 | 001-005 | 미션 8절 흐름 | `init "Alice"` → `COMMIT "Initial commit"` → `branch feature` → `switch feature` → `commit "Add login"` |
+| 2 | 006-015 | 표준 에러 문구와 인자·따옴표 규칙 | INIT 전 `commit "x"`(Not initialized) → `init "Alice"` → `init "Bob"`(Already initialized) → `branch feature` → `branch feature`(Branch already exists) → `switch nope`(Unknown branch) → `foo`(Unknown command) → `commit Add login`·`commit "unclosed`(Invalid args) → `commit "Add login page"` |
+
+두 시나리오를 합치면 [TASK-001](/docs/tasks/TASK-001.md)의 완료 기준 중 종료를 뺀 전부를 덮습니다. 시나리오 2의 `init "Alice"`·`branch feature`는 다음 에러를 내기 위한 준비 단계이고, 마지막 `commit "Add login page"`는 공백 든 따옴표 인자 확인입니다.
 
 ## 미션 어디까지 확인하나
 
@@ -107,36 +111,92 @@ hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main 
 | 미션 원문 | 보여 주는 것 | TASK |
 | --- | --- | --- |
 | 2절 CLI 인터페이스(REPL) — REQ-001 | `mini-git>`에서 명령 반복 실행 | 001-005 |
-| 4절 CLI 공통 규칙 — REQ-002 | 대소문자 무시(`COMMIT`), 공백 든 인자는 따옴표로(`"Add login"`) | 002, 005 |
+| 4절 CLI 공통 규칙 — REQ-002 | 대소문자 무시(`COMMIT`), 공백 든 인자는 따옴표로, 표준 에러 문구(`Invalid args`, `Unknown branch: <name>` 등) | 002, 005, 006-015 |
 | 4절 커밋 그래프 — REQ-003 | 부모 0개(첫 커밋의 부모 `-`)·1개(직전 HEAD hash)를 상태 칸 부모 열로 봄 | 002, 005 |
-| 4절 INIT — REQ-004 | main 브랜치·HEAD·author 설정 출력 | 001 |
-| 4절 BRANCH / SWITCH — REQ-005 | 생성·전환 | 003-004 |
-| 4절 COMMIT — REQ-006 | HEAD를 부모로 새 커밋, hash 포함 출력 | 002, 005 |
+| 4절 INIT — REQ-004 | main 브랜치·HEAD·author 설정 출력, 두 번째 INIT 에러 | 001, 007-008 |
+| 4절 BRANCH / SWITCH — REQ-005 | 생성·전환, 중복과 없는 브랜치 에러 | 003-004, 009-011 |
+| 4절 COMMIT — REQ-006 | HEAD를 부모로 새 커밋, hash 포함 출력 | 002, 005, 015 |
 | 8절 결과 예시 | init → commit → branch → switch → commit 흐름과 출력 문구 | 001-005 (예시의 LOG 부분 제외) |
 
 시연에 넣지 않은 것:
 
 | 내용 | 이유 |
 | --- | --- |
-| 종료(`exit`·`quit`·Ctrl-D) | 명령 결과를 보여 주는 시연이 아님 |
-| 단순한 에러 문구(`Invalid args`, `Unknown branch` 등) | 시연 대상에서 제외. 직접 입력해 확인 |
+| 종료(`exit`·`quit`·Ctrl-D) | 명령 결과를 보여 주는 시연이 아님. 직접 입력해 확인 |
 | hash 유일, 부모 2개(merge) | hash 유일은 구현 때 단위 확인, merge는 보너스 TASK-006 |
-| LOG·ANCESTORS·PATH·SEARCH·정렬·보너스 | 구현 전 (TASK-002~008) |
+| LOG·ANCESTORS | TASK-002 시연 [demo2.py](/scripts/demo2.py)에서 확인 (아래 절) |
+| PATH·SEARCH·정렬·보너스 | 구현 전 (TASK-003~008) |
 
-TASK가 끝날 때마다 SCENARIOS에 그 기능의 시나리오를 더하고 이 표를 갱신합니다.
+TASK가 끝날 때마다 `scripts/demoN.py`(N = TASK 번호)를 같은 형식으로 새로 만들고 이 문서에 그 TASK 절을 더합니다. 시연에는 그 TASK 완료 기준의 정상 동작과 에러 문구를 빠짐없이 넣고(종료 제외), 입력하는 명령은 모두 단계로 보여 줍니다.
 
 ## 코드 위치
 
 | 내용 | 코드 |
 | --- | --- |
-| COMMIT 출력 판정·INIT 기대 출력 | [L26-35](/scripts/demo.py#L26) |
-| 시나리오 목록(명령·설명·기대값) | [L40-48](/scripts/demo.py#L40) |
-| 색 정의·칠하기 | [L54-56](/scripts/demo.py#L54), [L75-77](/scripts/demo.py#L75) |
-| 단계 실행(main 루프와 같은 순서) | [L61-70](/scripts/demo.py#L61) |
-| 실행 전 스냅샷 | [L94-101](/scripts/demo.py#L94) |
-| 상태 칸·바뀐 부분 칠하기 | [L104-146](/scripts/demo.py#L104) |
-| 한 화면 그리기 | [L149-171](/scripts/demo.py#L149) |
-| 엔터·a·EOF 처리 | [L185-193](/scripts/demo.py#L185) |
-| TASK 진행·결과 요약 | [L196-226](/scripts/demo.py#L196) |
+| COMMIT 출력 판정·INIT 기대 출력 | [L26-37](/scripts/demo1.py#L26) |
+| 시나리오 목록(명령·설명·기대값) | [L40-64](/scripts/demo1.py#L40) |
+| 색 정의·칠하기 | [L66-73](/scripts/demo1.py#L66), [L94-96](/scripts/demo1.py#L94) |
+| 단계 실행(main 루프와 같은 순서) | [L78-89](/scripts/demo1.py#L78) |
+| 실행 전 스냅샷 | [L113-120](/scripts/demo1.py#L113) |
+| 상태 칸·바뀐 부분 칠하기 | [L123-170](/scripts/demo1.py#L123) |
+| 한 화면 그리기 | [L173-198](/scripts/demo1.py#L173) |
+| 엔터·a·EOF 처리 | [L214-223](/scripts/demo1.py#L214) |
+| TASK 진행·결과 요약 | [L226-261](/scripts/demo1.py#L226) |
 
 시나리오를 더하려면 SCENARIOS에 `(명령, 설명, 기대값)` 한 줄을 추가합니다. 기대값이 문자열이면 출력과 그대로 비교하고, `commit_out(...)` 같은 함수면 그 함수로 판정합니다.
+
+## TASK-002 시연 (demo2.py)
+
+```bash
+python3.12 scripts/demo2.py            # 엔터로 한 단계씩
+python3.12 scripts/demo2.py --auto     # 끝까지 자동
+```
+
+[demo2.py](/scripts/demo2.py)는 demo1.py와 화면·색·조작·로그 형식이 같습니다. 시나리오 2개에 단계 19개를 모두 화면으로 보여 주며, 그래프를 만드는 명령도 하나씩 입력하는 그대로 보입니다. [TASK-002](/docs/tasks/TASK-002.md) 완료 기준 1~4를 모두 덮습니다. demo1.py와 다른 점은 hash 자리표시 하나입니다.
+
+- **hash 자리표시:** 시나리오의 `{c1}`, `{c2}`...는 n번째로 만든 커밋의 hash입니다. hash가 실행 시각마다 달라서 실행 직전에 실제 hash로 바꿉니다. 화면과 로그에는 바뀐 값이 보여 상태 칸의 커밋 목록과 바로 맞춰 볼 수 있습니다. LOG 판정(`log_out`)은 hash를 n번째 커밋과 정확히 비교하고 순서도 그대로 보며, 시각은 형식만 봅니다.
+- **화면 높이:** 출력 칸은 demo1.py와 같은 4줄이라 화면이 29줄입니다. `log` 실행 후 화면만 LOG 출력 8줄 때문에 33줄로 늘어납니다.
+
+시나리오 1은 미션 8절 흐름에 main 커밋 하나(c4)를 더해, 조상이 여러 개인 커밋과 조상이 아닌 다른 브랜치 커밋을 함께 만듭니다.
+
+```text
+c1 ─┬─ c2 (feature)
+    └─ c3 ── c4 (main)
+```
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 001 | `init "Alice"` | 저장소 초기화 |
+| 002 | `commit "Initial commit"` | 루트 커밋 c1 |
+| 003-004 | `branch feature` → `switch feature` | c1에서 분기 |
+| 005 | `commit "Add login feature"` | feature 커밋 c2(부모 c1) |
+| 006-007 | `switch main` → `commit "Add payment feature"` | main 커밋 c3(부모 c1), 그래프가 갈라짐 |
+| 008 | `commit "Fix payment bug"` | main 커밋 c4(부모 c3) |
+| 009 | `log` | c1 → c2 → c3 → c4. 모든 커밋이 부모보다 뒤, hash·author·timestamp·message 표시 |
+| 010 | `ancestors {c4}` | c3, c1이 가까운 순으로 빠짐없이 나오고 c2는 빠짐 |
+| 011 | `ancestors {c2}` | feature 쪽에서도 분기점 c1까지 이어짐 |
+
+시나리오 2(에러 문구와 빈 결과)는 빈 저장소에서 시작합니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 012 | `log` | INIT 전 → `Not initialized` |
+| 013-014 | `init "Alice"` → `log` | 커밋이 없으면 `No commits` |
+| 015-016 | `commit "Initial commit"` → `ancestors {c1}` | 루트는 `No ancestors` |
+| 017 | `ancestors zzzzzz` | `Unknown commit: zzzzzz` |
+| 018-019 | `ancestors`, `log x` | 인자 개수가 틀리면 `Invalid args` (`--sort-by`는 TASK-005) |
+
+| 미션 원문 | 보여 주는 것 | TASK |
+| --- | --- | --- |
+| 4절 LOG — REQ-007 | 부모가 항상 자식보다 먼저 출력(위상 정렬), hash/author/timestamp/message 식별, 커밋이 없을 때 | 009, 014 |
+| 4절 ANCESTORS — REQ-008 | 도달 가능한 모든 조상을 빠짐없이 출력, 조상이 없을 때 | 010-011, 016 |
+| 4절 CLI 공통 규칙 — REQ-002 | 표준 에러 문구(`Unknown commit: <hash>`, `Invalid args`, `Not initialized`) | 012, 017-019 |
+| 8절 결과 예시 | 예시의 `log` 출력 형식(`commit hash (author, timestamp) [branch]` + 메시지) | 009 |
+
+넣지 않은 것: merge 커밋(부모 2개)은 보너스 TASK-006에서 봅니다.
+
+| 내용 | 코드 |
+| --- | --- |
+| LOG 판정 `log_out` | [L43-57](/scripts/demo2.py#L43) |
+| 시나리오 목록(INVALID 포함) | [L60-95](/scripts/demo2.py#L60) |
+| hash 자리표시 → 실제 hash, 단계 실행 | [L109-128](/scripts/demo2.py#L109), [L277-278](/scripts/demo2.py#L277) |

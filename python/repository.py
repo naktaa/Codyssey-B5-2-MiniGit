@@ -42,9 +42,19 @@ class Repository:
         self.current_branch = ""
         self._counter = 0  # hash 재시도용 카운터
 
-    def _require_init(self) -> None:
+    def require_init(self) -> None:
+        """INIT 전이면 Not initialized 에러를 낸다."""
         if not self.initialized:
             raise MiniGitError("Not initialized")
+
+    def get_commit(self, commit_hash: str) -> Commit:
+        """hash로 커밋을 찾는다(dict라 O(1)). 없으면 Unknown commit 에러."""
+        self.require_init()
+
+        if commit_hash not in self.commits:
+            raise MiniGitError(f"Unknown commit: {commit_hash}")
+
+        return self.commits[commit_hash]
 
     def init(self, author: str) -> None:
         """저장소를 초기화한다: main 브랜치 생성, HEAD 설정, author 설정."""
@@ -58,7 +68,7 @@ class Repository:
 
     def branch(self, name: str) -> None:
         """현재 HEAD가 가리키는 커밋에서 새 브랜치를 만든다."""
-        self._require_init()
+        self.require_init()
 
         if name in self.branches:
             raise MiniGitError(f"Branch already exists: {name}")
@@ -67,7 +77,7 @@ class Repository:
 
     def switch(self, name: str) -> None:
         """HEAD를 지정한 브랜치로 옮긴다."""
-        self._require_init()
+        self.require_init()
 
         if name not in self.branches:
             raise MiniGitError(f"Unknown branch: {name}")
@@ -76,7 +86,7 @@ class Repository:
 
     def commit(self, message: str) -> Commit:
         """현재 HEAD를 부모로 하는 새 커밋을 만들고 브랜치를 앞으로 옮긴다."""
-        self._require_init()
+        self.require_init()
 
         head = self.branches[self.current_branch]
         # 첫 커밋 전(HEAD 없음)이면 부모 0개인 루트 커밋이 된다.

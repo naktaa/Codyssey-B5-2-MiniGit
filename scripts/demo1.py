@@ -1,7 +1,7 @@
 """Mini Git 시연: 명령을 하나씩 실행하고, 그때마다 저장소 내부 상태를 보여 주며 기대값과 비교한다.
 
-python3.12 scripts/demo.py          한 화면을 갱신하며 엔터로 한 단계씩 (a: 끝까지 자동, Ctrl+C: 중단)
-python3.12 scripts/demo.py --auto   끝까지 자동
+python3.12 scripts/demo1.py         한 화면을 갱신하며 엔터로 한 단계씩 (a: 끝까지 자동, Ctrl+C: 중단)
+python3.12 scripts/demo1.py --auto  끝까지 자동
 터미널이 아닌 곳(| tee build/demo.log)으로 출력하면 화면 갱신 없이 한 줄씩 로그를 남긴다.
 
 명령은 main.py의 parse_line·execute로 실행한다. CLI에 입력했을 때와 같은 파싱·출력이고,
@@ -15,7 +15,7 @@ import time
 import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "python"))  # 소스는 python/ 폴더에 있다
 
 from main import parse_line, execute      # noqa: E402
 from repository import MiniGitError, Repository  # noqa: E402
@@ -37,6 +37,8 @@ def init_out(user):
     return "Initialized repository.\nCurrent branch: main\nCurrent user: %s" % user
 
 
+INVALID = "Invalid args"
+
 # (제목, [(명령, 설명, 기대값)])
 # 명령은 REPL에 입력한 것과 같이 실행한다. 기대값: 문자열이면 그대로 비교, 함수면 함수로 판정.
 SCENARIOS = [
@@ -46,6 +48,18 @@ SCENARIOS = [
         ("branch feature", "현재 HEAD에서 브랜치 생성", "Created branch: feature"),
         ("switch feature", "HEAD를 feature로 이동", "Switched to branch: feature"),
         ('commit "Add login"', "따옴표 안 공백은 한 인자. 부모는 직전 HEAD(Initial commit)", commit_out("feature", "Add login")),
+    ]),
+    ("표준 에러 문구와 인자·따옴표 규칙 (미션 4절)", [
+        ('commit "x"', "INIT 전 명령", "Not initialized"),
+        ('init "Alice"', "초기화", init_out("Alice")),
+        ('init "Bob"', "두 번째 INIT", "Already initialized"),
+        ("branch feature", "브랜치 생성", "Created branch: feature"),
+        ("branch feature", "같은 이름 두 번째", "Branch already exists: feature"),
+        ("switch nope", "없는 브랜치", "Unknown branch: nope"),
+        ("foo", "없는 명령", "Unknown command: foo"),
+        ("commit Add login", "따옴표 없는 여러 단어는 인자 2개", INVALID),
+        ('commit "unclosed', "닫히지 않은 따옴표", INVALID),
+        ('commit "Add login page"', "따옴표 안의 공백은 한 인자", commit_out("main", "Add login page")),
     ]),
 ]
 

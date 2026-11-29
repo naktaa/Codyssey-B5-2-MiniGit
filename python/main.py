@@ -2,6 +2,7 @@
 
 import shlex
 
+from graph import ancestors, topological_order
 from repository import MiniGitError, Repository
 
 
@@ -44,6 +45,40 @@ def execute(repo: Repository, tokens: list[str]) -> str:
 
         new = repo.commit(arg)
         return f"[{new.branch} {new.hash}] {new.message}"
+
+    if command == "log":
+        # --sort-by 옵션은 TASK-005에서 붙인다. 지금은 인자 없이만 허용.
+        if args:
+            raise MiniGitError("Invalid args")
+
+        repo.require_init()
+        order = topological_order(repo.commits)
+
+        if not order:
+            return "No commits"
+
+        lines = []
+        for c in order:
+            lines.append(f"commit {c.hash} ({c.author}, {c.timestamp}) [{c.branch}]")
+            lines.append(c.message)
+
+        return "\n".join(lines)
+
+    if command == "ancestors":
+        if len(args) != 1:
+            raise MiniGitError("Invalid args")
+
+        start = repo.get_commit(args[0])
+        found = ancestors(repo.commits, start.hash)
+
+        if not found:
+            return "No ancestors"
+
+        lines = [f"Ancestors of {start.hash}:"]
+        for h in found:
+            lines.append(f"- {h}: {repo.commits[h].message}")
+
+        return "\n".join(lines)
 
     raise MiniGitError(f"Unknown command: {tokens[0]}")
 

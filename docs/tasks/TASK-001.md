@@ -1,10 +1,10 @@
 # TASK-001: REPL·파서 + INIT/BRANCH/SWITCH/COMMIT
 
-상태: 테스트 대기 · 기준 SHA: `3e5d946` · 다음: 사용자 기능 테스트 결과 받기
+상태: 완료 · 기준 SHA: `3e5d946` · 다음: 없음
 
 ## 목표와 완료 기준
 
-- 목표: `python3.12 main.py`로 REPL을 띄워 미션 8절 예시의 init → commit → branch → switch → commit 흐름이 같은 문구로 출력됨 (REQ-001~006, 역색인 갱신은 TASK-004)
+- 목표: `python3.12 python/main.py`로 REPL을 띄워 미션 8절 예시의 init → commit → branch → switch → commit 흐름이 같은 문구로 출력됨 (REQ-001~006, 역색인 갱신은 TASK-004)
 - 완료 기준(사용자 테스트):
   ```text
   mini-git> init "Alice"            → Initialized repository. / Current branch: main / Current user: Alice
@@ -41,3 +41,13 @@
 - 시연 축소(Claude): 49개 → 22개(완료 기준 17개 + 루트·부모 연결·hash 유일 Check 3개 + 준비 init 2개). 파이프 22/22 통과. 미션 확인 범위는 `docs/demo-scenario.md`에 표로 정리.
 - 시연 재정리(Claude): 내부 확인(Check) 3개를 빼고 명령 입력과 결과만 남김 → 19개. 부모 연결은 상태 칸 부모 열로 봄. 파이프 19/19 통과.
 - 시연 재정리(Claude): 종료·단순 에러 시나리오를 빼고 미션 8절 흐름 5개만 남김. 종료와 에러 문구는 직접 입력해 확인. 파이프 5/5 통과.
+- 시연 파일 이름 변경(TASK-002 때, 사용자 요청): `scripts/demo.py` → `scripts/demo1.py`. 내용은 원본 그대로(사용법 두 줄만 파일명 변경). 이제 사용자 테스트는 `python3.12 scripts/demo1.py`. 파이프 5/5 통과.
+- 디렉터리 정리(TASK-002 때, 사용자 요청): `main.py`·`repository.py`를 `python/`으로 이동. 실행은 `python3.12 python/main.py`. 시연 15/15 유지.
+- 시연 복원(TASK-002 때, 사용자 요청): 커밋 전 19단계 버전(지난 세션 기록에서 복원)에서 종료 4단계만 빼고 15단계로(8절 흐름 5 + 표준 에러·인자 규칙 10). 파이프 15/15 통과.
+- 테스트(사용자, 2026-11-29): 시연 `demo1.py`와 직접 입력 확인 → 완료 처리.
+
+## 결과
+
+- 된 것: REPL·파서, INIT/BRANCH/SWITCH/COMMIT, Commit·Repository, sha1 6자리 + 카운터 재시도 hash, 표준 에러 문구. 시연 `scripts/demo1.py` 15단계.
+- 남은 것: COMMIT 시 역색인 갱신(TASK-004), 옵션 형식 `--author=`·`--sort-by=`(TASK-004·005).
+- 학습 파일: [study-note.md](/docs/study-note.md) 2~4절.
