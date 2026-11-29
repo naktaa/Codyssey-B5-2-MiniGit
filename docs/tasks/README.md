@@ -2,7 +2,7 @@
 
 <!-- 재개 지점입니다. 세션 시작 시 이 파일과 진행 중 TASK 파일만 읽습니다. 짧게 유지합니다. -->
 
-진행 방식: 미션 · Claude 구현 · 진행 중: TASK-003 (사용자 테스트 대기: demo3·직접 입력)
+진행 방식: 미션 · Claude 구현 · 진행 중: 없음 (다음: TASK-004 역색인·SEARCH 계획)
 
 ## 요구사항
 
@@ -16,7 +16,7 @@
 - [ ] REQ-006 COMMIT: HEAD를 부모로 새 커밋, 역색인 갱신 (4절) — TASK-001, 인덱스 갱신은 TASK-004
 - [x] REQ-007 LOG: 부모가 자식보다 먼저(위상 정렬) (4절) — TASK-002
 - [x] REQ-008 ANCESTORS: 도달 가능한 모든 조상 (4절) — TASK-002
-- [ ] REQ-009 PATH: 무방향 최단 경로, 동률이면 `hash1->hash2->...` 사전순 최소, 없으면 `No path` (4절) — TASK-003
+- [x] REQ-009 PATH: 무방향 최단 경로, 동률이면 `hash1->hash2->...` 사전순 최소, 없으면 `No path` (4절) — TASK-003
 - [ ] REQ-010 역색인 2종(keyword, author) + `SEARCH <keyword>` / `SEARCH --author=<name>` (4절) — TASK-004
 - [ ] REQ-011 정렬 직접 구현(`sorted()`·`list.sort()` 금지) + `LOG --sort-by=date|author` (4·7절) — TASK-005
 - [ ] REQ-012 제약: 그래프 라이브러리 금지, 알고리즘 로직 분리, docstring, Python 3.10 이상 (6·7절) — 전 TASK
@@ -31,7 +31,7 @@
 | --- | --- | --- |
 | TASK-001 | REPL·파서 + INIT/BRANCH/SWITCH/COMMIT, Commit·Repository, hash 생성 (`python/main.py`, `python/repository.py`) | 완료 |
 | TASK-002 | LOG(Kahn 위상 정렬) + ANCESTORS(BFS). C++ 실습(`cpp-practice/Graph.cpp`) → 포팅(`python/graph.py`) | 완료 |
-| TASK-003 | PATH: 무방향 BFS + 사전순 최소 경로. C++ 실습 → 포팅(`python/graph.py`) | 진행 |
+| TASK-003 | PATH: 무방향 BFS + 사전순 최소 경로. C++ 실습 → 포팅(`python/graph.py`) | 완료 |
 | TASK-004 | 역색인 + SEARCH keyword / --author, COMMIT 시 갱신 (`python/index.py`) | 계획 전 |
 | TASK-005 | 안정 병합 정렬 직접 구현 + LOG --sort-by (`python/sorting.py`) | 계획 전 |
 | TASK-006 | (보너스) MERGE: 두 HEAD를 부모로 (`python/repository.py`) | 계획 전 |

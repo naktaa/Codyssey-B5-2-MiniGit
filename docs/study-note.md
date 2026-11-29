@@ -5,7 +5,7 @@
 - **목적:** Git 커밋이 부모를 가리키는 그래프(DAG)이고, 브랜치는 커밋 하나를 가리키는 이름일 뿐이라는 것을 직접 만들어 확인합니다.
 - **기능 (현재 TASK-003까지):** `mini-git>` REPL, 명령 파서, `INIT`·`BRANCH`·`SWITCH`·`COMMIT`, 커밋 노드와 hash 생성, `LOG`(위상 정렬)·`ANCESTORS`(조상 탐색)·`PATH`(무방향 최단 경로, 동률이면 사전순 최소).
 - **직접 작성 / 가져다 쓴 것:** 저장소 구조·명령 처리·hash 재시도는 직접 작성했습니다. Kahn 위상 정렬·BFS 조상 탐색·최단 경로는 사용자가 C++([cpp-practice/Graph.cpp](/cpp-practice/Graph.cpp))로 직접 구현하고 Python으로 포팅했습니다. 표준 라이브러리 `shlex`(따옴표 분리), `hashlib`(sha1), `datetime`(timestamp), `dataclasses`, `collections.deque`(큐)·`defaultdict`(없는 키를 0·빈 목록으로)만 씁니다. 그래프 라이브러리는 쓰지 않습니다.
-- **결과:** TASK-001은 시연 스크립트로 미션 8절 흐름을 확인했습니다(사용자 확인, 2026-11-29). TASK-002는 시연 demo2와 직접 입력으로 LOG·ANCESTORS를 확인했습니다(사용자 확인, 2026-11-29). TASK-003 PATH는 C++ 확인 케이스와 demo3 자동 실행까지 Claude가 확인했고 사용자 테스트를 기다리고 있습니다. 상세는 6절.
+- **결과:** TASK-001은 시연 스크립트로 미션 8절 흐름을 확인했습니다(사용자 확인, 2026-11-29). TASK-002는 시연 demo2와 직접 입력으로 LOG·ANCESTORS를 확인했습니다(사용자 확인, 2026-11-29). TASK-003은 시연 demo3과 직접 입력으로 PATH를 확인했습니다(사용자 확인, 2026-11-29). 상세는 6절.
 - **범위 밖 (이후 TASK):** 역색인·SEARCH(TASK-004), 정렬·`LOG --sort-by`(TASK-005), 보너스 MERGE·DIFF·정렬 비교(TASK-006~008). 파일 저장은 하지 않습니다.
 - **관련 파일:** [python/main.py](/python/main.py), [python/repository.py](/python/repository.py), [python/graph.py](/python/graph.py), [cpp-practice/](/cpp-practice/Graph.h), [scripts/demo1.py](/scripts/demo1.py), [scripts/demo2.py](/scripts/demo2.py), [scripts/demo3.py](/scripts/demo3.py), [TASK-001](/docs/tasks/TASK-001.md), [TASK-002](/docs/tasks/TASK-002.md), [TASK-003](/docs/tasks/TASK-003.md), [시연 시나리오](/docs/demo-scenario.md)
 
@@ -260,7 +260,7 @@ mini-git> quit
 | TASK-003 C++ `./build/graph` PATH 10줄(분기·동률·짧은 길이 우선·연결 없음), sanitizer 빌드 경고 없음 | Claude | 통과 |
 | TASK-003 Python 포팅: C++ 케이스 + 고립 루트 11/11, `execute` 경유 출력·에러 문구 | Claude | 통과 |
 | `demo3.py --auto` 파이프 모드, 기대값을 틀리면 실패로 표시 | Claude | 24/24 통과 (분기 그래프 PATH 12 + No path 6 + 에러 6) |
-| TASK-003 시연 demo3·직접 입력 | 사용자 | 대기 |
+| TASK-003 시연 demo3·직접 입력 | 사용자 | 확인 |
 
 - 한계: 저장소는 메모리에만 있어 종료하면 사라집니다.
 - 한계: 커밋에는 파일 내용(스냅샷)이 없고 메시지·작성자·시각·부모만 있습니다.
