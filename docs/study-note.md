@@ -3,11 +3,11 @@
 ## 1. 한눈에 보기
 
 - **목적:** Git 커밋이 부모를 가리키는 그래프(DAG)이고, 브랜치는 커밋 하나를 가리키는 이름일 뿐이라는 것을 직접 만들어 확인합니다.
-- **기능 (현재 TASK-007까지):** `mini-git>` REPL, 명령 파서, `INIT`·`BRANCH`·`SWITCH`·`COMMIT`, 커밋 노드와 hash 생성, `LOG`(위상 정렬)·`ANCESTORS`(조상 탐색)·`PATH`(무방향 최단 경로, 동률이면 사전순 최소), 역색인 2종과 `SEARCH <keyword>`·`SEARCH --author=<name>`, 직접 구현한 안정 병합 정렬과 `LOG --sort-by=date|author`, 보너스 `MERGE <branch>`(부모 2개인 merge commit)·`DIFF <file1> <file2>`(LCS 줄 단위 비교).
-- **직접 작성 / 가져다 쓴 것:** 저장소 구조·명령 처리·hash 재시도·역색인·병합 정렬·LCS diff는 직접 작성했습니다(`sorted()`·`list.sort()` 없음). Kahn 위상 정렬·BFS 조상 탐색·최단 경로는 사용자가 C++([cpp-practice/Graph.cpp](/cpp-practice/Graph.cpp))로 직접 구현하고 Python으로 포팅했습니다. 표준 라이브러리 `shlex`(따옴표 분리), `hashlib`(sha1), `datetime`(timestamp), `dataclasses`, `collections.deque`(큐)·`defaultdict`(없는 키를 0·빈 목록으로)만 씁니다. 그래프 라이브러리는 쓰지 않습니다.
+- **기능 (현재 TASK-008까지):** `mini-git>` REPL, 명령 파서, `INIT`·`BRANCH`·`SWITCH`·`COMMIT`, 커밋 노드와 hash 생성, `LOG`(위상 정렬)·`ANCESTORS`(조상 탐색)·`PATH`(무방향 최단 경로, 동률이면 사전순 최소), 역색인 2종과 `SEARCH <keyword>`·`SEARCH --author=<name>`, 직접 구현한 안정 병합 정렬과 `LOG --sort-by=date|author`, 보너스 `MERGE <branch>`(부모 2개인 merge commit)·`DIFF <file1> <file2>`(LCS 줄 단위 비교), 정렬 3종(병합·힙·삽입) 실행 시간 비교 스크립트.
+- **직접 작성 / 가져다 쓴 것:** 저장소 구조·명령 처리·hash 재시도·역색인·병합·힙·삽입 정렬·LCS diff는 직접 작성했습니다(`sorted()`·`list.sort()` 없음). Kahn 위상 정렬·BFS 조상 탐색·최단 경로는 사용자가 C++([cpp-practice/Graph.cpp](/cpp-practice/Graph.cpp))로 직접 구현하고 Python으로 포팅했습니다. 표준 라이브러리 `shlex`(따옴표 분리), `hashlib`(sha1), `datetime`(timestamp), `dataclasses`, `collections.deque`(큐)·`defaultdict`(없는 키를 0·빈 목록으로), 실행 시간 비교용 `random`(시드 고정 입력)·`time.perf_counter`(시간 측정)만 씁니다. 그래프 라이브러리는 쓰지 않습니다.
 - **결과:** TASK-001은 시연 스크립트로 미션 8절 흐름을 확인했습니다(사용자 확인, 2026-11-29). TASK-002는 시연 demo2와 직접 입력으로 LOG·ANCESTORS를 확인했습니다(사용자 확인, 2026-11-29). TASK-003은 시연 demo3과 직접 입력으로 PATH를 확인했습니다(사용자 확인, 2026-11-29). 상세는 6절.
-- **범위 밖 (이후 TASK):** 보너스 정렬 비교(TASK-008). 파일 저장·merge 충돌 처리는 하지 않습니다.
-- **관련 파일:** [python/main.py](/python/main.py), [python/repository.py](/python/repository.py), [python/graph.py](/python/graph.py), [python/index.py](/python/index.py), [python/sorting.py](/python/sorting.py), [python/diff.py](/python/diff.py), [cpp-practice/](/cpp-practice/Graph.h), [scripts/demo1.py](/scripts/demo1.py), [scripts/demo2.py](/scripts/demo2.py), [scripts/demo3.py](/scripts/demo3.py), [scripts/demo4.py](/scripts/demo4.py), [scripts/demo5.py](/scripts/demo5.py), [scripts/demo6.py](/scripts/demo6.py), [scripts/demo7.py](/scripts/demo7.py), [TASK-001](/docs/tasks/TASK-001.md), [TASK-002](/docs/tasks/TASK-002.md), [TASK-003](/docs/tasks/TASK-003.md), [TASK-004](/docs/tasks/TASK-004.md), [TASK-005](/docs/tasks/TASK-005.md), [TASK-006](/docs/tasks/TASK-006.md), [TASK-007](/docs/tasks/TASK-007.md), [시연 시나리오](/docs/demo-scenario.md)
+- **범위 밖:** 파일 저장·merge 충돌 처리는 하지 않습니다.
+- **관련 파일:** [python/main.py](/python/main.py), [python/repository.py](/python/repository.py), [python/graph.py](/python/graph.py), [python/index.py](/python/index.py), [python/sorting.py](/python/sorting.py), [python/benchmark.py](/python/benchmark.py), [python/diff.py](/python/diff.py), [cpp-practice/](/cpp-practice/Graph.h), [scripts/demo1.py](/scripts/demo1.py), [scripts/demo2.py](/scripts/demo2.py), [scripts/demo3.py](/scripts/demo3.py), [scripts/demo4.py](/scripts/demo4.py), [scripts/demo5.py](/scripts/demo5.py), [scripts/demo6.py](/scripts/demo6.py), [scripts/demo7.py](/scripts/demo7.py), [TASK-001](/docs/tasks/TASK-001.md), [TASK-002](/docs/tasks/TASK-002.md), [TASK-003](/docs/tasks/TASK-003.md), [TASK-004](/docs/tasks/TASK-004.md), [TASK-005](/docs/tasks/TASK-005.md), [TASK-006](/docs/tasks/TASK-006.md), [TASK-007](/docs/tasks/TASK-007.md), [TASK-008](/docs/tasks/TASK-008.md), [시연 시나리오](/docs/demo-scenario.md)
 
 ## 2. 구조
 
@@ -32,7 +32,7 @@
                                              +-------------------+
 ```
 
-`main.py`는 입력을 해석하고 출력 문구를 만드는 일만 하고, 상태는 모두 `Repository`가 가집니다. 탐색 알고리즘은 `graph.py`에 따로 두어(미션 7절 "알고리즘 로직 분리") `commits` dict만 받아 읽고 결과 목록을 돌려줍니다. 역색인은 `index.py`의 `InvertedIndex`로 분리했습니다. `Repository`가 하나를 가지고 COMMIT 때 갱신하며, SEARCH는 이 색인만 조회합니다. 정렬은 `sorting.py`의 `merge_sort`로 분리했고, 커밋 목록과 key 함수만 받아 새 리스트를 돌려줍니다(`LOG --sort-by`). DIFF는 저장소를 거치지 않습니다. `execute`가 `read_lines`로 두 파일을 읽고 `diff.py`의 `diff_lines`에 줄 목록만 넘깁니다. 에러는 어디서 나든 `MiniGitError`로 올라와 REPL이 문구만 출력합니다.
+`main.py`는 입력을 해석하고 출력 문구를 만드는 일만 하고, 상태는 모두 `Repository`가 가집니다. 탐색 알고리즘은 `graph.py`에 따로 두어(미션 7절 "알고리즘 로직 분리") `commits` dict만 받아 읽고 결과 목록을 돌려줍니다. 역색인은 `index.py`의 `InvertedIndex`로 분리했습니다. `Repository`가 하나를 가지고 COMMIT 때 갱신하며, SEARCH는 이 색인만 조회합니다. 정렬은 `sorting.py`의 `merge_sort`로 분리했고, 커밋 목록과 key 함수만 받아 새 리스트를 돌려줍니다(`LOG --sort-by`). 보너스 비교용 `heap_sort`·`insertion_sort`도 같은 파일에 두었고, REPL과 상관없는 `benchmark.py`만 이 둘을 씁니다. DIFF는 저장소를 거치지 않습니다. `execute`가 `read_lines`로 두 파일을 읽고 `diff.py`의 `diff_lines`에 줄 목록만 넘깁니다. 에러는 어디서 나든 `MiniGitError`로 올라와 REPL이 문구만 출력합니다.
 
 | 구성 요소 | 하는 일 | 코드 |
 | --- | --- | --- |
@@ -48,6 +48,9 @@
 | `shortest_path` | 무방향 최단 경로. goal에서 BFS로 거리표 → start에서 거리 1 작은 이웃 중 최소 hash로 전진 | [L76-130](/python/graph.py#L76) |
 | `InvertedIndex` | `keyword`·`author`(lower 키 → hash 목록). `add`로 갱신, `search_keyword`(AND)·`search_author`로 조회 | [L12-49](/python/index.py#L12) |
 | `merge_sort` | key 함수를 받아 오름차순 새 리스트를 돌려주는 안정 병합 정렬. `_merge`가 정렬된 두 리스트를 합침 | [L8-44](/python/sorting.py#L8) |
+| `heap_sort`·`_sift_down` | 보너스: 최대 힙을 만든 뒤 루트를 맨 뒤로 보내며 제자리 정렬(추가 메모리 O(1), 불안정) | [L47-84](/python/sorting.py#L47) |
+| `insertion_sort` | 보너스: 원소를 하나씩 꺼내 앞의 정렬된 구간에 끼워 넣는 제자리 안정 정렬(O(n²)) | [L87-104](/python/sorting.py#L87) |
+| `measure`·`main` (benchmark) | 보너스: 시드 고정 무작위 정수를 크기별로 만들어 세 정렬의 시간(ms)을 재고 오름차순인지 확인 | [L29-59](/python/benchmark.py#L29) |
 | `read_lines` | 파일을 UTF-8로 읽어 줄 목록으로. 못 읽으면 `Unknown file: <path>` | [L20-28](/python/main.py#L20) |
 | `diff_lines` | LCS 표로 두 줄 목록을 비교해 `(" "\|"-"\|"+", 줄)` 목록을 원래 순서로 | [L4-44](/python/diff.py#L4) |
 | `MiniGitError` | 사용자에게 보여 줄 문구를 담는 예외 | [L14-15](/python/repository.py#L14) |
@@ -132,7 +135,21 @@ merge 코드를 쓰면서 LOG·ANCESTORS·PATH는 한 줄도 바꾸지 않았습
 - **힙 정렬이 불안정한 이유:** 루트를 맨 끝과 바꾸는 순간 같은 값끼리의 순서가 뒤집힐 수 있습니다. 예: 최대 힙 `[2a, 2b, 1]` → 2a를 끝으로 보냄 → 다음에 2b를 그 앞에 둠 → 결과 `[1, 2b, 2a]`(a·b는 원래 순서 표시).
 - **Timsort와 병합 정렬의 관계:** 병합 정렬의 개량형입니다. 처음부터 반씩 쪼개지 않고, 입력에 이미 있는 정렬된 구간을 그대로 run으로 씁니다. 그래서 거의 정렬된 입력은 O(n)에 끝납니다. 이 프로젝트의 커밋 목록은 생성 순서라 timestamp 기준으로 이미 정렬되어 있으므로, Timsort였다면 `--sort-by=date`는 run 하나로 끝났을 것입니다.
 - **이 프로젝트가 병합 정렬을 고른 이유:** 동률(같은 작성자·같은 초)을 생성 순서로 남기려면 **안정 정렬**이어야 합니다. 퀵·힙은 여기서 빠지고, 안정이면서 직접 설명하고 구현할 수 있는 가장 단순한 것이 병합 정렬입니다. 메모리 O(n)은 커밋 수 정도라 문제가 되지 않습니다.
-- **보너스 TASK-008(정렬 2종 실행 시간 비교)과의 연결:** 두 번째 알고리즘을 고를 때 이 표를 참고하면 됩니다. 예를 들어 퀵 정렬과 비교하면 "이미 정렬된 입력"에서 최악 O(n²)이 실행 시간으로 드러납니다.
+- **보너스 TASK-008(정렬 실행 시간 비교)과의 연결:** 이 표에서 병합 정렬과 복잡도가 같으면서 추가 메모리가 O(1)인 **힙 정렬**을 골랐고, 차이가 실행 시간으로 크게 드러나는 O(n²) **삽입 정렬**을 더했습니다(사용자 결정). 퀵 정렬은 최악 O(n²)이고 재귀 스택 O(log n)을 써서 "같은 복잡도 + 메모리 덜 씀" 조건에 힙보다 덜 맞습니다.
+
+### 삽입 정렬과 힙 정렬 (TASK-008 비교 대상)
+
+**삽입 정렬**은 카드를 손에 쥐고 정리하는 방식입니다. 앞부분을 항상 정렬된 상태로 두고, 다음 원소를 꺼내 자기보다 큰 원소를 한 칸씩 뒤로 밀어 빈자리에 넣습니다([L94-104](/python/sorting.py#L94)). i번째 원소는 최대 i칸을 밀어야 하므로 1 + 2 + … + (n-1) = **O(n²)**입니다. 무작위 입력에서는 평균 i/2칸이라 여전히 O(n²)이고, 이미 정렬된 입력은 한 칸도 밀지 않아 O(n)입니다. 더 큰(`>`) 원소만 밀고 같은 값 앞에서 멈추므로 **안정 정렬**입니다([L100](/python/sorting.py#L100)).
+
+**힙 정렬**은 리스트를 그대로 완전 이진 트리로 봅니다. i번 칸의 자식은 2i+1, 2i+2번 칸입니다([L72](/python/sorting.py#L72)). 먼저 자식이 있는 마지막 칸부터 거꾸로 "내려보내기"를 해서 모든 부모가 자식보다 큰 **최대 힙**을 만듭니다([L57-58](/python/sorting.py#L57)). 그러면 맨 앞(루트)이 최댓값이므로, 루트를 정렬되지 않은 구간의 맨 뒤와 바꾸고 구간을 한 칸 줄인 뒤 새 루트를 다시 내려보냅니다([L61-63](/python/sorting.py#L61)). 내려보내기는 트리 높이 log n만큼이고 n번 반복하므로 **최악도 O(n log n)**입니다. 자리 바꾸기만 하고 내려보내기도 재귀 없이 반복문이라 **추가 메모리 O(1)**입니다. 대신 멀리 떨어진 원소끼리 바꾸므로 불안정합니다(위 표 아래 예시).
+
+| 정렬 | 평균 | 최악 | 추가 메모리 | 안정 | 이 프로젝트에서 |
+| --- | --- | --- | --- | --- | --- |
+| 병합 | O(n log n) | O(n log n) | O(n) | ✅ | `LOG --sort-by` + 비교 |
+| 힙 | O(n log n) | O(n log n) | O(1) | ❌ | 비교만 |
+| 삽입 | O(n²) | O(n²) | O(1) | ✅ | 비교만 |
+
+힙·삽입 정렬은 메모리를 아끼는 것이 장점이라 새 리스트를 만들지 않고 **입력 리스트를 직접 바꾸고 `None`을 돌려줍니다.** `merge_sort`(새 리스트 반환)와 쓰는 법이 달라서, benchmark는 복사본을 넘기고 결과를 꺼내는 방식만 다르게 처리합니다([L34-42](/python/benchmark.py#L34)).
 
 ### 왜 DIFF는 LCS(최장 공통 부분 수열)로 비교하는가
 
@@ -347,7 +364,35 @@ LCS = Mini Git, init main, commit payment, end (4줄)
 
 동률일 때 `>=`로 삭제를 먼저 고르는 것은 출력 모양을 위한 선택입니다([L30-32](/python/diff.py#L30)). `>`로 바꿔도 공통 줄 수는 같고 `+`·`-` 순서만 바뀝니다.
 
-### 4-11. 시연 스크립트
+### 4-11. 정렬 실행 시간 비교 (보너스)
+
+| 순서 | 하는 일 | 코드 |
+| --- | --- | --- |
+| 1 | `random.Random(42)`로 크기별(100·500·1000·2000·4000) 정수 리스트를 만듦. 시드가 같아 실행마다 같은 입력 | [L52-57](/python/benchmark.py#L52) |
+| 2 | 알고리즘마다 `list(data)`로 복사본을 만든 뒤(측정 밖) 시작 시각을 잼 | [L32-34](/python/benchmark.py#L32) |
+| 3 | 병합은 새 리스트를 받고, 힙·삽입은 복사본을 직접 정렬 | [L35-41](/python/benchmark.py#L35) |
+| 4 | 끝 시각과의 차이를 ms로 바꿈 | [L42](/python/benchmark.py#L42) |
+| 5 | 이웃한 두 값이 모두 앞 <= 뒤인지 확인(표준 정렬 API 없이). 아니면 `RuntimeError` | [L20-26](/python/benchmark.py#L20), [L44-45](/python/benchmark.py#L44) |
+| 6 | 크기마다 한 줄로 세 시간을 출력 | [L55-59](/python/benchmark.py#L55) |
+
+측정 결과(Claude가 한 번 실행, Python 3.12.13, macOS, 단위 ms):
+
+```text
+  size   merge(ms)    heap(ms)   insertion(ms)
+   100        1.03        0.18            0.21
+   500        1.17        1.32            6.27
+  1000        2.47        2.85           28.14
+  2000        5.50        6.29          113.84
+  4000       11.87       14.31          476.91
+```
+
+- **삽입 정렬은 크기가 2배면 약 4배:** 1000 → 2000 → 4000에서 28 → 114 → 477ms로 매번 약 4배입니다. O(n²)이라 n이 2배면 (2n)² = 4n²이기 때문입니다.
+- **병합·힙 정렬은 2배 남짓:** 같은 구간에서 2.5 → 5.5 → 11.9ms(병합), 2.9 → 6.3 → 14.3ms(힙)입니다. n log n은 n이 2배면 2 × (log 2n / log n)배라 2배보다 조금 큽니다. 4000개에서 삽입 정렬은 병합 정렬보다 약 40배 느립니다.
+- **힙이 병합보다 조금 느린 이유:** 복잡도는 같지만 힙은 내려보내기마다 key 비교가 두 번(두 자식 비교 + 부모와 비교)이고, 2i+1번처럼 멀리 떨어진 칸을 오가 캐시 효율이 나쁩니다. 힙의 장점은 속도가 아니라 **추가 메모리 O(1)**입니다.
+- **크기 100의 병합 1.03ms는 측정 잡음:** 첫 측정이라 함수 호출 준비 비용이 섞인 것으로 보입니다(500개보다 느림). 작은 입력에서는 상수 비용이 커서 삽입 정렬이 병합보다 빠를 수도 있습니다(Timsort가 짧은 구간에 삽입 정렬을 쓰는 이유). 반복 측정·평균은 이번 범위 밖입니다.
+- 시간은 컴퓨터·실행마다 달라지므로, 숫자 자체보다 **크기를 2배로 할 때 몇 배가 되는지**를 봅니다.
+
+### 4-12. 시연 스크립트
 
 TASK마다 시연 파일이 따로 있습니다. [scripts/demo1.py](/scripts/demo1.py)(TASK-001, 15단계)와 [scripts/demo2.py](/scripts/demo2.py)(TASK-002, 19단계), [scripts/demo3.py](/scripts/demo3.py)(TASK-003, 24단계), [scripts/demo4.py](/scripts/demo4.py)(TASK-004, 26단계), [scripts/demo5.py](/scripts/demo5.py)(TASK-005, 18단계), [scripts/demo6.py](/scripts/demo6.py)(TASK-006, 23단계), [scripts/demo7.py](/scripts/demo7.py)(TASK-007, 17단계)는 `parse_line`·`execute`를 같은 프로세스에서 호출하고, 실행 전 상태를 스냅샷으로 떠 둔 뒤 실행 후 화면에서 바뀐 칸만 초록으로 칠합니다. 각 TASK 완료 기준의 정상 동작과 에러 문구를 모두 단계로 넣었습니다. demo4는 상태 칸 아래에 keyword·author 색인도 보여 줍니다. demo2~6은 hash가 실행마다 달라서 시나리오에 `{c1}` 같은 자리표시를 쓰고 실행 직전에 실제 hash로 바꿉니다. demo7은 비교할 파일을 실행할 때 `build/tmp/demo7/`에 만들고, 상태 칸에 그 파일 내용을 보여 줍니다. 사용법과 화면 읽는 법은 [demo-scenario.md](/docs/demo-scenario.md)에 있습니다.
 
@@ -378,6 +423,9 @@ python3.12 scripts/demo4.py
 python3.12 scripts/demo5.py
 python3.12 scripts/demo6.py
 python3.12 scripts/demo7.py
+
+# [PC] Codyssey-B5-2-MiniGit — 보너스: 정렬 3종 실행 시간 비교 (크기 2배마다 삽입은 약 4배, 병합·힙은 2배 남짓)
+python3.12 python/benchmark.py
 ```
 
 ```bash
@@ -452,6 +500,9 @@ mini-git> quit
 | TASK-007 `diff_lines` 직접 호출: 빈 입력 한쪽·양쪽, 같음, 중간 교체, 앞·뒤 추가, 완전히 다름, `ABCBDAB`/`BDCABA`(LCS 4). 모든 경우에서 공통+삭제 = file1, 공통+추가 = file2 | Claude | 통과 |
 | `demo7.py --auto` 파이프 모드, 기존 demo1~6 자동 실행 | Claude | 17/17 통과 (비교 7 + 에러 7 + 저장소와 독립 3), 기존 15·19·24·26·18·23 모두 통과 |
 | TASK-007 시연 demo7·직접 입력 | 사용자 | 대기 |
+| TASK-008 `heap_sort`·`insertion_sort` 직접 호출: 빈 리스트·1개·같은 값·역순·이미 정렬·무작위 200개 결과가 `merge_sort`와 같음, 삽입 정렬이 같은 key의 입력 순서 유지(300개) | Claude | 13/13 통과 |
+| `python/benchmark.py` 실행(4-11 표), 기존 `demo5.py --auto` 회귀 | Claude | 표 출력·전체 0.7초, 18/18 통과 |
+| TASK-008 benchmark 실행·해석 | 사용자 | 대기 |
 
 - 한계: 저장소는 메모리에만 있어 종료하면 사라집니다.
 - 한계: 커밋에는 파일 내용(스냅샷)이 없고 메시지·작성자·시각·부모만 있습니다.
@@ -464,6 +515,7 @@ mini-git> quit
 - 한계: MERGE는 파일 내용이 없어 충돌도 없고, 부모 2개인 커밋만 만듭니다. 대상이 이미 현재 HEAD의 조상이어도 새 merge commit을 만들고(fast-forward·조상 판단 없음, 사용자 결정), 현재 브랜치에 커밋이 없으면 `Nothing to merge`입니다(실제 Git은 fast-forward).
 - 한계: merge 메시지 토큰은 `merge`, `branch`, `'feature'`(따옴표 포함)라 `search feature`로는 merge commit이 나오지 않습니다(SEARCH의 공백 split 규칙 그대로).
 - 한계: DIFF는 `splitlines`로 나누므로 마지막 줄 끝 개행 유무와 `\r\n`·`\n` 차이는 다름으로 보지 않습니다. 같은 줄도 모두 출력하며(hunk·`@@` 없음), 표가 O(n·m)이라 수만 줄 파일에는 느립니다.
+- 한계: 실행 시간 비교는 크기마다 1회 측정이라 작은 입력(100개)에서는 잡음이 큽니다. 입력도 무작위 정수 한 종류라, 이미 정렬된 입력(삽입 O(n))·역순 입력(삽입 최악)의 차이는 재지 않습니다. 메모리 사용량은 재지 않고 복잡도로만 설명합니다.
 - 한계: 순환 감지는 하지 않습니다. 커밋은 이미 있는 HEAD만 부모로 삼아 구조상 순환이 생길 수 없기 때문입니다.
 
 **더 보기**
@@ -508,6 +560,11 @@ mini-git> quit
 - Q. DIFF에서 같은 줄 번호끼리만 비교하면 어떤 입력에서 틀리나? → 답: 맨 앞에 한 줄이 끼어들면 뒤의 모든 줄이 다름으로 나옴. LCS는 공통 줄을 최대로 남겨 `+` 한 줄로 끝남. 근거: [L15-20](/python/diff.py#L15)
 - Q. LCS 표를 뒤에서부터 채운 이유는? → 답: `(0, 0)`부터 앞으로 따라가며 결과를 바로 쌓을 수 있어 뒤집을 필요가 없음. 근거: [L12-13](/python/diff.py#L12), [L22-36](/python/diff.py#L22)
 - Q. (예측) file1 = `x, y`, file2 = `p, q`의 DIFF 출력은? → 답: `- x`, `- y`, `+ p`, `+ q`. 공통이 없고 동률마다 삭제를 먼저 고름. 근거: [L30-32](/python/diff.py#L30)
+- Q. 병합 정렬과 복잡도가 같으면서 메모리를 덜 쓰는 정렬로 무엇을 골랐고, 대가는? → 답: 힙 정렬. 최악도 O(n log n)이고 추가 메모리 O(1)이지만 불안정하고, 실제로는 병합보다 조금 느림. 근거: [L47-63](/python/sorting.py#L47)
+- Q. (예측) benchmark에서 크기를 4000 → 8000으로 늘리면 삽입 정렬 시간은? → 답: 약 4배(O(n²)). 병합·힙은 2배 남짓. 근거: 4-11 측정표
+- Q. 힙 정렬의 내려보내기에서 두 자식 중 큰 쪽과 바꾸는 이유는? → 답: 작은 쪽과 바꾸면 올라간 자식이 다른 자식보다 작아 최대 힙 규칙이 깨짐. 근거: [L76-78](/python/sorting.py#L76)
+- Q. 삽입 정렬에서 `>`를 `>=`로 바꾸면? → 답: 정렬은 되지만 같은 값도 밀어서 순서가 뒤집혀 불안정해짐. 근거: [L100](/python/sorting.py#L100)
+- Q. benchmark에서 복사를 시간 측정 밖에서 하는 이유는? → 답: 세 알고리즘이 같은 입력을 정렬하게 하고, 정렬 시간만 비교하려고. 근거: [L31-34](/python/benchmark.py#L31)
 - Q. DIFF의 시간·공간 복잡도는? → 답: 둘 다 O(n·m). (n+1)×(m+1) 표를 한 번씩 채움. 근거: [L14-20](/python/diff.py#L14)
 
 ## 부록
