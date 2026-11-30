@@ -7,7 +7,7 @@
 ## 실행
 
 ```bash
-python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002~006은 demo2.py~demo6.py)
+python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002~007은 demo2.py~demo7.py)
 python3.12 scripts/demo1.py --auto                        # 끝까지 자동
 python3.12 scripts/demo1.py --auto | tee build/demo.log   # 한 줄 로그로 저장
 ```
@@ -129,7 +129,8 @@ hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main 
 | SEARCH | TASK-004 시연 [demo4.py](/scripts/demo4.py)에서 확인 (아래 절) |
 | `LOG --sort-by` | TASK-005 시연 [demo5.py](/scripts/demo5.py)에서 확인 (아래 절) |
 | MERGE (보너스) | TASK-006 시연 [demo6.py](/scripts/demo6.py)에서 확인 (아래 절) |
-| 보너스 DIFF·정렬 비교 | 구현 전 (TASK-007~008) |
+| DIFF (보너스) | TASK-007 시연 [demo7.py](/scripts/demo7.py)에서 확인 (아래 절) |
+| 보너스 정렬 비교 | 구현 전 (TASK-008) |
 
 TASK가 끝날 때마다 `scripts/demoN.py`(N = TASK 번호)를 같은 형식으로 새로 만들고 이 문서에 그 TASK 절을 더합니다. 시연에는 그 TASK 완료 기준의 정상 동작과 에러 문구를 빠짐없이 넣고(종료 제외), 입력하는 명령은 모두 단계로 보여 줍니다.
 
@@ -421,3 +422,69 @@ c1 ─┬─ c2 (feature) ─┐
 | --- | --- |
 | PATH 동률 판정 `path_tie_out` | [L63-72](/scripts/demo6.py#L63) |
 | 시나리오 목록(INVALID 포함) | [L75-113](/scripts/demo6.py#L75) |
+
+## TASK-007 시연 (demo7.py)
+
+```bash
+python3.12 scripts/demo7.py            # 엔터로 한 단계씩
+python3.12 scripts/demo7.py --auto     # 끝까지 자동
+```
+
+[demo7.py](/scripts/demo7.py)는 demo6.py와 색·조작·로그 형식이 같습니다. 바뀐 것은 네 가지입니다.
+
+- 시작할 때 비교할 파일을 `build/tmp/demo7/`에 만듭니다(매번 같은 내용으로 덮어씀). 이 폴더 밖의 파일은 건드리지 않습니다.
+- 명령의 상대 경로가 실행 위치와 상관없이 같도록 저장소 루트로 이동한 뒤 실행합니다.
+- 상태 칸은 저장소 표와 비교 파일 내용(줄은 ` / `로 구분)만 보여 줍니다. DIFF는 브랜치·커밋을 바꾸지 않아 브랜치·커밋 목록은 뺐습니다.
+- DIFF 출력이 최대 7줄이라 출력 칸을 8줄로 잡았습니다. 화면 높이는 25줄로 고정입니다.
+
+시나리오 3개에 단계 17개이고, [TASK-007](/docs/tasks/TASK-007.md) 완료 기준 1~4를 모두 덮습니다.
+
+| 파일 | 내용 |
+| --- | --- |
+| `a.txt` | Mini Git / init main / commit login / commit payment / end |
+| `b.txt` | Mini Git / init main / commit login page / commit payment / merge feature / end |
+| `same.txt` | `a.txt`와 같음 |
+| `empty.txt` | 빈 파일 |
+| `my notes.txt` | Mini Git / end (공백 든 이름) |
+| `latin1.txt` | `café`를 latin-1로 저장(UTF-8 아님) |
+| `folder/` | 디렉터리 |
+
+시나리오 1(INIT 없이 비교)은 빈 저장소에서 시작합니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 001 | `diff a.txt b.txt` | 바뀐 줄은 `- commit login` 다음 `+ commit login page`, 끼어든 줄은 `+ merge feature`, 나머지 4줄은 공통 |
+| 002 | `diff b.txt a.txt` | 순서를 바꾸면 `+`·`-`가 뒤바뀜 |
+| 003 | `diff a.txt same.txt` | `No differences` |
+| 004-005 | `diff empty.txt a.txt`, `diff a.txt empty.txt` | 모든 줄이 `+` / 모든 줄이 `-` |
+| 006 | `diff empty.txt empty.txt` | `No differences` |
+| 007 | `DIFF "my notes.txt" a.txt` | 명령어 대소문자 무시, 따옴표 경로, 사이에 끼어든 3줄이 `+` |
+
+시나리오 2(에러 문구)는 빈 저장소에서 시작합니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 008-010 | `diff`, `diff a.txt`, `diff a.txt b.txt same.txt` | 인자가 2개가 아니면 `Invalid args` |
+| 011-012 | `diff nope.txt a.txt`, `diff a.txt nope.txt` | 어느 쪽이든 없는 파일 → `Unknown file: <path>` |
+| 013 | `diff folder a.txt` | 디렉터리 → `Unknown file: <path>` |
+| 014 | `diff latin1.txt a.txt` | UTF-8 아님 → `Unknown file: <path>` |
+
+시나리오 3(저장소와 독립)은 INIT·COMMIT 뒤에도 같은 결과가 나오고, 상태 칸의 커밋 수·브랜치가 그대로인 것을 봅니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 015-016 | `init "Alice"` → `commit "Initial commit"` | 커밋 1개 (COMMIT 출력은 판정하지 않음) |
+| 017 | `diff a.txt b.txt` | TASK-001과 같은 출력, 커밋 수 1 그대로 |
+
+명령의 경로는 실제로는 `build/tmp/demo7/a.txt`처럼 전체 경로로 입력하며, 표에서는 파일 이름만 적었습니다.
+
+| 미션 원문 | 보여 주는 것 | TASK |
+| --- | --- | --- |
+| 5절 Diff — BONUS-2 | 두 텍스트 파일을 줄 단위로 비교, 추가(`+`)·삭제(`-`)·공통 구분 | 001-007, 017 |
+| 4절 CLI 공통 규칙 — REQ-002 | 대소문자 무시, 공백 든 인자는 따옴표로, `Invalid args`와 `Unknown <대상>: <값>` 형식 에러 | 007-014 |
+
+| 내용 | 코드 |
+| --- | --- |
+| 시연 파일 정의·생성 | [L28-53](/scripts/demo7.py#L28) |
+| 시나리오 목록(A_TO_B·B_TO_A 기대 출력 포함) | [L60-116](/scripts/demo7.py#L60) |
+| 상태 칸(저장소 표·파일 내용) | [L165-185](/scripts/demo7.py#L165) |

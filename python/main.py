@@ -2,6 +2,7 @@
 
 import shlex
 
+from diff import diff_lines
 from graph import ancestors, shortest_path, topological_order
 from repository import MiniGitError, Repository
 from sorting import merge_sort
@@ -14,6 +15,17 @@ def parse_line(line: str) -> list[str]:
     except ValueError:
         # 닫히지 않은 따옴표 같은 입력
         raise MiniGitError("Invalid args")
+
+
+def read_lines(path: str) -> list[str]:
+    """텍스트 파일을 UTF-8로 읽어 줄 목록으로 돌려준다. 읽을 수 없으면 Unknown file."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            # splitlines라 마지막 줄 끝 개행 유무와 \r\n·\n 차이는 비교하지 않는다.
+            return f.read().splitlines()
+    except (OSError, UnicodeDecodeError):
+        # 없음·디렉터리·권한(OSError), UTF-8 아님(UnicodeDecodeError)을 한 문구로 묶는다.
+        raise MiniGitError(f"Unknown file: {path}")
 
 
 def execute(repo: Repository, tokens: list[str]) -> str:
@@ -146,6 +158,18 @@ def execute(repo: Repository, tokens: list[str]) -> str:
             lines.append(f"- {h}: {repo.commits[h].message}")
 
         return "\n".join(lines)
+
+    if command == "diff":
+        if len(args) != 2:
+            raise MiniGitError("Invalid args")
+
+        # 저장소를 쓰지 않는 파일 비교라 INIT 없이도 실행한다.
+        result = diff_lines(read_lines(args[0]), read_lines(args[1]))
+
+        if all(op == " " for op, _ in result):
+            return "No differences"
+
+        return "\n".join(f"{op} {line}" for op, line in result)
 
     raise MiniGitError(f"Unknown command: {tokens[0]}")
 

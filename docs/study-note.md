@@ -3,11 +3,11 @@
 ## 1. 한눈에 보기
 
 - **목적:** Git 커밋이 부모를 가리키는 그래프(DAG)이고, 브랜치는 커밋 하나를 가리키는 이름일 뿐이라는 것을 직접 만들어 확인합니다.
-- **기능 (현재 TASK-006까지):** `mini-git>` REPL, 명령 파서, `INIT`·`BRANCH`·`SWITCH`·`COMMIT`, 커밋 노드와 hash 생성, `LOG`(위상 정렬)·`ANCESTORS`(조상 탐색)·`PATH`(무방향 최단 경로, 동률이면 사전순 최소), 역색인 2종과 `SEARCH <keyword>`·`SEARCH --author=<name>`, 직접 구현한 안정 병합 정렬과 `LOG --sort-by=date|author`, 보너스 `MERGE <branch>`(부모 2개인 merge commit).
-- **직접 작성 / 가져다 쓴 것:** 저장소 구조·명령 처리·hash 재시도·역색인·병합 정렬은 직접 작성했습니다(`sorted()`·`list.sort()` 없음). Kahn 위상 정렬·BFS 조상 탐색·최단 경로는 사용자가 C++([cpp-practice/Graph.cpp](/cpp-practice/Graph.cpp))로 직접 구현하고 Python으로 포팅했습니다. 표준 라이브러리 `shlex`(따옴표 분리), `hashlib`(sha1), `datetime`(timestamp), `dataclasses`, `collections.deque`(큐)·`defaultdict`(없는 키를 0·빈 목록으로)만 씁니다. 그래프 라이브러리는 쓰지 않습니다.
+- **기능 (현재 TASK-007까지):** `mini-git>` REPL, 명령 파서, `INIT`·`BRANCH`·`SWITCH`·`COMMIT`, 커밋 노드와 hash 생성, `LOG`(위상 정렬)·`ANCESTORS`(조상 탐색)·`PATH`(무방향 최단 경로, 동률이면 사전순 최소), 역색인 2종과 `SEARCH <keyword>`·`SEARCH --author=<name>`, 직접 구현한 안정 병합 정렬과 `LOG --sort-by=date|author`, 보너스 `MERGE <branch>`(부모 2개인 merge commit)·`DIFF <file1> <file2>`(LCS 줄 단위 비교).
+- **직접 작성 / 가져다 쓴 것:** 저장소 구조·명령 처리·hash 재시도·역색인·병합 정렬·LCS diff는 직접 작성했습니다(`sorted()`·`list.sort()` 없음). Kahn 위상 정렬·BFS 조상 탐색·최단 경로는 사용자가 C++([cpp-practice/Graph.cpp](/cpp-practice/Graph.cpp))로 직접 구현하고 Python으로 포팅했습니다. 표준 라이브러리 `shlex`(따옴표 분리), `hashlib`(sha1), `datetime`(timestamp), `dataclasses`, `collections.deque`(큐)·`defaultdict`(없는 키를 0·빈 목록으로)만 씁니다. 그래프 라이브러리는 쓰지 않습니다.
 - **결과:** TASK-001은 시연 스크립트로 미션 8절 흐름을 확인했습니다(사용자 확인, 2026-11-29). TASK-002는 시연 demo2와 직접 입력으로 LOG·ANCESTORS를 확인했습니다(사용자 확인, 2026-11-29). TASK-003은 시연 demo3과 직접 입력으로 PATH를 확인했습니다(사용자 확인, 2026-11-29). 상세는 6절.
-- **범위 밖 (이후 TASK):** 보너스 DIFF·정렬 비교(TASK-007~008). 파일 저장·merge 충돌 처리는 하지 않습니다.
-- **관련 파일:** [python/main.py](/python/main.py), [python/repository.py](/python/repository.py), [python/graph.py](/python/graph.py), [python/index.py](/python/index.py), [python/sorting.py](/python/sorting.py), [cpp-practice/](/cpp-practice/Graph.h), [scripts/demo1.py](/scripts/demo1.py), [scripts/demo2.py](/scripts/demo2.py), [scripts/demo3.py](/scripts/demo3.py), [scripts/demo4.py](/scripts/demo4.py), [scripts/demo5.py](/scripts/demo5.py), [scripts/demo6.py](/scripts/demo6.py), [TASK-001](/docs/tasks/TASK-001.md), [TASK-002](/docs/tasks/TASK-002.md), [TASK-003](/docs/tasks/TASK-003.md), [TASK-004](/docs/tasks/TASK-004.md), [TASK-005](/docs/tasks/TASK-005.md), [TASK-006](/docs/tasks/TASK-006.md), [시연 시나리오](/docs/demo-scenario.md)
+- **범위 밖 (이후 TASK):** 보너스 정렬 비교(TASK-008). 파일 저장·merge 충돌 처리는 하지 않습니다.
+- **관련 파일:** [python/main.py](/python/main.py), [python/repository.py](/python/repository.py), [python/graph.py](/python/graph.py), [python/index.py](/python/index.py), [python/sorting.py](/python/sorting.py), [python/diff.py](/python/diff.py), [cpp-practice/](/cpp-practice/Graph.h), [scripts/demo1.py](/scripts/demo1.py), [scripts/demo2.py](/scripts/demo2.py), [scripts/demo3.py](/scripts/demo3.py), [scripts/demo4.py](/scripts/demo4.py), [scripts/demo5.py](/scripts/demo5.py), [scripts/demo6.py](/scripts/demo6.py), [scripts/demo7.py](/scripts/demo7.py), [TASK-001](/docs/tasks/TASK-001.md), [TASK-002](/docs/tasks/TASK-002.md), [TASK-003](/docs/tasks/TASK-003.md), [TASK-004](/docs/tasks/TASK-004.md), [TASK-005](/docs/tasks/TASK-005.md), [TASK-006](/docs/tasks/TASK-006.md), [TASK-007](/docs/tasks/TASK-007.md), [시연 시나리오](/docs/demo-scenario.md)
 
 ## 2. 구조
 
@@ -32,13 +32,13 @@
                                              +-------------------+
 ```
 
-`main.py`는 입력을 해석하고 출력 문구를 만드는 일만 하고, 상태는 모두 `Repository`가 가집니다. 탐색 알고리즘은 `graph.py`에 따로 두어(미션 7절 "알고리즘 로직 분리") `commits` dict만 받아 읽고 결과 목록을 돌려줍니다. 역색인은 `index.py`의 `InvertedIndex`로 분리했습니다. `Repository`가 하나를 가지고 COMMIT 때 갱신하며, SEARCH는 이 색인만 조회합니다. 정렬은 `sorting.py`의 `merge_sort`로 분리했고, 커밋 목록과 key 함수만 받아 새 리스트를 돌려줍니다(`LOG --sort-by`). 에러는 어디서 나든 `MiniGitError`로 올라와 REPL이 문구만 출력합니다.
+`main.py`는 입력을 해석하고 출력 문구를 만드는 일만 하고, 상태는 모두 `Repository`가 가집니다. 탐색 알고리즘은 `graph.py`에 따로 두어(미션 7절 "알고리즘 로직 분리") `commits` dict만 받아 읽고 결과 목록을 돌려줍니다. 역색인은 `index.py`의 `InvertedIndex`로 분리했습니다. `Repository`가 하나를 가지고 COMMIT 때 갱신하며, SEARCH는 이 색인만 조회합니다. 정렬은 `sorting.py`의 `merge_sort`로 분리했고, 커밋 목록과 key 함수만 받아 새 리스트를 돌려줍니다(`LOG --sort-by`). DIFF는 저장소를 거치지 않습니다. `execute`가 `read_lines`로 두 파일을 읽고 `diff.py`의 `diff_lines`에 줄 목록만 넘깁니다. 에러는 어디서 나든 `MiniGitError`로 올라와 REPL이 문구만 출력합니다.
 
 | 구성 요소 | 하는 일 | 코드 |
 | --- | --- | --- |
-| `main()` | 프롬프트 반복, exit·quit·Ctrl-D 종료, 에러 문구 출력 | [L153-176](/python/main.py#L153) |
-| `parse_line` | 따옴표를 고려해 토큰 분리, 닫히지 않은 따옴표는 `Invalid args` | [L10-16](/python/main.py#L10) |
-| `execute` | 명령 이름(소문자) 분기, 인자 개수 검사, 출력 문구 생성 | [L19-150](/python/main.py#L19) |
+| `main()` | 프롬프트 반복, exit·quit·Ctrl-D 종료, 에러 문구 출력 | [L177-200](/python/main.py#L177) |
+| `parse_line` | 따옴표를 고려해 토큰 분리, 닫히지 않은 따옴표는 `Invalid args` | [L11-17](/python/main.py#L11) |
+| `execute` | 명령 이름(소문자) 분기, 인자 개수 검사, 출력 문구 생성 | [L31-174](/python/main.py#L31) |
 | `Commit` | 커밋 노드: hash·message·author·timestamp·parents·branch | [L19-27](/python/repository.py#L19) |
 | `Repository` | `commits`(hash → Commit), `branches`(이름 → HEAD hash), `current_branch` | [L30-48](/python/repository.py#L30) |
 | `require_init`·`get_commit` | INIT 전 검사, hash로 커밋 찾기(없으면 `Unknown commit`) | [L50-62](/python/repository.py#L50) |
@@ -48,6 +48,8 @@
 | `shortest_path` | 무방향 최단 경로. goal에서 BFS로 거리표 → start에서 거리 1 작은 이웃 중 최소 hash로 전진 | [L76-130](/python/graph.py#L76) |
 | `InvertedIndex` | `keyword`·`author`(lower 키 → hash 목록). `add`로 갱신, `search_keyword`(AND)·`search_author`로 조회 | [L12-49](/python/index.py#L12) |
 | `merge_sort` | key 함수를 받아 오름차순 새 리스트를 돌려주는 안정 병합 정렬. `_merge`가 정렬된 두 리스트를 합침 | [L8-44](/python/sorting.py#L8) |
+| `read_lines` | 파일을 UTF-8로 읽어 줄 목록으로. 못 읽으면 `Unknown file: <path>` | [L20-28](/python/main.py#L20) |
+| `diff_lines` | LCS 표로 두 줄 목록을 비교해 `(" "\|"-"\|"+", 줄)` 목록을 원래 순서로 | [L4-44](/python/diff.py#L4) |
 | `MiniGitError` | 사용자에게 보여 줄 문구를 담는 예외 | [L14-15](/python/repository.py#L14) |
 
 ## 3. 알아야 할 개념
@@ -109,11 +111,11 @@ merge 코드를 쓰면서 LOG·ANCESTORS·PATH는 한 줄도 바꾸지 않았습
 
 ### 왜 LOG --sort-by에 병합 정렬을 쓰는가 (안정성과 복잡도)
 
-미션 7절은 `sorted()`·`list.sort()`를 금지하고 "비교 기준을 바꿔 정렬"하라고 합니다. 그래서 정렬 함수가 비교할 값을 꺼내는 **key 함수**를 인자로 받게 했습니다. date면 `timestamp`, author면 `author.lower()`를 넘기고, 정렬 코드는 하나만 씁니다([L54-57](/python/main.py#L54)). timestamp는 `YYYY-MM-DD HH:MM:SS`처럼 큰 단위부터 0을 채운 고정 길이라 문자열 비교가 곧 시각 비교입니다.
+미션 7절은 `sorted()`·`list.sort()`를 금지하고 "비교 기준을 바꿔 정렬"하라고 합니다. 그래서 정렬 함수가 비교할 값을 꺼내는 **key 함수**를 인자로 받게 했습니다. date면 `timestamp`, author면 `author.lower()`를 넘기고, 정렬 코드는 하나만 씁니다([L66-69](/python/main.py#L66)). timestamp는 `YYYY-MM-DD HH:MM:SS`처럼 큰 단위부터 0을 채운 고정 길이라 문자열 비교가 곧 시각 비교입니다.
 
 병합 정렬은 리스트를 반씩 나눠 각각 정렬한 뒤, 앞에서부터 작은 것을 골라 합칩니다([L8-44](/python/sorting.py#L8)). 나누는 깊이가 log n이고 깊이마다 합치는 일이 모두 n번이라 **평균·최악 모두 O(n log n)**입니다. 입력이 이미 정렬되어 있든 거꾸로든 같습니다(퀵 정렬은 최악 O(n²)). 대가는 합칠 때 새 리스트를 만드는 **추가 메모리 O(n)**입니다.
 
-**안정 정렬**은 key가 같은 원소들이 입력 순서를 유지한다는 뜻입니다. 합칠 때 두 값이 같으면 `<=`로 왼쪽(원래 앞에 있던 원소)을 먼저 넣기 때문에 성립합니다([L33](/python/sorting.py#L33)). `<`로 쓰면 오른쪽이 먼저 들어가 순서가 뒤집힙니다. 입력은 `repo.commits.values()`로 생성 순서이므로, 미션이 "자유"로 남긴 동률 규칙이 자동으로 "생성 순서"가 됩니다([L75-77](/python/main.py#L75)). `--sort-by=author`에서 같은 작성자의 커밋이 생성(시각) 순서로 나오는 것이 이 덕분입니다.
+**안정 정렬**은 key가 같은 원소들이 입력 순서를 유지한다는 뜻입니다. 합칠 때 두 값이 같으면 `<=`로 왼쪽(원래 앞에 있던 원소)을 먼저 넣기 때문에 성립합니다([L33](/python/sorting.py#L33)). `<`로 쓰면 오른쪽이 먼저 들어가 순서가 뒤집힙니다. 입력은 `repo.commits.values()`로 생성 순서이므로, 미션이 "자유"로 남긴 동률 규칙이 자동으로 "생성 순서"가 됩니다([L87-89](/python/main.py#L87)). `--sort-by=author`에서 같은 작성자의 커밋이 생성(시각) 순서로 나오는 것이 이 덕분입니다.
 
 ### O(n log n) 정렬 비교 (병합·퀵·힙·Timsort)
 
@@ -132,28 +134,34 @@ merge 코드를 쓰면서 LOG·ANCESTORS·PATH는 한 줄도 바꾸지 않았습
 - **이 프로젝트가 병합 정렬을 고른 이유:** 동률(같은 작성자·같은 초)을 생성 순서로 남기려면 **안정 정렬**이어야 합니다. 퀵·힙은 여기서 빠지고, 안정이면서 직접 설명하고 구현할 수 있는 가장 단순한 것이 병합 정렬입니다. 메모리 O(n)은 커밋 수 정도라 문제가 되지 않습니다.
 - **보너스 TASK-008(정렬 2종 실행 시간 비교)과의 연결:** 두 번째 알고리즘을 고를 때 이 표를 참고하면 됩니다. 예를 들어 퀵 정렬과 비교하면 "이미 정렬된 입력"에서 최악 O(n²)이 실행 시간으로 드러납니다.
 
+### 왜 DIFF는 LCS(최장 공통 부분 수열)로 비교하는가
+
+같은 줄 번호끼리 비교하면 앞에 한 줄만 끼어들어도 뒤의 모든 줄이 "다름"이 됩니다. 그래서 두 파일에서 **순서를 지키며 공통으로 남길 수 있는 줄을 최대로** 고르고(LCS), 나머지를 삭제(`-`)·추가(`+`)로 봅니다. 공통이 최대이면 바뀐 줄 수가 최소가 됩니다.
+
+`dp[i][j]`는 `a[i:]`와 `b[j:]`의 LCS 길이입니다. 두 줄이 같으면 `1 + dp[i+1][j+1]`, 다르면 한쪽을 건너뛴 값 중 큰 쪽입니다([L15-20](/python/diff.py#L15)). 표를 뒤에서부터 채웠기 때문에 출력은 `(0, 0)`에서 앞으로 따라가며 바로 쌓을 수 있습니다. 앞에서부터 채우면 끝에서 거꾸로 따라간 뒤 결과를 뒤집어야 합니다. 표 크기 때문에 시간·메모리는 O(n·m)입니다.
+
 ## 4. 구현 흐름
 
 ### 4-1. 입력 → 토큰
 
 | 순서 | 하는 일 | 코드 |
 | --- | --- | --- |
-| 1 | `input("mini-git> ")`. Ctrl-D·Ctrl-C는 줄바꿈 후 종료 | [L158-163](/python/main.py#L158) |
-| 2 | `shlex.split`으로 분리. `commit "Add login"` → `["commit", "Add login"]` | [L13](/python/main.py#L13) |
-| 3 | 닫히지 않은 따옴표는 `ValueError` → `Invalid args` | [L14-16](/python/main.py#L14) |
-| 4 | 빈 줄은 건너뛰고, `exit`·`quit`(대소문자 무시)이면 루프 종료 | [L168-172](/python/main.py#L168) |
+| 1 | `input("mini-git> ")`. Ctrl-D·Ctrl-C는 줄바꿈 후 종료 | [L182-187](/python/main.py#L182) |
+| 2 | `shlex.split`으로 분리. `commit "Add login"` → `["commit", "Add login"]` | [L14](/python/main.py#L14) |
+| 3 | 닫히지 않은 따옴표는 `ValueError` → `Invalid args` | [L15-17](/python/main.py#L15) |
+| 4 | 빈 줄은 건너뛰고, `exit`·`quit`(대소문자 무시)이면 루프 종료 | [L192-196](/python/main.py#L192) |
 
 ### 4-2. 명령 분기 → 출력 문구
 
 | 순서 | 하는 일 | 코드 |
 | --- | --- | --- |
-| 1 | `tokens[0].lower()`로 대소문자 무시 | [L21](/python/main.py#L21) |
-| 2 | INIT·BRANCH·SWITCH·COMMIT은 인자 정확히 1개. `commit Add login`(인자 2개)·`commit ""`는 `Invalid args` | [L24-27](/python/main.py#L24) |
-| 3 | `Repository` 메서드 호출 후 미션 8절 문구로 출력 | [L31-49](/python/main.py#L31) |
-| 4 | LOG·ANCESTORS·PATH는 `graph` 함수로 결과를 받아 출력 (4-4~4-6) | [L51-119](/python/main.py#L51) |
-| 5 | 그 밖의 명령은 `Unknown command: <원문>` | [L150](/python/main.py#L150) |
+| 1 | `tokens[0].lower()`로 대소문자 무시 | [L33](/python/main.py#L33) |
+| 2 | INIT·BRANCH·SWITCH·COMMIT은 인자 정확히 1개. `commit Add login`(인자 2개)·`commit ""`는 `Invalid args` | [L36-39](/python/main.py#L36) |
+| 3 | `Repository` 메서드 호출 후 미션 8절 문구로 출력 | [L43-61](/python/main.py#L43) |
+| 4 | LOG·ANCESTORS·PATH는 `graph` 함수로 결과를 받아 출력 (4-4~4-6) | [L63-131](/python/main.py#L63) |
+| 5 | 그 밖의 명령은 `Unknown command: <원문>` | [L174](/python/main.py#L174) |
 
-에러는 모두 `MiniGitError(문구)`로 던집니다. 깊은 곳(`Repository`)에서 나도 REPL은 `print(e)` 한 줄로 처리하고([L175-176](/python/main.py#L175)), 에러가 나면 상태를 바꾸기 전에 멈춥니다.
+에러는 모두 `MiniGitError(문구)`로 던집니다. 깊은 곳(`Repository`)에서 나도 REPL은 `print(e)` 한 줄로 처리하고([L199-200](/python/main.py#L199)), 에러가 나면 상태를 바꾸기 전에 멈춥니다.
 
 ### 4-3. Repository 상태 변화
 
@@ -192,10 +200,10 @@ c1 ─┬─ c2 (feature)
 
 | 순서 | 하는 일 | 코드 |
 | --- | --- | --- |
-| 1 | 인자가 없으면 위상 정렬(인자가 있으면 4-8 `--sort-by`), INIT 전이면 `Not initialized` | [L73-79](/python/main.py#L73) |
+| 1 | 인자가 없으면 위상 정렬(인자가 있으면 4-8 `--sort-by`), INIT 전이면 `Not initialized` | [L85-91](/python/main.py#L85) |
 | 2 | parents(역간선)를 뒤집어 부모 → 자식 목록(`edges`)을 만들고, 부모마다 진입 차수를 1씩 올림. 루트·자식 없는 커밋은 `defaultdict`가 0·빈 목록으로 읽음 | [L22-29](/python/graph.py#L22) |
 | 3 | 진입 차수 0(루트)을 큐에 넣고, 꺼낼 때마다 자식의 차수를 1 줄여 0이 되면 큐에 넣음 | [L31-47](/python/graph.py#L31) |
-| 4 | 커밋이 없으면 `No commits`, 있으면 `commit hash (author, timestamp) [branch]` + 메시지 | [L81-89](/python/main.py#L81) |
+| 4 | 커밋이 없으면 `No commits`, 있으면 `commit hash (author, timestamp) [branch]` + 메시지 | [L93-101](/python/main.py#L93) |
 
 ```text
 준비      indegree = {c1:0, c2:1, c3:1, c4:1}   children = {c1:[c2,c3], c3:[c4]}   queue = [c1]
@@ -211,10 +219,10 @@ merge 커밋(부모 2개, 4-9)은 진입 차수가 2라 두 부모가 모두 꺼
 
 | 순서 | 하는 일 | 코드 |
 | --- | --- | --- |
-| 1 | 인자가 1개가 아니면 `Invalid args` | [L92-93](/python/main.py#L92) |
-| 2 | `get_commit`: INIT 전이면 `Not initialized`, 없는 hash면 `Unknown commit: <hash>` | [L95](/python/main.py#L95), [L55-62](/python/repository.py#L55) |
+| 1 | 인자가 1개가 아니면 `Invalid args` | [L104-105](/python/main.py#L104) |
+| 2 | `get_commit`: INIT 전이면 `Not initialized`, 없는 hash면 `Unknown commit: <hash>` | [L107](/python/main.py#L107), [L55-62](/python/repository.py#L55) |
 | 3 | 시작 커밋을 visited·큐에 넣고, 꺼낸 커밋의 parents 중 처음 보는 것만 결과·큐에 추가 | [L57-71](/python/graph.py#L57) |
-| 4 | 결과가 없으면(루트) `No ancestors`, 있으면 `Ancestors of <hash>:` + `- hash: message` | [L98-105](/python/main.py#L98) |
+| 4 | 결과가 없으면(루트) `No ancestors`, 있으면 `Ancestors of <hash>:` + `- hash: message` | [L110-117](/python/main.py#L110) |
 
 ```text
 ancestors c4
@@ -230,13 +238,13 @@ c1 꺼냄   parents [] (루트)        queue = []     → 끝. c2는 parents로 
 
 | 순서 | 하는 일 | 코드 |
 | --- | --- | --- |
-| 1 | 인자가 2개가 아니면 `Invalid args` | [L108-109](/python/main.py#L108) |
-| 2 | `get_commit`으로 두 hash 확인: INIT 전이면 `Not initialized`, 없으면 `Unknown commit: <hash>` | [L112-113](/python/main.py#L112) |
+| 1 | 인자가 2개가 아니면 `Invalid args` | [L120-121](/python/main.py#L120) |
+| 2 | `get_commit`으로 두 hash 확인: INIT 전이면 `Not initialized`, 없으면 `Unknown commit: <hash>` | [L124-125](/python/main.py#L124) |
 | 3 | parents를 양방향 이웃 목록으로 만듦(LOG의 `edges`는 부모 → 자식 한쪽만) | [L89-93](/python/graph.py#L89) |
 | 4 | goal에서 BFS로 거리표 `dist`. `dist`에 있으면 방문한 것 | [L95-106](/python/graph.py#L95) |
 | 5 | start가 `dist`에 없으면 연결이 없음 → 빈 목록 | [L108-110](/python/graph.py#L108) |
 | 6 | start부터 거리 1 작은 이웃 중 최소 hash로 전진, goal에서 멈춤 | [L112-128](/python/graph.py#L112) |
-| 7 | 빈 목록이면 `No path`, 아니면 `Path: h1 -> h2 -> ...` | [L116-119](/python/main.py#L116) |
+| 7 | 빈 목록이면 `No path`, 아니면 `Path: h1 -> h2 -> ...` | [L128-131](/python/main.py#L128) |
 
 ```text
 r0 ─┬─ a1 ── a2 ─┬─ m0      path r0 m0   (m0의 부모: a2, b1)
@@ -254,11 +262,11 @@ r0 ─┬─ a1 ── a2 ─┬─ m0      path r0 m0   (m0의 부모: a2, b1)
 | 순서 | 하는 일 | 코드 |
 | --- | --- | --- |
 | 1 | COMMIT 때 메시지를 `split()` 후 `lower()`한 토큰과 author(lower)를 색인에 추가 | [L137](/python/repository.py#L137), [L20-27](/python/index.py#L20) |
-| 2 | 인자가 1개가 아니면 `Invalid args`. `search login feature`(따옴표 없음)도 인자 2개 | [L122-123](/python/main.py#L122) |
-| 3 | `--author=`로 시작하면 그 뒤를 이름으로, 아니면 인자 전체를 키워드로. 비어 있으면 `Invalid args` | [L126-131](/python/main.py#L126) |
-| 4 | INIT 전이면 `Not initialized` | [L133](/python/main.py#L133) |
-| 5 | `search_author`나 `search_keyword`로 hash 목록을 받음 | [L135-138](/python/main.py#L135) |
-| 6 | 비어 있으면 `No commits found`, 있으면 `Found N commit(s):` + 빈 줄 + `- hash: message` | [L140-148](/python/main.py#L140) |
+| 2 | 인자가 1개가 아니면 `Invalid args`. `search login feature`(따옴표 없음)도 인자 2개 | [L134-135](/python/main.py#L134) |
+| 3 | `--author=`로 시작하면 그 뒤를 이름으로, 아니면 인자 전체를 키워드로. 비어 있으면 `Invalid args` | [L138-143](/python/main.py#L138) |
+| 4 | INIT 전이면 `Not initialized` | [L145](/python/main.py#L145) |
+| 5 | `search_author`나 `search_keyword`로 hash 목록을 받음 | [L147-150](/python/main.py#L147) |
+| 6 | 비어 있으면 `No commits found`, 있으면 `Found N commit(s):` + 빈 줄 + `- hash: message` | [L152-160](/python/main.py#L152) |
 
 ```text
 c1 "Initial commit"   keyword = {initial:[c1], commit:[c1]}
@@ -274,11 +282,11 @@ search log            keyword에 "log" 키 없음 → [] → No commits found (l
 
 | 순서 | 하는 일 | 코드 |
 | --- | --- | --- |
-| 1 | 인자가 2개 이상이거나 `--sort-by=`로 시작하지 않으면 `Invalid args`. 옵션 이름·값은 lower로 바꿔 비교 | [L59-66](/python/main.py#L59) |
-| 2 | 값이 `date`·`author`가 아니면(빈 값 포함) `Invalid args` | [L68-71](/python/main.py#L68) |
-| 3 | INIT 전이면 `Not initialized` | [L73](/python/main.py#L73) |
-| 4 | 생성 순서 리스트를 key 함수와 함께 `merge_sort`에 넘김 | [L75-77](/python/main.py#L75) |
-| 5 | 출력은 LOG와 같은 형식, 커밋이 없으면 `No commits` | [L81-89](/python/main.py#L81) |
+| 1 | 인자가 2개 이상이거나 `--sort-by=`로 시작하지 않으면 `Invalid args`. 옵션 이름·값은 lower로 바꿔 비교 | [L71-78](/python/main.py#L71) |
+| 2 | 값이 `date`·`author`가 아니면(빈 값 포함) `Invalid args` | [L80-83](/python/main.py#L80) |
+| 3 | INIT 전이면 `Not initialized` | [L85](/python/main.py#L85) |
+| 4 | 생성 순서 리스트를 key 함수와 함께 `merge_sort`에 넘김 | [L87-89](/python/main.py#L87) |
+| 5 | 출력은 LOG와 같은 형식, 커밋이 없으면 `No commits` | [L93-101](/python/main.py#L93) |
 
 ```text
 key = author.lower(),  입력 [b1, a1, b2, a2]  (b·a는 작성자, 숫자는 생성 순서)
@@ -295,12 +303,12 @@ REPL에서는 timestamp가 실제 시각이라 생성 순서대로 늘어나고,
 
 | 순서 | 하는 일 | 코드 |
 | --- | --- | --- |
-| 1 | 인자가 정확히 1개가 아니면 `Invalid args`(INIT·COMMIT과 같은 검사) | [L24-27](/python/main.py#L24) |
+| 1 | 인자가 정확히 1개가 아니면 `Invalid args`(INIT·COMMIT과 같은 검사) | [L36-39](/python/main.py#L36) |
 | 2 | INIT 전이면 `Not initialized`, 없는 브랜치면 `Unknown branch: <name>` | [L105-108](/python/repository.py#L105) |
 | 3 | 현재 HEAD나 대상 HEAD가 비어 있으면(첫 커밋 전) `Nothing to merge` | [L110-114](/python/repository.py#L110) |
 | 4 | 자기 자신 브랜치이거나 두 HEAD가 같으면 `Already up to date` | [L116-117](/python/repository.py#L116) |
 | 5 | `parents = [현재 HEAD, 대상 HEAD]`, 메시지 `Merge branch '<name>'`로 `_add_commit` | [L119-121](/python/repository.py#L119) |
-| 6 | `_add_commit`: 저장 → 역색인 갱신 → 현재 브랜치만 이동. 출력은 COMMIT과 같은 `[<branch> <hash>] <message>` | [L123-140](/python/repository.py#L123), [L48-49](/python/main.py#L48) |
+| 6 | `_add_commit`: 저장 → 역색인 갱신 → 현재 브랜치만 이동. 출력은 COMMIT과 같은 `[<branch> <hash>] <message>` | [L123-140](/python/repository.py#L123), [L60-61](/python/main.py#L60) |
 
 ```text
 merge feature 뒤 (c4 = merge, parents [c3, c2])
@@ -312,9 +320,36 @@ path c2 c3    dist(goal c3) = {c3:0, c1:1, c4:1, c2:2}
 
 `commit`과 `merge`는 "부모 목록을 정하는 방법"만 다르고 나머지(시각·hash·저장·색인·브랜치 이동)는 같아서 `_add_commit` 하나로 묶었습니다([L123-140](/python/repository.py#L123)). 역색인도 여기서 갱신되므로 `search merge`로 merge commit을 찾을 수 있습니다.
 
-### 4-10. 시연 스크립트
+### 4-10. DIFF: LCS 줄 단위 비교
 
-TASK마다 시연 파일이 따로 있습니다. [scripts/demo1.py](/scripts/demo1.py)(TASK-001, 15단계)와 [scripts/demo2.py](/scripts/demo2.py)(TASK-002, 19단계), [scripts/demo3.py](/scripts/demo3.py)(TASK-003, 24단계), [scripts/demo4.py](/scripts/demo4.py)(TASK-004, 26단계), [scripts/demo5.py](/scripts/demo5.py)(TASK-005, 18단계), [scripts/demo6.py](/scripts/demo6.py)(TASK-006, 23단계)는 `parse_line`·`execute`를 같은 프로세스에서 호출하고, 실행 전 상태를 스냅샷으로 떠 둔 뒤 실행 후 화면에서 바뀐 칸만 초록으로 칠합니다. 각 TASK 완료 기준의 정상 동작과 에러 문구를 모두 단계로 넣었습니다. demo4는 상태 칸 아래에 keyword·author 색인도 보여 줍니다. demo2~6은 hash가 실행마다 달라서 시나리오에 `{c1}` 같은 자리표시를 쓰고 실행 직전에 실제 hash로 바꿉니다. 사용법과 화면 읽는 법은 [demo-scenario.md](/docs/demo-scenario.md)에 있습니다.
+| 순서 | 하는 일 | 코드 |
+| --- | --- | --- |
+| 1 | 인자가 정확히 2개가 아니면 `Invalid args`. 저장소를 쓰지 않아 INIT 검사는 없음 | [L162-164](/python/main.py#L162) |
+| 2 | file1, file2 순서로 UTF-8로 읽어 `splitlines`. 없음·디렉터리·권한·UTF-8 아님은 `Unknown file: <path>` | [L20-28](/python/main.py#L20) |
+| 3 | LCS 표를 뒤에서부터 채움 | [L12-20](/python/diff.py#L12) |
+| 4 | `(0, 0)`부터 따라감: 같으면 `" "`, 아래쪽(a를 건너뜀)이 크거나 같으면 `"-"`, 아니면 `"+"` | [L22-36](/python/diff.py#L22) |
+| 5 | 한쪽이 끝나면 남은 줄을 `-` 또는 `+`로 붙임 | [L38-42](/python/diff.py#L38) |
+| 6 | 전부 공통이면 `No differences`, 아니면 줄마다 `<접두어> <줄>` | [L169-172](/python/main.py#L169) |
+
+```text
+a = [Mini Git, init main, commit login, commit payment, end]
+b = [Mini Git, init main, commit login page, commit payment, merge feature, end]
+LCS = Mini Git, init main, commit payment, end (4줄)
+
+  Mini Git
+  init main
+- commit login            ← 동률이면 삭제를 먼저 내서 "- 옛 줄" 다음 "+ 새 줄"
++ commit login page
+  commit payment
++ merge feature
+  end
+```
+
+동률일 때 `>=`로 삭제를 먼저 고르는 것은 출력 모양을 위한 선택입니다([L30-32](/python/diff.py#L30)). `>`로 바꿔도 공통 줄 수는 같고 `+`·`-` 순서만 바뀝니다.
+
+### 4-11. 시연 스크립트
+
+TASK마다 시연 파일이 따로 있습니다. [scripts/demo1.py](/scripts/demo1.py)(TASK-001, 15단계)와 [scripts/demo2.py](/scripts/demo2.py)(TASK-002, 19단계), [scripts/demo3.py](/scripts/demo3.py)(TASK-003, 24단계), [scripts/demo4.py](/scripts/demo4.py)(TASK-004, 26단계), [scripts/demo5.py](/scripts/demo5.py)(TASK-005, 18단계), [scripts/demo6.py](/scripts/demo6.py)(TASK-006, 23단계), [scripts/demo7.py](/scripts/demo7.py)(TASK-007, 17단계)는 `parse_line`·`execute`를 같은 프로세스에서 호출하고, 실행 전 상태를 스냅샷으로 떠 둔 뒤 실행 후 화면에서 바뀐 칸만 초록으로 칠합니다. 각 TASK 완료 기준의 정상 동작과 에러 문구를 모두 단계로 넣었습니다. demo4는 상태 칸 아래에 keyword·author 색인도 보여 줍니다. demo2~6은 hash가 실행마다 달라서 시나리오에 `{c1}` 같은 자리표시를 쓰고 실행 직전에 실제 hash로 바꿉니다. demo7은 비교할 파일을 실행할 때 `build/tmp/demo7/`에 만들고, 상태 칸에 그 파일 내용을 보여 줍니다. 사용법과 화면 읽는 법은 [demo-scenario.md](/docs/demo-scenario.md)에 있습니다.
 
 | 항목 | 값 | 의미 |
 | --- | --- | --- |
@@ -326,6 +361,7 @@ TASK마다 시연 파일이 따로 있습니다. [scripts/demo1.py](/scripts/dem
 | PATH 출력 | `Path: a -> b -> c` | 미션 8절 예시 형식. 같은 커밋이면 `Path: a`, 연결이 없으면 `No path` |
 | SEARCH 일치 | 공백 split + lower 토큰의 정확 일치, 여러 단어는 AND | 부분 문자열·구두점 제거 없음. 결과는 생성 순서 |
 | `--sort-by` | 오름차순, 안정 병합 정렬 | date는 오래된 것부터, author는 이름 a→z(대소문자 무시). 동률은 생성 순서 |
+| DIFF 출력 | `  `공통 / `- `file1에만 / `+ `file2에만 | 원래 순서대로 전체 줄. 차이가 없으면 `No differences` |
 
 ## 5. 재현
 
@@ -341,6 +377,7 @@ python3.12 scripts/demo3.py
 python3.12 scripts/demo4.py
 python3.12 scripts/demo5.py
 python3.12 scripts/demo6.py
+python3.12 scripts/demo7.py
 ```
 
 ```bash
@@ -376,6 +413,9 @@ mini-git> path yyyyyy zzzzzz      # Path: yyyyyy -> (xxxxxx와 wwwwww 중 작은
 mini-git> merge main              # Already up to date
 mini-git> commit Add login        # Invalid args
 mini-git> switch nope             # Unknown branch: nope
+mini-git> diff build/tmp/demo7/a.txt build/tmp/demo7/b.txt   # demo7을 한 번 실행하면 파일이 생김. "  "/"-"/"+" 줄
+mini-git> diff build/tmp/demo7/a.txt build/tmp/demo7/same.txt  # No differences
+mini-git> diff nope.txt build/tmp/demo7/a.txt  # Unknown file: nope.txt
 mini-git> quit
 ```
 
@@ -409,6 +449,9 @@ mini-git> quit
 | TASK-006 함수 직접 호출: merge 부모 순서 `[현재, 대상]`·현재 브랜치만 이동, 다이아몬드에서 LOG·ANCESTORS·PATH 동률(`min(c1, c4)`), 에러 4종(`Unknown branch`·`Nothing to merge`·`Already up to date`·`Invalid args`) | Claude | 통과 |
 | `demo6.py --auto` 파이프 모드, 기존 demo1~5 자동 실행(commit 리팩터 회귀 확인) | Claude | 23/23 통과 (merge 그래프 12 + 에러 11), 기존 15·19·24·26·18 모두 통과 |
 | TASK-006 시연 demo6·직접 입력 | 사용자 | 대기 |
+| TASK-007 `diff_lines` 직접 호출: 빈 입력 한쪽·양쪽, 같음, 중간 교체, 앞·뒤 추가, 완전히 다름, `ABCBDAB`/`BDCABA`(LCS 4). 모든 경우에서 공통+삭제 = file1, 공통+추가 = file2 | Claude | 통과 |
+| `demo7.py --auto` 파이프 모드, 기존 demo1~6 자동 실행 | Claude | 17/17 통과 (비교 7 + 에러 7 + 저장소와 독립 3), 기존 15·19·24·26·18·23 모두 통과 |
+| TASK-007 시연 demo7·직접 입력 | 사용자 | 대기 |
 
 - 한계: 저장소는 메모리에만 있어 종료하면 사라집니다.
 - 한계: 커밋에는 파일 내용(스냅샷)이 없고 메시지·작성자·시각·부모만 있습니다.
@@ -420,12 +463,13 @@ mini-git> quit
 - 한계: timestamp가 초 단위 실제 시각이라 `--sort-by=date`도 생성 순서와 같습니다. 같은 초에 만든 커밋은 동률이고 안정 정렬로 생성 순서를 유지합니다.
 - 한계: MERGE는 파일 내용이 없어 충돌도 없고, 부모 2개인 커밋만 만듭니다. 대상이 이미 현재 HEAD의 조상이어도 새 merge commit을 만들고(fast-forward·조상 판단 없음, 사용자 결정), 현재 브랜치에 커밋이 없으면 `Nothing to merge`입니다(실제 Git은 fast-forward).
 - 한계: merge 메시지 토큰은 `merge`, `branch`, `'feature'`(따옴표 포함)라 `search feature`로는 merge commit이 나오지 않습니다(SEARCH의 공백 split 규칙 그대로).
+- 한계: DIFF는 `splitlines`로 나누므로 마지막 줄 끝 개행 유무와 `\r\n`·`\n` 차이는 다름으로 보지 않습니다. 같은 줄도 모두 출력하며(hunk·`@@` 없음), 표가 O(n·m)이라 수만 줄 파일에는 느립니다.
 - 한계: 순환 감지는 하지 않습니다. 커밋은 이미 있는 HEAD만 부모로 삼아 구조상 순환이 생길 수 없기 때문입니다.
 
 **더 보기**
 
-- 왜 `shlex`를 쓰나 → 따옴표 안 공백을 한 인자로 묶고, 닫히지 않은 따옴표를 예외로 알려 줌 ([L13-16](/python/main.py#L13))
-- `commit ""`은 왜 에러인가 → 빈 메시지는 인자가 있어도 의미가 없어 `Invalid args`로 처리 ([L26](/python/main.py#L26))
+- 왜 `shlex`를 쓰나 → 따옴표 안 공백을 한 인자로 묶고, 닫히지 않은 따옴표를 예외로 알려 줌 ([L14-17](/python/main.py#L14))
+- `commit ""`은 왜 에러인가 → 빈 메시지는 인자가 있어도 의미가 없어 `Invalid args`로 처리 ([L38](/python/main.py#L38))
 - 왜 큐를 list가 아니라 `deque`로 쓰나 → `list.pop(0)`은 뒤 원소를 모두 당겨 O(n)이고, `deque.popleft()`는 O(1) ([L39](/python/graph.py#L39))
 - 생성 순서(dict 순서)를 그대로 출력해도 부모가 먼저 아닌가 → 지금 구조에서는 맞습니다. 다만 그건 "부모가 항상 먼저 만들어진다"는 저장 방식에 기댄 것이고, 위상 정렬은 그래프 구조(진입 차수)만으로 순서를 보장합니다.
 
@@ -436,7 +480,7 @@ mini-git> quit
 - Q. hash로 커밋을 찾는 시간복잡도는? 리스트로 저장했다면? → 근거: [L37-39](/python/repository.py#L37)
 - Q. 6자리 hash가 겹칠 수 있는데 어떻게 유일을 보장하나? → 근거: [L142-151](/python/repository.py#L142)
 - Q. (예측) `init "Alice"` → `branch dev` → `commit "a"`를 하면 `a`의 부모는? 이어서 `switch dev` → `commit "b"`를 하면 `b`의 부모는? → 답: `a`는 루트(부모 없음, dev는 첫 커밋 전 HEAD `None`을 복사했으므로 main에 커밋해도 dev는 그대로), `b`도 루트. 근거: [L81](/python/repository.py#L81), [L96-98](/python/repository.py#L96)
-- Q. `COMMIT Add login`(따옴표 없음)과 `COMMIT "Add login"`의 결과 차이는? → 근거: [L24-27](/python/main.py#L24)
+- Q. `COMMIT Add login`(따옴표 없음)과 `COMMIT "Add login"`의 결과 차이는? → 근거: [L36-39](/python/main.py#L36)
 - Q. Kahn 알고리즘에서 자식이 부모보다 먼저 나올 수 없는 이유는? → 근거: [L42-47](/python/graph.py#L42)
 - Q. (예측) a → b → c(main), a에서 갈라진 d(feature)를 c 다음에 만들면 LOG 순서는? → 답: a, b, d, c. a를 꺼낼 때 자식 b, d가 큐에 들어가고, c는 b를 꺼낸 뒤에야 들어가기 때문. 근거: [L31-47](/python/graph.py#L31)
 - Q. ANCESTORS에서 visited가 없으면 어떤 입력에서 결과가 틀리나? → 답: merge로 같은 조상에 두 길로 닿는 그래프(예: m의 부모 c, d가 모두 a의 자식)에서 a가 두 번 나옴. 근거: [L65-69](/python/graph.py#L65)
@@ -453,13 +497,18 @@ mini-git> quit
 - Q. 병합·퀵·힙 정렬 중 최악에도 O(n log n)인 것은? 추가 메모리 없이 그런 것은? → 답: 병합·힙. 추가 메모리 O(1)은 힙. 근거: 3절 O(n log n) 정렬 비교 표
 - Q. Python `sorted()`는 어떤 정렬인가? 병합 정렬과의 관계는? → 답: Timsort. 이미 정렬된 구간(run)을 찾아 병합하는 병합 정렬의 개량형이라, 거의 정렬된 입력은 O(n). 근거: 3절 O(n log n) 정렬 비교 표
 - Q. 병합 정렬이 안정 정렬인 이유는? `<=`를 `<`로 바꾸면? → 답: 같을 때 왼쪽(원래 앞)을 먼저 넣어서. `<`면 같은 값에서 오른쪽이 먼저 들어가 순서가 뒤집힘. 근거: [L33](/python/sorting.py#L33)
-- Q. 정렬 코드를 하나만 쓰고 date·author 두 기준을 지원하는 방법은? → 답: 비교할 값을 꺼내는 key 함수를 인자로 넘김. 근거: [L54-57](/python/main.py#L54), [L77](/python/main.py#L77)
-- Q. (예측) 작성자가 여럿이라면 `--sort-by=author`에서 같은 작성자의 커밋은 어떤 순서로 나오나? → 답: 생성 순서. 입력이 생성 순서이고 안정 정렬이라서. 근거: [L75-77](/python/main.py#L75)
+- Q. 정렬 코드를 하나만 쓰고 date·author 두 기준을 지원하는 방법은? → 답: 비교할 값을 꺼내는 key 함수를 인자로 넘김. 근거: [L66-69](/python/main.py#L66), [L89](/python/main.py#L89)
+- Q. (예측) 작성자가 여럿이라면 `--sort-by=author`에서 같은 작성자의 커밋은 어떤 순서로 나오나? → 답: 생성 순서. 입력이 생성 순서이고 안정 정렬이라서. 근거: [L87-89](/python/main.py#L87)
 - Q. merge commit을 만들어도 그래프가 DAG로 유지되는 이유는? → 답: 두 부모 모두 이미 존재하는 HEAD라 새 커밋에서 과거로만 이어짐. 근거: [L119-121](/python/repository.py#L119)
 - Q. merge 기능을 넣으면서 LOG·ANCESTORS·PATH를 고치지 않아도 된 이유는? → 답: 처음부터 parents를 목록으로 다뤄 진입 차수 2(Kahn), 두 길로 닿는 조상(visited), 최단 경로 동률(최소 hash)을 처리해 둠. 근거: 3절 merge commit 표
 - Q. (예측) c1 → c2(feature), c1 → c3(main), main에서 `merge feature`로 c4를 만든 뒤 `path c2 c3`의 결과는? → 답: 길이 2 경로 두 개 중 가운데 hash가 작은 쪽(c1 또는 c4). 근거: [L112-128](/python/graph.py#L112)
 - Q. merge 뒤 feature 브랜치는 어디를 가리키나? → 답: 그대로 c2. 현재 브랜치(main)만 이동. 근거: [L123-140](/python/repository.py#L123)
 - Q. LOG와 ANCESTORS의 시간복잡도는? → 답: 둘 다 O(V+E). 커밋마다 큐에서 한 번, 간선마다 한 번 봄. 근거: [L14-49](/python/graph.py#L14), [L52-73](/python/graph.py#L52)
+
+- Q. DIFF에서 같은 줄 번호끼리만 비교하면 어떤 입력에서 틀리나? → 답: 맨 앞에 한 줄이 끼어들면 뒤의 모든 줄이 다름으로 나옴. LCS는 공통 줄을 최대로 남겨 `+` 한 줄로 끝남. 근거: [L15-20](/python/diff.py#L15)
+- Q. LCS 표를 뒤에서부터 채운 이유는? → 답: `(0, 0)`부터 앞으로 따라가며 결과를 바로 쌓을 수 있어 뒤집을 필요가 없음. 근거: [L12-13](/python/diff.py#L12), [L22-36](/python/diff.py#L22)
+- Q. (예측) file1 = `x, y`, file2 = `p, q`의 DIFF 출력은? → 답: `- x`, `- y`, `+ p`, `+ q`. 공통이 없고 동률마다 삭제를 먼저 고름. 근거: [L30-32](/python/diff.py#L30)
+- Q. DIFF의 시간·공간 복잡도는? → 답: 둘 다 O(n·m). (n+1)×(m+1) 표를 한 번씩 채움. 근거: [L14-20](/python/diff.py#L14)
 
 ## 부록
 
@@ -477,6 +526,7 @@ mini-git> quit
 | `ANCESTORS <hash>` | `Ancestors of <hash>:` + `- <hash>: <message>` 줄, 조상이 없으면 `No ancestors` | `Not initialized`, `Unknown commit: <hash>` |
 | `PATH <hash1> <hash2>` | `Path: <h1> -> ... -> <h2>`, 연결이 없으면 `No path` | `Not initialized`, `Unknown commit: <hash>` |
 | `SEARCH <keyword>` / `SEARCH --author=<name>` | `Found N commit(s):` + 빈 줄 + `- <hash>: <message>` 줄, 없으면 `No commits found` | `Not initialized`, `Invalid args`(인자 개수, 빈 키워드·이름) |
+| `DIFF <file1> <file2>` (보너스) | 줄마다 `  `·`- `·`+ ` 접두어, 차이가 없으면 `No differences` (INIT 불필요) | `Unknown file: <path>`, `Invalid args`(인자가 2개 아님) |
 | 공통 | — | `Invalid args`(인자 개수·따옴표), `Unknown command: <cmd>` |
 
 **헷갈리는 개념 비교**
@@ -488,3 +538,4 @@ mini-git> quit
 | HEAD | `current_branch` 이름 | `.git/HEAD`에 `ref: refs/heads/<name>` | 같음 |
 | LOG | 저장소 전체 커밋, 부모 먼저(위상 정렬) | 기본은 현재 HEAD에서 닿는 커밋, 최신순 | Git도 `git log --topo-order --reverse`로 비슷한 순서를 볼 수 있음 |
 | 조상 | BFS로 모든 조상 목록 | `git rev-list <hash>`(자기 자신 포함) | 이 구현은 자기 자신 제외 |
+| diff | 두 파일 전체 줄을 LCS로 비교해 모두 출력 | Myers 알고리즘(최소 편집), 바뀐 곳 주변만 `@@` hunk로 출력 | 공통 줄을 최대로 남기는 목표는 같고 출력 범위·속도가 다름 |
