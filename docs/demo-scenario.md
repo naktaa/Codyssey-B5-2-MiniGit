@@ -7,7 +7,7 @@
 ## 실행
 
 ```bash
-python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002는 demo2.py, TASK-003은 demo3.py, TASK-004는 demo4.py)
+python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002는 demo2.py, TASK-003은 demo3.py, TASK-004는 demo4.py, TASK-005는 demo5.py)
 python3.12 scripts/demo1.py --auto                        # 끝까지 자동
 python3.12 scripts/demo1.py --auto | tee build/demo.log   # 한 줄 로그로 저장
 ```
@@ -127,7 +127,8 @@ hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main 
 | LOG·ANCESTORS | TASK-002 시연 [demo2.py](/scripts/demo2.py)에서 확인 (아래 절) |
 | PATH | TASK-003 시연 [demo3.py](/scripts/demo3.py)에서 확인 (아래 절) |
 | SEARCH | TASK-004 시연 [demo4.py](/scripts/demo4.py)에서 확인 (아래 절) |
-| 정렬·보너스 | 구현 전 (TASK-005~008) |
+| `LOG --sort-by` | TASK-005 시연 [demo5.py](/scripts/demo5.py)에서 확인 (아래 절) |
+| 보너스 | 구현 전 (TASK-006~008) |
 
 TASK가 끝날 때마다 `scripts/demoN.py`(N = TASK 번호)를 같은 형식으로 새로 만들고 이 문서에 그 TASK 절을 더합니다. 시연에는 그 TASK 완료 기준의 정상 동작과 에러 문구를 빠짐없이 넣고(종료 제외), 입력하는 명령은 모두 단계로 보여 줍니다.
 
@@ -316,3 +317,50 @@ python3.12 scripts/demo4.py --auto     # 끝까지 자동
 | 시나리오 목록(INVALID·NONE 포함) | [L47-87](/scripts/demo4.py#L47) |
 | 실행 전 스냅샷(색인 복사) | [L146-156](/scripts/demo4.py#L146) |
 | 역색인 칸 | [L212-231](/scripts/demo4.py#L212) |
+
+## TASK-005 시연 (demo5.py)
+
+```bash
+python3.12 scripts/demo5.py            # 엔터로 한 단계씩
+python3.12 scripts/demo5.py --auto     # 끝까지 자동
+```
+
+[demo5.py](/scripts/demo5.py)는 demo3.py와 화면·색·조작·로그 형식, `{c1}` hash 자리표시가 같고, LOG 판정 `log_out`은 demo2.py와 같습니다. 바뀐 것은 두 가지입니다.
+
+- LOG 출력이 최대 6줄(커밋 3개 × 2줄)이라 출력 칸을 7줄로 늘렸습니다. 화면 높이는 32줄로 고정입니다.
+- demo4의 역색인 칸은 뺐습니다(정렬은 색인을 바꾸지 않음).
+
+시나리오 2개에 단계 18개이고, [TASK-005](/docs/tasks/TASK-005.md) 완료 기준 1~5를 모두 덮습니다.
+
+**미리 알아 둘 점:** timestamp가 실제 시각이고 작성자가 INIT 때 1명이라, `--sort-by=date`와 `--sort-by=author`는 모두 생성 순서(c1 → c2 → c3)로 나옵니다. 시연이 보여 주는 것은 "정렬 경로를 타도 순서가 깨지지 않고, 동률이 생성 순서로 남는다(안정 정렬)"는 점입니다. 섞인 입력을 실제로 재배열하는 것은 `merge_sort`를 직접 호출해 확인했습니다([study-note 6절](/docs/study-note.md)).
+
+시나리오 1은 미션 8절 흐름으로 커밋 3개를 만든 뒤 LOG 세 가지를 비교합니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 001-007 | `init "Alice"` → `commit "Initial commit"` → `branch feature` → `switch feature` → `commit "Add login feature"` → `switch main` → `commit "Add payment feature"` | c1, c2(feature), c3(main) |
+| 008 | `log` | 옵션이 없으면 그대로 위상 정렬 |
+| 009 | `log --sort-by=date` | key=timestamp 오름차순 |
+| 010 | `log --sort-by=author` | key=author, 동률은 생성 순서(미션 8절 예시) |
+| 011 | `LOG --SORT-BY=Date` | 명령어·옵션·값 대소문자 무시 |
+
+시나리오 2(에러 문구와 빈 결과)는 빈 저장소에서 시작합니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 012 | `log --sort-by=date` | INIT 전 → `Not initialized` |
+| 013-014 | `init "Alice"` → `log --sort-by=author` | 커밋이 없으면 `No commits` |
+| 015-018 | `log --sort-by=`, `log --sort-by=name`, `log --sort-by=date x`, `log date` | 빈 값·다른 기준·인자 2개·형식 틀림 → `Invalid args` |
+
+| 미션 원문 | 보여 주는 것 | TASK |
+| --- | --- | --- |
+| 4절 `LOG --sort-by=date\|author` — REQ-011 | date·author 기준 정렬, 동률은 생성 순서 | 009-011 |
+| 7절 정렬 직접 구현 — REQ-011 | `sorted()`·`list.sort()` 없이 `merge_sort`, 기준을 key 함수로 바꿈 | 009-011 |
+| 4절 LOG — REQ-007 | 옵션이 없으면 위상 정렬 유지 | 008 |
+| 4절 CLI 공통 규칙 — REQ-002 | `--sort-by=` 옵션 형식, 대소문자 무시, 표준 에러 문구 | 011-018 |
+| 8절 결과 예시 | `log --sort-by=author` → 커밋 3개가 c1, c2, c3 순서 | 010 |
+
+| 내용 | 코드 |
+| --- | --- |
+| LOG 판정 `log_out` | [L45-59](/scripts/demo5.py#L45) |
+| 시나리오 목록(INVALID 포함) | [L62-93](/scripts/demo5.py#L62) |

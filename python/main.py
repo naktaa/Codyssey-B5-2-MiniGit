@@ -4,6 +4,7 @@ import shlex
 
 from graph import ancestors, shortest_path, topological_order
 from repository import MiniGitError, Repository
+from sorting import merge_sort
 
 
 def parse_line(line: str) -> list[str]:
@@ -47,12 +48,34 @@ def execute(repo: Repository, tokens: list[str]) -> str:
         return f"[{new.branch} {new.hash}] {new.message}"
 
     if command == "log":
-        # --sort-by 옵션은 TASK-005에서 붙인다. 지금은 인자 없이만 허용.
-        if args:
+        prefix = "--sort-by="
+        # 정렬 기준 -> key 함수. author는 대소문자를 무시하고 비교한다.
+        keys = {
+            "date": lambda c: c.timestamp,  # "YYYY-MM-DD HH:MM:SS"라 문자열 비교가 곧 시각 비교
+            "author": lambda c: c.author.lower(),
+        }
+
+        if len(args) > 1:
+            raise MiniGitError("Invalid args")
+
+        # 옵션 이름·값 모두 대소문자를 무시한다(--SORT-BY=Date도 허용).
+        option = args[0].lower() if args else ""
+
+        if args and not option.startswith(prefix):
+            raise MiniGitError("Invalid args")
+
+        sort_by = option[len(prefix):]
+
+        if args and sort_by not in keys:
             raise MiniGitError("Invalid args")
 
         repo.require_init()
-        order = topological_order(repo.commits)
+
+        if args:
+            # 입력이 생성 순서이고 안정 정렬이라 동률은 생성 순서로 남는다.
+            order = merge_sort(list(repo.commits.values()), keys[sort_by])
+        else:
+            order = topological_order(repo.commits)
 
         if not order:
             return "No commits"
