@@ -2,7 +2,7 @@
 
 <!-- 재개 지점입니다. 세션 시작 시 이 파일과 진행 중 TASK 파일만 읽습니다. 짧게 유지합니다. -->
 
-진행 방식: 미션 · Claude 구현 · 진행 중: TASK-005 (사용자 테스트 대기) · TASK-004·005 테스트는 데모와 일괄 확인 예정
+진행 방식: 미션 · Claude 구현 · 진행 중: TASK-006 (사용자 테스트 대기) · TASK-004~006 테스트는 데모와 일괄 확인 예정
 
 ## 요구사항
 
@@ -34,7 +34,7 @@
 | TASK-003 | PATH: 무방향 BFS + 사전순 최소 경로. C++ 실습 → 포팅(`python/graph.py`) | 완료 |
 | TASK-004 | 역색인 + SEARCH keyword / --author, COMMIT 시 갱신 (`python/index.py`) | 테스트 대기 |
 | TASK-005 | 안정 병합 정렬 직접 구현 + LOG --sort-by (`python/sorting.py`) | 테스트 대기 |
-| TASK-006 | (보너스) MERGE: 두 HEAD를 부모로 (`python/repository.py`) | 계획 전 |
+| TASK-006 | (보너스) MERGE: 두 HEAD를 부모로 (`python/repository.py`) | 테스트 대기 |
 | TASK-007 | (보너스) DIFF: LCS 줄 비교 (`python/diff.py`) | 계획 전 |
 | TASK-008 | (보너스) 정렬 2종 이상 실행 시간 비교 (`python/sorting.py`, 실행 방식은 TASK 계획 때 결정) | 계획 전 |
 
@@ -51,6 +51,7 @@ TASK 파일은 각 TASK 계획 승인 후 `docs/tasks/TASK-NNN.md`로 만듭니�
 - 빈 HEAD(첫 커밋 전)에서 BRANCH 허용 → 그 브랜치의 첫 COMMIT은 부모 0개인 루트 (`No path` 시연 가능)
 - SEARCH: 메시지를 공백 split + lower한 토큰과 정확 일치(부분 문자열 아님). 여러 단어는 AND. author도 lower로 정규화
 - LOG --sort-by: 오름차순, 동률은 생성 순서(안정 병합 정렬), 옵션 이름·값 대소문자 무시. 작성자는 INIT 1명 고정 유지(TASK-005 사용자 결정)
+- MERGE: 메시지 자동 `Merge branch '<name>'`, 부모 `[현재 HEAD, 대상 HEAD]`, 현재 브랜치만 이동. 빈 HEAD는 `Nothing to merge`, 자기 자신·같은 HEAD는 `Already up to date`. fast-forward·조상 판단 없음(TASK-006 사용자 결정)
 - ANCESTORS: 자기 자신 제외, 가까운 순(BFS)
 - INIT 전 명령은 `Not initialized`, INIT 두 번째는 `Already initialized`
 - 실행: 기본 `python3`는 3.9.6이라 `python3.12 python/main.py`로 실행(미션은 3.10 이상)

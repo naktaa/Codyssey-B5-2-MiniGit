@@ -96,6 +96,32 @@ class Repository:
         head = self.branches[self.current_branch]
         # 첫 커밋 전(HEAD 없음)이면 부모 0개인 루트 커밋이 된다.
         parents = [head] if head is not None else []
+
+        return self._add_commit(message, parents)
+
+    def merge(self, name: str) -> Commit:
+        """현재 HEAD와 대상 브랜치 HEAD를 부모로 하는 merge commit을 만든다.
+        현재 브랜치만 앞으로 옮기고, 대상 브랜치는 그대로 둔다."""
+        self.require_init()
+
+        if name not in self.branches:
+            raise MiniGitError(f"Unknown branch: {name}")
+
+        head = self.branches[self.current_branch]
+        other = self.branches[name]
+
+        if head is None or other is None:
+            raise MiniGitError("Nothing to merge")
+
+        if name == self.current_branch or head == other:
+            raise MiniGitError("Already up to date")
+
+        # 두 부모 모두 이미 있는 커밋이라 새 커밋에서 과거로만 이어져 순환(DAG 위반)이 생기지 않는다.
+        # 첫 부모를 현재 쪽으로 두는 것은 실제 Git과 같다.
+        return self._add_commit(f"Merge branch '{name}'", [head, other])
+
+    def _add_commit(self, message: str, parents: list[str]) -> Commit:
+        """커밋을 만들어 저장하고, 역색인을 갱신하고, 현재 브랜치를 새 커밋으로 옮긴다."""
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         new = Commit(

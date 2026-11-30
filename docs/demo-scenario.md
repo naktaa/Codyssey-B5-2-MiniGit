@@ -7,7 +7,7 @@
 ## 실행
 
 ```bash
-python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002는 demo2.py, TASK-003은 demo3.py, TASK-004는 demo4.py, TASK-005는 demo5.py)
+python3.12 scripts/demo1.py                               # 엔터로 한 단계씩 (TASK-002~006은 demo2.py~demo6.py)
 python3.12 scripts/demo1.py --auto                        # 끝까지 자동
 python3.12 scripts/demo1.py --auto | tee build/demo.log   # 한 줄 로그로 저장
 ```
@@ -123,12 +123,13 @@ hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main 
 | 내용 | 이유 |
 | --- | --- |
 | 종료(`exit`·`quit`·Ctrl-D) | 명령 결과를 보여 주는 시연이 아님. 직접 입력해 확인 |
-| hash 유일, 부모 2개(merge) | hash 유일은 구현 때 단위 확인, merge는 보너스 TASK-006 |
+| hash 유일, 부모 2개(merge) | hash 유일은 구현 때 단위 확인, merge는 보너스 TASK-006 시연 [demo6.py](/scripts/demo6.py) |
 | LOG·ANCESTORS | TASK-002 시연 [demo2.py](/scripts/demo2.py)에서 확인 (아래 절) |
 | PATH | TASK-003 시연 [demo3.py](/scripts/demo3.py)에서 확인 (아래 절) |
 | SEARCH | TASK-004 시연 [demo4.py](/scripts/demo4.py)에서 확인 (아래 절) |
 | `LOG --sort-by` | TASK-005 시연 [demo5.py](/scripts/demo5.py)에서 확인 (아래 절) |
-| 보너스 | 구현 전 (TASK-006~008) |
+| MERGE (보너스) | TASK-006 시연 [demo6.py](/scripts/demo6.py)에서 확인 (아래 절) |
+| 보너스 DIFF·정렬 비교 | 구현 전 (TASK-007~008) |
 
 TASK가 끝날 때마다 `scripts/demoN.py`(N = TASK 번호)를 같은 형식으로 새로 만들고 이 문서에 그 TASK 절을 더합니다. 시연에는 그 TASK 완료 기준의 정상 동작과 에러 문구를 빠짐없이 넣고(종료 제외), 입력하는 명령은 모두 단계로 보여 줍니다.
 
@@ -196,7 +197,7 @@ c1 ─┬─ c2 (feature)
 | 4절 CLI 공통 규칙 — REQ-002 | 표준 에러 문구(`Unknown commit: <hash>`, `Invalid args`, `Not initialized`) | 012, 017-019 |
 | 8절 결과 예시 | 예시의 `log` 출력 형식(`commit hash (author, timestamp) [branch]` + 메시지) | 009 |
 
-넣지 않은 것: merge 커밋(부모 2개)은 보너스 TASK-006에서 봅니다.
+넣지 않은 것: merge 커밋(부모 2개)은 보너스 TASK-006 시연 [demo6.py](/scripts/demo6.py)에서 봅니다.
 
 | 내용 | 코드 |
 | --- | --- |
@@ -252,7 +253,7 @@ c1 ─┬─ c2 (feature)
 | 4절 CLI 공통 규칙 — REQ-002 | 대소문자 무시, 표준 에러 문구(`Not initialized`, `Invalid args`, `Unknown commit: <hash>`) | 012, 019-024 |
 | 8절 결과 예시 | `Path: a1b2c3 -> g7h8i9` 형식 | 009-012 |
 
-넣지 않은 것: 최단 경로가 여러 개인 동률(사전순 최소)은 merge 커밋이 있어야 생깁니다. 지금 명령으로 만드는 그래프는 트리라 최단 경로가 하나뿐이어서, 동률은 C++ 확인 케이스(`cpp-practice/graph_test.cpp`의 다이아몬드·짧은 길이 우선)와 Python 단위 확인으로 봤습니다. 시연은 보너스 TASK-006(MERGE)에서 더합니다.
+넣지 않은 것: 최단 경로가 여러 개인 동률(사전순 최소)은 merge 커밋이 있어야 생깁니다. 지금 명령으로 만드는 그래프는 트리라 최단 경로가 하나뿐이어서, 동률은 C++ 확인 케이스(`cpp-practice/graph_test.cpp`의 다이아몬드·짧은 길이 우선)와 Python 단위 확인으로 봤습니다. 동률 시연은 TASK-006 [demo6.py](/scripts/demo6.py)의 `path {c2} {c3}`에서 합니다.
 
 | 내용 | 코드 |
 | --- | --- |
@@ -364,3 +365,59 @@ python3.12 scripts/demo5.py --auto     # 끝까지 자동
 | --- | --- |
 | LOG 판정 `log_out` | [L45-59](/scripts/demo5.py#L45) |
 | 시나리오 목록(INVALID 포함) | [L62-93](/scripts/demo5.py#L62) |
+
+## TASK-006 시연 (demo6.py)
+
+```bash
+python3.12 scripts/demo6.py            # 엔터로 한 단계씩
+python3.12 scripts/demo6.py --auto     # 끝까지 자동
+```
+
+[demo6.py](/scripts/demo6.py)는 demo5.py와 화면·색·조작·로그 형식, `{c1}` hash 자리표시, LOG 판정 `log_out`이 같습니다. 바뀐 것은 세 가지입니다.
+
+- LOG 출력이 최대 8줄(커밋 4개 × 2줄)이라 출력 칸을 9줄로 늘렸습니다. 화면 높이는 34줄로 고정입니다.
+- 상태 칸의 부모 열을 13칸으로 넓혀 merge commit의 부모 2개(`hash,hash`)가 한 칸에 보입니다.
+- PATH 동률 판정 `path_tie_out`: 최단 경로가 둘일 때 어느 쪽이 사전순 최소인지는 실행마다 달라지는 hash에 달려 있어서, 실제 hash로 가운데 커밋(`min(c1, c4)`)을 계산해 비교합니다.
+
+시나리오 2개에 단계 23개이고, [TASK-006](/docs/tasks/TASK-006.md) 완료 기준 1~4를 모두 덮습니다.
+
+시나리오 1은 미션 8절 흐름 뒤 feature를 main에 병합합니다.
+
+```text
+c1 ─┬─ c2 (feature) ─┐
+    └─ c3 ───────────┴─ c4 (main, merge)   c4.parents = [c3, c2]
+```
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 001-007 | `init "Alice"` → `commit "Initial commit"` → `branch feature` → `switch feature` → `commit "Add login feature"` → `switch main` → `commit "Add payment feature"` | c1, c2(feature), c3(main) |
+| 008 | `merge feature` | `[main xxxxxx] Merge branch 'feature'`, 상태 칸에서 c4 부모 열 `c3,c2`, main만 c4로 이동(feature는 c2 그대로) |
+| 009 | `log` | c4는 진입 차수 2라 두 부모 뒤 맨 마지막 |
+| 010 | `ancestors {c4}` | c3, c2, c1. 두 길로 닿는 c1이 한 번만 |
+| 011 | `path {c2} {c3}` | 길이 2 경로 두 개 중 가운데 hash가 작은 쪽(최단 경로 동률 → 사전순 최소) |
+| 012 | `search merge` | merge commit도 역색인에 들어감 |
+
+시나리오 2(merge를 만들 수 없을 때)는 빈 저장소에서 시작합니다.
+
+| TASK | 명령 | 확인할 것 |
+| --- | --- | --- |
+| 013 | `merge feature` | INIT 전 → `Not initialized` |
+| 014-015 | `init "Alice"` → `merge nope` | `Unknown branch: nope` |
+| 016-017 | `branch empty` → `merge empty` | 첫 커밋 전이라 양쪽 HEAD가 비어 있음 → `Nothing to merge` |
+| 018-019 | `commit "Initial commit"` → `merge main` | 자기 자신 → `Already up to date` |
+| 020-021 | `branch dev` → `merge dev` | 두 HEAD가 같음 → `Already up to date` |
+| 022-023 | `merge`, `merge feature dev` | 인자 개수 → `Invalid args` |
+
+| 미션 원문 | 보여 주는 것 | TASK |
+| --- | --- | --- |
+| 5절 Merge — BONUS-1 | 현재 HEAD와 대상 HEAD를 부모로 하는 merge commit | 008 |
+| 4절 커밋 그래프 — REQ-003 | 부모 2개, DAG 유지 | 008 |
+| 4절 LOG·ANCESTORS — REQ-007·008 | merge 그래프에서 부모 먼저, 조상 중복 없음 | 009-010 |
+| 4절 PATH — REQ-009 | 최단 경로가 여러 개면 사전순 최소 | 011 |
+| 4절 COMMIT 역색인 갱신 — REQ-006 | merge commit도 색인됨 | 012 |
+| 4절 CLI 공통 규칙 — REQ-002 | 표준 에러 문구 | 013-023 |
+
+| 내용 | 코드 |
+| --- | --- |
+| PATH 동률 판정 `path_tie_out` | [L63-72](/scripts/demo6.py#L63) |
+| 시나리오 목록(INVALID 포함) | [L75-113](/scripts/demo6.py#L75) |

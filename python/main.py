@@ -21,8 +21,8 @@ def execute(repo: Repository, tokens: list[str]) -> str:
     command = tokens[0].lower()  # 명령어는 대소문자를 구분하지 않는다
     args = tokens[1:]
 
-    if command in ("init", "branch", "switch", "commit"):
-        # 네 명령 모두 인자는 정확히 1개(빈 문자열 제외)
+    if command in ("init", "branch", "switch", "commit", "merge"):
+        # 다섯 명령 모두 인자는 정확히 1개(빈 문자열 제외)
         if len(args) != 1 or args[0] == "":
             raise MiniGitError("Invalid args")
 
@@ -44,7 +44,8 @@ def execute(repo: Repository, tokens: list[str]) -> str:
             repo.switch(arg)
             return f"Switched to branch: {arg}"
 
-        new = repo.commit(arg)
+        # COMMIT과 MERGE는 출력 형식이 같다.
+        new = repo.commit(arg) if command == "commit" else repo.merge(arg)
         return f"[{new.branch} {new.hash}] {new.message}"
 
     if command == "log":
