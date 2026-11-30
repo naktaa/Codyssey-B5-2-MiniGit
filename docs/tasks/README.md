@@ -2,7 +2,7 @@
 
 <!-- 재개 지점입니다. 세션 시작 시 이 파일과 진행 중 TASK 파일만 읽습니다. 짧게 유지합니다. -->
 
-진행 방식: 미션 · Claude 구현 · 진행 중: TASK-008 (사용자 테스트 대기) · TASK-004~008 테스트는 데모와 일괄 확인 예정
+진행 방식: 미션 · Claude 구현 · 모든 TASK 구현 완료 · TASK-004~007 테스트는 통합 시나리오로 나중에 확인 예정
 
 ## 요구사항
 
@@ -23,7 +23,7 @@
 - [ ] REQ-013 제출물: 엔트리 포인트 `python/main.py` + `README.md` (2절) — 전 TASK
 - [ ] BONUS-1 `merge <branch_name>`: 부모 2개인 merge commit (5절) — TASK-006
 - [ ] BONUS-2 `diff <file1> <file2>`: 줄 단위 추가/삭제/공통 (5절) — TASK-007
-- [ ] BONUS-3 정렬 알고리즘 2개 이상 + 입력 크기별 실행 시간 비교 (5절) — TASK-008(병합·힙·삽입, `python/benchmark.py`)
+- [x] BONUS-3 정렬 알고리즘 2개 이상 + 입력 크기별 실행 시간 비교 (5절) — TASK-008(병합·힙·삽입, `python/benchmark.py`)
 
 ## TASK
 
@@ -36,7 +36,7 @@
 | TASK-005 | 안정 병합 정렬 직접 구현 + LOG --sort-by (`python/sorting.py`) | 테스트 대기 |
 | TASK-006 | (보너스) MERGE: 두 HEAD를 부모로 (`python/repository.py`) | 테스트 대기 |
 | TASK-007 | (보너스) DIFF: LCS 줄 비교 (`python/diff.py`) | 테스트 대기 |
-| TASK-008 | (보너스) 정렬 3종(병합·힙·삽입) 실행 시간 비교 (`python/sorting.py`, `python/benchmark.py`) | 테스트 대기 |
+| TASK-008 | (보너스) 정렬 3종(병합·힙·삽입) 실행 시간 비교 (`python/sorting.py`, `python/benchmark.py`) | 완료 |
 
 TASK 파일은 각 TASK 계획 승인 후 `docs/tasks/TASK-NNN.md`로 만듭니다. 학습 파일은 TASK마다 `docs/study-note.md`를 보완합니다.
 

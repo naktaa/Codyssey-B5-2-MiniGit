@@ -130,7 +130,7 @@ hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main 
 | `LOG --sort-by` | TASK-005 시연 [demo5.py](/scripts/demo5.py)에서 확인 (아래 절) |
 | MERGE (보너스) | TASK-006 시연 [demo6.py](/scripts/demo6.py)에서 확인 (아래 절) |
 | DIFF (보너스) | TASK-007 시연 [demo7.py](/scripts/demo7.py)에서 확인 (아래 절) |
-| 보너스 정렬 비교 | 구현 전 (TASK-008) |
+| 보너스 정렬 비교 | REPL 명령이 아니라 `python3.12 python/benchmark.py`로 확인 (TASK-008, 시연 스크립트 없음) |
 
 TASK가 끝날 때마다 `scripts/demoN.py`(N = TASK 번호)를 같은 형식으로 새로 만들고 이 문서에 그 TASK 절을 더합니다. 시연에는 그 TASK 완료 기준의 정상 동작과 에러 문구를 빠짐없이 넣고(종료 제외), 입력하는 명령은 모두 단계로 보여 줍니다.
 

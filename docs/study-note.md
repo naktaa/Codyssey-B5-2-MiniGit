@@ -5,7 +5,7 @@
 - **목적:** Git 커밋이 부모를 가리키는 그래프(DAG)이고, 브랜치는 커밋 하나를 가리키는 이름일 뿐이라는 것을 직접 만들어 확인합니다.
 - **기능 (현재 TASK-008까지):** `mini-git>` REPL, 명령 파서, `INIT`·`BRANCH`·`SWITCH`·`COMMIT`, 커밋 노드와 hash 생성, `LOG`(위상 정렬)·`ANCESTORS`(조상 탐색)·`PATH`(무방향 최단 경로, 동률이면 사전순 최소), 역색인 2종과 `SEARCH <keyword>`·`SEARCH --author=<name>`, 직접 구현한 안정 병합 정렬과 `LOG --sort-by=date|author`, 보너스 `MERGE <branch>`(부모 2개인 merge commit)·`DIFF <file1> <file2>`(LCS 줄 단위 비교), 정렬 3종(병합·힙·삽입) 실행 시간 비교 스크립트.
 - **직접 작성 / 가져다 쓴 것:** 저장소 구조·명령 처리·hash 재시도·역색인·병합·힙·삽입 정렬·LCS diff는 직접 작성했습니다(`sorted()`·`list.sort()` 없음). Kahn 위상 정렬·BFS 조상 탐색·최단 경로는 사용자가 C++([cpp-practice/Graph.cpp](/cpp-practice/Graph.cpp))로 직접 구현하고 Python으로 포팅했습니다. 표준 라이브러리 `shlex`(따옴표 분리), `hashlib`(sha1), `datetime`(timestamp), `dataclasses`, `collections.deque`(큐)·`defaultdict`(없는 키를 0·빈 목록으로), 실행 시간 비교용 `random`(시드 고정 입력)·`time.perf_counter`(시간 측정)만 씁니다. 그래프 라이브러리는 쓰지 않습니다.
-- **결과:** TASK-001은 시연 스크립트로 미션 8절 흐름을 확인했습니다(사용자 확인, 2026-11-29). TASK-002는 시연 demo2와 직접 입력으로 LOG·ANCESTORS를 확인했습니다(사용자 확인, 2026-11-29). TASK-003은 시연 demo3과 직접 입력으로 PATH를 확인했습니다(사용자 확인, 2026-11-29). 상세는 6절.
+- **결과:** TASK-001은 시연 스크립트로 미션 8절 흐름을 확인했습니다(사용자 확인, 2026-11-29). TASK-002는 시연 demo2와 직접 입력으로 LOG·ANCESTORS를 확인했습니다(사용자 확인, 2026-11-29). TASK-003은 시연 demo3과 직접 입력으로 PATH를 확인했습니다(사용자 확인, 2026-11-29). TASK-008은 benchmark 실행으로 크기별 시간 비교를 확인했습니다(사용자 확인, 2026-11-30). TASK-004~007은 통합 시나리오로 나중에 확인합니다. 상세는 6절.
 - **범위 밖:** 파일 저장·merge 충돌 처리는 하지 않습니다.
 - **관련 파일:** [python/main.py](/python/main.py), [python/repository.py](/python/repository.py), [python/graph.py](/python/graph.py), [python/index.py](/python/index.py), [python/sorting.py](/python/sorting.py), [python/benchmark.py](/python/benchmark.py), [python/diff.py](/python/diff.py), [cpp-practice/](/cpp-practice/Graph.h), [scripts/demo1.py](/scripts/demo1.py), [scripts/demo2.py](/scripts/demo2.py), [scripts/demo3.py](/scripts/demo3.py), [scripts/demo4.py](/scripts/demo4.py), [scripts/demo5.py](/scripts/demo5.py), [scripts/demo6.py](/scripts/demo6.py), [scripts/demo7.py](/scripts/demo7.py), [TASK-001](/docs/tasks/TASK-001.md), [TASK-002](/docs/tasks/TASK-002.md), [TASK-003](/docs/tasks/TASK-003.md), [TASK-004](/docs/tasks/TASK-004.md), [TASK-005](/docs/tasks/TASK-005.md), [TASK-006](/docs/tasks/TASK-006.md), [TASK-007](/docs/tasks/TASK-007.md), [TASK-008](/docs/tasks/TASK-008.md), [시연 시나리오](/docs/demo-scenario.md)
 
@@ -502,7 +502,7 @@ mini-git> quit
 | TASK-007 시연 demo7·직접 입력 | 사용자 | 대기 |
 | TASK-008 `heap_sort`·`insertion_sort` 직접 호출: 빈 리스트·1개·같은 값·역순·이미 정렬·무작위 200개 결과가 `merge_sort`와 같음, 삽입 정렬이 같은 key의 입력 순서 유지(300개) | Claude | 13/13 통과 |
 | `python/benchmark.py` 실행(4-11 표), 기존 `demo5.py --auto` 회귀 | Claude | 표 출력·전체 0.7초, 18/18 통과 |
-| TASK-008 benchmark 실행·해석 | 사용자 | 대기 |
+| TASK-008 benchmark 실행: 표 5줄, 2배마다 삽입 약 4배(27.9 → 113.8 → 450.6ms)·병합·힙 2배 남짓, 오름차순 확인 통과 | 사용자 | 확인 (2026-11-30) |
 
 - 한계: 저장소는 메모리에만 있어 종료하면 사라집니다.
 - 한계: 커밋에는 파일 내용(스냅샷)이 없고 메시지·작성자·시각·부모만 있습니다.
