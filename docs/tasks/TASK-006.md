@@ -1,6 +1,6 @@
 # TASK-006: (보너스) MERGE — 부모 2개인 merge commit
 
-상태: 테스트 대기 · 기준 SHA: `6e10ea9` · 다음: 사용자 테스트(demo6·직접 입력, TASK-004·005와 일괄 확인 예정)
+상태: 완료 · 기준 SHA: `6e10ea9` · 다음: 없음
 
 ## 목표와 완료 기준
 
@@ -29,7 +29,11 @@
 - 판정: LOG·ANCESTORS·PATH(`graph.py`)는 바꾸지 않음 → 이미 parents 목록을 다뤄 merge 그래프를 처리함(함수 직접 호출로 확인)
 - 판정: demo6 PATH 동률 기대값은 hash가 실행마다 달라 `path_tie_out`으로 `min(c1, c4)`을 계산해 판정
 - 확인(Claude): `py_compile` 통과, 함수 직접 호출(부모 순서·브랜치 이동·다이아몬드 LOG/ANCESTORS/PATH·에러 4종) 통과, `demo6.py --auto` 23/23, 기존 demo1~5 15/15·19/19·24/24·26/26·18/18(commit 리팩터 회귀 없음)
+- 판정: 시연 점검은 사용자가 직접 화면을 보며 확인하기로 하고 완료 처리 (사용자 결정, 2026-12-21). Claude가 `--auto`로 다시 돌려 demo1~7 모두 통과
+- 판정: demo6 화면 34줄 → 28줄(브랜치·커밋 칸 축소), 화면의 출처 문구 제거
 
 ## 결과
 
-<!-- 완료 때 2~3줄: 된 것 / 남은 것 / 학습 파일 링크 -->
+- 된 것: `Repository.merge`(부모 `[현재 HEAD, 대상 HEAD]`, 현재 브랜치만 이동)와 `commit`·`merge` 공통 `_add_commit`, 시연 `scripts/demo6.py` 23단계. LOG·ANCESTORS·PATH는 바꾸지 않고 merge 그래프 처리.
+- 남은 것: 충돌·fast-forward·조상 판단은 범위 밖.
+- 학습 파일: [study-note.md](/docs/study-note.md) 3절(merge commit), 4-9절.

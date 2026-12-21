@@ -1,6 +1,6 @@
 # TASK-007: (보너스) DIFF — LCS 줄 단위 비교
 
-상태: 테스트 대기 · 기준 SHA: `43a6c95` · 다음: 사용자 테스트(demo7·직접 입력, TASK-004~006과 일괄 확인 예정)
+상태: 완료 · 기준 SHA: `43a6c95` · 다음: 없음
 
 ## 목표와 완료 기준
 
@@ -28,7 +28,10 @@
 - 판정: main.py 줄이 밀려(import 1줄, `read_lines` 11줄, diff 분기 12줄) study-note의 main.py 링크 41개를 새 번호로 바꿈 → 옛 파일의 모든 비어 있지 않은 줄이 새 번호와 내용이 같음을 스크립트로 확인
 - 판정: demo7 비교 파일은 실행할 때 `build/tmp/demo7/`에 만들고, 저장소 루트로 이동한 뒤 상대 경로로 실행
 - 확인(Claude): `py_compile` 통과, `diff_lines` 직접 호출 8케이스(공통+삭제 = a, 공통+추가 = b, `ABCBDAB`/`BDCABA` LCS 4) 통과, `demo7.py --auto` 17/17, 기존 demo1~6 15/15·19/19·24/24·26/26·18/18·23/23
+- 판정: 시연 점검은 사용자가 직접 화면을 보며 확인하기로 하고 완료 처리 (사용자 결정, 2026-12-21). Claude가 `--auto`로 다시 돌려 demo1~7 모두 통과
 
 ## 결과
 
-<!-- 완료 때 2~3줄: 된 것 / 남은 것 / 학습 파일 링크 -->
+- 된 것: `python/diff.py`의 `diff_lines`(LCS 표로 공통 줄 최대, `  `/`- `/`+ ` 출력)와 `main.py`의 `read_lines`·`diff` 분기, 시연 `scripts/demo7.py` 17단계.
+- 남은 것: hunk(`@@`)·큰 파일용 알고리즘(Myers)은 범위 밖.
+- 학습 파일: [study-note.md](/docs/study-note.md) 3절(LCS 개념), 4-10절.

@@ -5,7 +5,7 @@
 - **목적:** Git 커밋이 부모를 가리키는 그래프(DAG)이고, 브랜치는 커밋 하나를 가리키는 이름일 뿐이라는 것을 직접 만들어 확인합니다.
 - **기능 (현재 TASK-008까지):** `mini-git>` REPL, 명령 파서, `INIT`·`BRANCH`·`SWITCH`·`COMMIT`, 커밋 노드와 hash 생성, `LOG`(위상 정렬)·`ANCESTORS`(조상 탐색)·`PATH`(무방향 최단 경로, 동률이면 사전순 최소), 역색인 2종과 `SEARCH <keyword>`·`SEARCH --author=<name>`, 직접 구현한 안정 병합 정렬과 `LOG --sort-by=date|author`, 보너스 `MERGE <branch>`(부모 2개인 merge commit)·`DIFF <file1> <file2>`(LCS 줄 단위 비교), 정렬 3종(병합·힙·삽입) 실행 시간 비교 스크립트.
 - **직접 작성 / 가져다 쓴 것:** 저장소 구조·명령 처리·hash 재시도·역색인·병합·힙·삽입 정렬·LCS diff는 직접 작성했습니다(`sorted()`·`list.sort()` 없음). Kahn 위상 정렬·BFS 조상 탐색·최단 경로는 사용자가 C++([cpp-practice/Graph.cpp](/cpp-practice/Graph.cpp))로 직접 구현하고 Python으로 포팅했습니다. 표준 라이브러리 `shlex`(따옴표 분리), `hashlib`(sha1), `datetime`(timestamp), `dataclasses`, `collections.deque`(큐)·`defaultdict`(없는 키를 0·빈 목록으로), 실행 시간 비교용 `random`(시드 고정 입력)·`time.perf_counter`(시간 측정)만 씁니다. 그래프 라이브러리는 쓰지 않습니다.
-- **결과:** TASK-001은 시연 스크립트로 미션 8절 흐름을 확인했습니다(사용자 확인, 2026-11-29). TASK-002는 시연 demo2와 직접 입력으로 LOG·ANCESTORS를 확인했습니다(사용자 확인, 2026-11-29). TASK-003은 시연 demo3과 직접 입력으로 PATH를 확인했습니다(사용자 확인, 2026-11-29). TASK-008은 benchmark 실행으로 크기별 시간 비교를 확인했습니다(사용자 확인, 2026-11-30). TASK-004~007은 통합 시나리오로 나중에 확인합니다. 상세는 6절.
+- **결과:** TASK-001은 시연 스크립트로 미션 8절 흐름을 확인했습니다(사용자 확인, 2026-11-29). TASK-002는 시연 demo2와 직접 입력으로 LOG·ANCESTORS를 확인했습니다(사용자 확인, 2026-11-29). TASK-003은 시연 demo3과 직접 입력으로 PATH를 확인했습니다(사용자 확인, 2026-11-29). TASK-008은 benchmark 실행으로 크기별 시간 비교를 확인했습니다(사용자 확인, 2026-11-30). TASK-004~007은 Claude가 시연 demo4~7을 자동 실행해 모두 통과했고, 사용자가 시연을 직접 보며 확인하기로 하고 완료 처리했습니다(2026-12-21). 상세는 6절.
 - **범위 밖:** 파일 저장·merge 충돌 처리는 하지 않습니다.
 - **관련 파일:** [python/main.py](/python/main.py), [python/repository.py](/python/repository.py), [python/graph.py](/python/graph.py), [python/index.py](/python/index.py), [python/sorting.py](/python/sorting.py), [python/benchmark.py](/python/benchmark.py), [python/diff.py](/python/diff.py), [cpp-practice/](/cpp-practice/Graph.h), [scripts/demo1.py](/scripts/demo1.py), [scripts/demo2.py](/scripts/demo2.py), [scripts/demo3.py](/scripts/demo3.py), [scripts/demo4.py](/scripts/demo4.py), [scripts/demo5.py](/scripts/demo5.py), [scripts/demo6.py](/scripts/demo6.py), [scripts/demo7.py](/scripts/demo7.py), [TASK-001](/docs/tasks/TASK-001.md), [TASK-002](/docs/tasks/TASK-002.md), [TASK-003](/docs/tasks/TASK-003.md), [TASK-004](/docs/tasks/TASK-004.md), [TASK-005](/docs/tasks/TASK-005.md), [TASK-006](/docs/tasks/TASK-006.md), [TASK-007](/docs/tasks/TASK-007.md), [TASK-008](/docs/tasks/TASK-008.md), [시연 시나리오](/docs/demo-scenario.md)
 
@@ -394,7 +394,7 @@ LCS = Mini Git, init main, commit payment, end (4줄)
 
 ### 4-12. 시연 스크립트
 
-TASK마다 시연 파일이 따로 있습니다. [scripts/demo1.py](/scripts/demo1.py)(TASK-001, 15단계)와 [scripts/demo2.py](/scripts/demo2.py)(TASK-002, 19단계), [scripts/demo3.py](/scripts/demo3.py)(TASK-003, 24단계), [scripts/demo4.py](/scripts/demo4.py)(TASK-004, 26단계), [scripts/demo5.py](/scripts/demo5.py)(TASK-005, 18단계), [scripts/demo6.py](/scripts/demo6.py)(TASK-006, 23단계), [scripts/demo7.py](/scripts/demo7.py)(TASK-007, 17단계)는 `parse_line`·`execute`를 같은 프로세스에서 호출하고, 실행 전 상태를 스냅샷으로 떠 둔 뒤 실행 후 화면에서 바뀐 칸만 초록으로 칠합니다. 각 TASK 완료 기준의 정상 동작과 에러 문구를 모두 단계로 넣었습니다. demo4는 상태 칸 아래에 keyword·author 색인도 보여 줍니다. demo2~6은 hash가 실행마다 달라서 시나리오에 `{c1}` 같은 자리표시를 쓰고 실행 직전에 실제 hash로 바꿉니다. demo7은 비교할 파일을 실행할 때 `build/tmp/demo7/`에 만들고, 상태 칸에 그 파일 내용을 보여 줍니다. 사용법과 화면 읽는 법은 [demo-scenario.md](/docs/demo-scenario.md)에 있습니다.
+TASK마다 시연 파일이 따로 있습니다. [scripts/demo1.py](/scripts/demo1.py)(TASK-001, 15단계)와 [scripts/demo2.py](/scripts/demo2.py)(TASK-002, 19단계), [scripts/demo3.py](/scripts/demo3.py)(TASK-003, 24단계), [scripts/demo4.py](/scripts/demo4.py)(TASK-004, 26단계), [scripts/demo5.py](/scripts/demo5.py)(TASK-005, 18단계), [scripts/demo6.py](/scripts/demo6.py)(TASK-006, 23단계), [scripts/demo7.py](/scripts/demo7.py)(TASK-007, 17단계)는 `parse_line`·`execute`를 같은 프로세스에서 호출하고, 실행 전 상태를 스냅샷으로 떠 둔 뒤 실행 후 화면에서 바뀐 칸만 초록으로 칠합니다. 각 TASK 완료 기준의 정상 동작과 에러 문구를 모두 단계로 넣었습니다. demo4는 상태 칸 아래에 keyword·author 색인도 보여 줍니다. 한 화면이 터미널 창보다 길면 위쪽 명령·결과가 밀려 올라가 보이지 않으므로, 칸 수를 시연에 필요한 만큼만 잡아 모든 시연이 30줄 이하입니다. demo2~6은 hash가 실행마다 달라서 시나리오에 `{c1}` 같은 자리표시를 쓰고 실행 직전에 실제 hash로 바꿉니다. demo7은 비교할 파일을 실행할 때 `build/tmp/demo7/`에 만들고, 상태 칸에 그 파일 내용을 보여 줍니다. 사용법과 화면 읽는 법은 [demo-scenario.md](/docs/demo-scenario.md)에 있습니다.
 
 | 항목 | 값 | 의미 |
 | --- | --- | --- |
@@ -471,7 +471,7 @@ mini-git> quit
 
 ## 6. 검증과 한계
 
-**현재 버전 검증 (2026-11-29)**
+**현재 버전 검증 (2026-11-29 ~ 2026-12-21)**
 
 | 항목 | 확인한 사람 | 결과 |
 | --- | --- | --- |
@@ -489,20 +489,22 @@ mini-git> quit
 | TASK-003 시연 demo3·직접 입력 | 사용자 | 확인 |
 | TASK-004 `py_compile`(`python/*.py`, `demo4.py`), 기존 demo1~3 자동 실행 | Claude | 통과 (15/15, 19/19, 24/24) |
 | `demo4.py --auto` 파이프 모드 | Claude | 26/26 통과 (8절 흐름 SEARCH 15 + 중복 단어·공백 이름 4 + 에러 7) |
-| TASK-004 시연 demo4·직접 입력 | 사용자 | 대기 (데모와 일괄 확인 예정) |
+| TASK-004 시연 demo4·직접 입력 | 사용자 | 시연은 사용자가 직접 보며 확인하기로 하고 완료 처리 (2026-12-21) |
 | TASK-005 `merge_sort` 직접 호출: 빈 리스트·1개, 무작위 200회(정렬 + 동률 원래 순서 유지), 입력 리스트 불변 | Claude | 통과 |
 | `sorted(`·`.sort(` grep (`python/`) | Claude | 없음 |
 | `demo5.py --auto` 파이프 모드, 기존 demo1~4 자동 실행 | Claude | 18/18 통과 (8절 흐름 LOG·sort-by 11 + 에러·빈 결과 7), 기존 15·19·24·26 모두 통과 |
-| TASK-005 시연 demo5·직접 입력 | 사용자 | 대기 (데모와 일괄 확인 예정) |
+| TASK-005 시연 demo5·직접 입력 | 사용자 | 시연은 사용자가 직접 보며 확인하기로 하고 완료 처리 (2026-12-21) |
 | TASK-006 함수 직접 호출: merge 부모 순서 `[현재, 대상]`·현재 브랜치만 이동, 다이아몬드에서 LOG·ANCESTORS·PATH 동률(`min(c1, c4)`), 에러 4종(`Unknown branch`·`Nothing to merge`·`Already up to date`·`Invalid args`) | Claude | 통과 |
 | `demo6.py --auto` 파이프 모드, 기존 demo1~5 자동 실행(commit 리팩터 회귀 확인) | Claude | 23/23 통과 (merge 그래프 12 + 에러 11), 기존 15·19·24·26·18 모두 통과 |
-| TASK-006 시연 demo6·직접 입력 | 사용자 | 대기 |
+| TASK-006 시연 demo6·직접 입력 | 사용자 | 시연은 사용자가 직접 보며 확인하기로 하고 완료 처리 (2026-12-21) |
 | TASK-007 `diff_lines` 직접 호출: 빈 입력 한쪽·양쪽, 같음, 중간 교체, 앞·뒤 추가, 완전히 다름, `ABCBDAB`/`BDCABA`(LCS 4). 모든 경우에서 공통+삭제 = file1, 공통+추가 = file2 | Claude | 통과 |
 | `demo7.py --auto` 파이프 모드, 기존 demo1~6 자동 실행 | Claude | 17/17 통과 (비교 7 + 에러 7 + 저장소와 독립 3), 기존 15·19·24·26·18·23 모두 통과 |
-| TASK-007 시연 demo7·직접 입력 | 사용자 | 대기 |
+| TASK-007 시연 demo7·직접 입력 | 사용자 | 시연은 사용자가 직접 보며 확인하기로 하고 완료 처리 (2026-12-21) |
 | TASK-008 `heap_sort`·`insertion_sort` 직접 호출: 빈 리스트·1개·같은 값·역순·이미 정렬·무작위 200개 결과가 `merge_sort`와 같음, 삽입 정렬이 같은 key의 입력 순서 유지(300개) | Claude | 13/13 통과 |
 | `python/benchmark.py` 실행(4-11 표), 기존 `demo5.py --auto` 회귀 | Claude | 표 출력·전체 0.7초, 18/18 통과 |
 | TASK-008 benchmark 실행: 표 5줄, 2배마다 삽입 약 4배(27.9 → 113.8 → 450.6ms)·병합·힙 2배 남짓, 오름차순 확인 통과 | 사용자 | 확인 (2026-11-30) |
+| 시연 화면 정리 뒤(demo4~6 높이 축소, 출처 문구 제거) `demo1~7 --auto` 재실행 | Claude | 15·19·24·26·18·23·17 모두 통과 (2026-12-21) |
+| 제약 점검: `sorted(`·`.sort(`·그래프 라이브러리 import 없음, 모든 함수·클래스·모듈 docstring(`__init__` 제외) | Claude | 통과 (2026-12-21) |
 
 - 한계: 저장소는 메모리에만 있어 종료하면 사라집니다.
 - 한계: 커밋에는 파일 내용(스냅샷)이 없고 메시지·작성자·시각·부모만 있습니다.
@@ -556,7 +558,6 @@ mini-git> quit
 - Q. (예측) c1 → c2(feature), c1 → c3(main), main에서 `merge feature`로 c4를 만든 뒤 `path c2 c3`의 결과는? → 답: 길이 2 경로 두 개 중 가운데 hash가 작은 쪽(c1 또는 c4). 근거: [L112-128](/python/graph.py#L112)
 - Q. merge 뒤 feature 브랜치는 어디를 가리키나? → 답: 그대로 c2. 현재 브랜치(main)만 이동. 근거: [L123-140](/python/repository.py#L123)
 - Q. LOG와 ANCESTORS의 시간복잡도는? → 답: 둘 다 O(V+E). 커밋마다 큐에서 한 번, 간선마다 한 번 봄. 근거: [L14-49](/python/graph.py#L14), [L52-73](/python/graph.py#L52)
-
 - Q. DIFF에서 같은 줄 번호끼리만 비교하면 어떤 입력에서 틀리나? → 답: 맨 앞에 한 줄이 끼어들면 뒤의 모든 줄이 다름으로 나옴. LCS는 공통 줄을 최대로 남겨 `+` 한 줄로 끝남. 근거: [L15-20](/python/diff.py#L15)
 - Q. LCS 표를 뒤에서부터 채운 이유는? → 답: `(0, 0)`부터 앞으로 따라가며 결과를 바로 쌓을 수 있어 뒤집을 필요가 없음. 근거: [L12-13](/python/diff.py#L12), [L22-36](/python/diff.py#L22)
 - Q. (예측) file1 = `x, y`, file2 = `p, q`의 DIFF 출력은? → 답: `- x`, `- y`, `+ p`, `+ q`. 공통이 없고 동률마다 삭제를 먼저 고름. 근거: [L30-32](/python/diff.py#L30)

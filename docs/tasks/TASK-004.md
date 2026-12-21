@@ -1,6 +1,6 @@
 # TASK-004: 역색인 + SEARCH
 
-상태: 테스트 대기 · 기준 SHA: `35dce88` · 다음: 사용자 테스트(demo4·직접 입력)
+상태: 완료 · 기준 SHA: `35dce88` · 다음: 없음
 
 ## 목표와 완료 기준
 
@@ -30,7 +30,11 @@
 - 판정: `InvertedIndex.add`가 Commit 대신 (hash, message, author)를 받음 → `repository.py`가 `index.py`를 import하므로 Commit을 import하면 순환 import가 되기 때문
 - 판정: demo4 출력 칸 높이 4 → 6줄 (SEARCH 출력 최대 5줄 + 실패 표시 1줄), 상태 칸에 색인 표시 추가
 - 확인(Claude): `py_compile`(`python/*.py`, `scripts/demo4.py`) 통과, `demo4.py --auto` 26/26 통과, 기존 demo1~3 15/15·19/19·24/24 통과
+- 판정: 시연 점검은 사용자가 직접 화면을 보며 확인하기로 하고 완료 처리 (사용자 결정, 2026-12-21). Claude가 `--auto`로 다시 돌려 demo1~7 모두 통과
+- 판정: demo4 화면이 43줄이라 터미널보다 길어 위쪽 명령·결과가 밀려 보임 → 브랜치·커밋 칸을 줄이고 keyword 색인을 두 열로 묶어 30줄로. 출처 문구(미션 N절)도 화면에서 뺌
 
 ## 결과
 
-<!-- 완료 때 2~3줄: 된 것 / 남은 것 / 학습 파일 링크 -->
+- 된 것: `python/index.py`의 `InvertedIndex`(keyword·author 역색인, COMMIT 때 갱신)와 `SEARCH <keyword>`(여러 단어 AND, 토큰 정확 일치)·`SEARCH --author=<name>`, 시연 `scripts/demo4.py` 26단계.
+- 남은 것: 부분 문자열·구두점 제거 검색은 범위 밖.
+- 학습 파일: [study-note.md](/docs/study-note.md) 3절(역색인 개념), 4-7절.
