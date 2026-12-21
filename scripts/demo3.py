@@ -71,7 +71,7 @@ SCENARIOS = [
         ('commit "Other root"', "other의 첫 커밋 c2 — 부모 없는 두 번째 루트", commit_out("other", "Other root")),
         ("path {c1} {c2}", "어느 쪽으로도 이어지지 않음", "No path"),
     ]),
-    ("에러 문구 (미션 4절)", [
+    ("PATH 에러 문구", [
         ("path a1b2c3 d4e5f6", "INIT 전 명령", "Not initialized"),
         ('init "Alice"', "초기화", init_out("Alice")),
         ('commit "Initial commit"', "루트 커밋 c1", commit_out("main", "Initial commit")),

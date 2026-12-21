@@ -42,14 +42,14 @@ INVALID = "Invalid args"
 # (제목, [(명령, 설명, 기대값)])
 # 명령은 REPL에 입력한 것과 같이 실행한다. 기대값: 문자열이면 그대로 비교, 함수면 함수로 판정.
 SCENARIOS = [
-    ("미션 8절 흐름: init → commit → branch → switch → commit", [
+    ("기본 흐름: init → commit → branch → switch → commit", [
         ('init "Alice"', "저장소 초기화, main 브랜치·author 설정", init_out("Alice")),
         ('COMMIT "Initial commit"', "명령은 대소문자 무시. 첫 커밋이라 부모 없음(-)", commit_out("main", "Initial commit")),
         ("branch feature", "현재 HEAD에서 브랜치 생성", "Created branch: feature"),
         ("switch feature", "HEAD를 feature로 이동", "Switched to branch: feature"),
         ('commit "Add login"', "따옴표 안 공백은 한 인자. 부모는 직전 HEAD(Initial commit)", commit_out("feature", "Add login")),
     ]),
-    ("표준 에러 문구와 인자·따옴표 규칙 (미션 4절)", [
+    ("에러 문구와 인자·따옴표 규칙", [
         ('commit "x"', "INIT 전 명령", "Not initialized"),
         ('init "Alice"', "초기화", init_out("Alice")),
         ('init "Bob"', "두 번째 INIT", "Already initialized"),

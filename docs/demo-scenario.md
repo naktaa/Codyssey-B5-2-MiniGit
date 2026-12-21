@@ -30,7 +30,7 @@ python3.12 scripts/demo1.py --auto | tee build/demo.log   # 한 줄 로그로 �
 TASK-003 `branch feature`를 실행한 뒤의 화면입니다(색은 빼고 보임).
 
 ```text
-[미션 8절 흐름: init → commit → branch → switch → commit]
+[기본 흐름: init → commit → branch → switch → commit]
 TASK-003  현재 HEAD에서 브랜치 생성
   mini-git> branch feature
   Created branch: feature
@@ -90,7 +90,7 @@ TASK-003  현재 HEAD에서 브랜치 생성
 파이프로 저장한 로그는 TASK마다 한 줄입니다. 실패한 TASK에만 `기대:` 줄이 붙습니다.
 
 ```text
-✓ TASK-005 [미션 8절 흐름: init → commit → branch → switch → commit] commit "Add login" → [feature 271e1c] Add login
+✓ TASK-005 [기본 흐름: init → commit → branch → switch → commit] commit "Add login" → [feature 271e1c] Add login
 ```
 
 hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main xxxxxx] 메시지`(6자리 16진수) 형식만 판정합니다.
@@ -99,8 +99,8 @@ hash는 시각에 따라 달라서 `COMMIT` 출력은 `commit_out`으로 `[main 
 
 | # | TASK | 시나리오 | 입력하는 명령 |
 | --- | --- | --- | --- |
-| 1 | 001-005 | 미션 8절 흐름 | `init "Alice"` → `COMMIT "Initial commit"` → `branch feature` → `switch feature` → `commit "Add login"` |
-| 2 | 006-015 | 표준 에러 문구와 인자·따옴표 규칙 | INIT 전 `commit "x"`(Not initialized) → `init "Alice"` → `init "Bob"`(Already initialized) → `branch feature` → `branch feature`(Branch already exists) → `switch nope`(Unknown branch) → `foo`(Unknown command) → `commit Add login`·`commit "unclosed`(Invalid args) → `commit "Add login page"` |
+| 1 | 001-005 | 기본 흐름 | `init "Alice"` → `COMMIT "Initial commit"` → `branch feature` → `switch feature` → `commit "Add login"` |
+| 2 | 006-015 | 에러 문구와 인자·따옴표 규칙 | INIT 전 `commit "x"`(Not initialized) → `init "Alice"` → `init "Bob"`(Already initialized) → `branch feature` → `branch feature`(Branch already exists) → `switch nope`(Unknown branch) → `foo`(Unknown command) → `commit Add login`·`commit "unclosed`(Invalid args) → `commit "Add login page"` |
 
 두 시나리오를 합치면 [TASK-001](/docs/tasks/TASK-001.md)의 완료 기준 중 종료를 뺀 전부를 덮습니다. 시나리오 2의 `init "Alice"`·`branch feature`는 다음 에러를 내기 위한 준비 단계이고, 마지막 `commit "Add login page"`는 공백 든 따옴표 인자 확인입니다.
 
@@ -270,8 +270,8 @@ python3.12 scripts/demo4.py --auto     # 끝까지 자동
 
 [demo4.py](/scripts/demo4.py)는 demo3.py와 색·조작·로그 형식, `{c1}` hash 자리표시가 같습니다. 바뀐 것은 세 가지입니다.
 
-- 상태 칸 아래에 **역색인 keyword·author**(키 → hash 목록)를 보여 줍니다. COMMIT으로 목록이 바뀐 키만 초록으로 칠합니다. keyword는 앞의 6개 키만 보이고, 더 있으면 `… 키 N개 생략`이 붙습니다.
-- SEARCH 출력은 최대 5줄(`Found` 줄, 빈 줄, 커밋 3개)이라 출력 칸을 6줄로 늘렸습니다. 화면 높이는 43줄로 고정입니다.
+- 상태 칸 아래에 **역색인 keyword·author**(키 → hash 목록)를 보여 줍니다. COMMIT으로 목록이 바뀐 키만 초록으로 칠합니다. keyword는 앞의 6개 키를 두 열(3줄)로 보이고, 더 있으면 `… 키 N개 생략`이 붙습니다.
+- SEARCH 출력은 최대 5줄(`Found` 줄, 빈 줄, 커밋 3개)이라 출력 칸을 6줄로 늘렸습니다. 대신 브랜치 칸은 2줄, 커밋 목록은 최근 3개만 잡아 화면 높이는 30줄로 고정입니다(터미널 창보다 길면 위쪽 명령·결과가 밀려 올라가 보이지 않기 때문).
 - 결과가 없을 때의 기대값은 `NONE`(`No commits found`)으로 씁니다.
 
 시나리오 3개에 단계 26개이고, [TASK-004](/docs/tasks/TASK-004.md) 완료 기준 1~6을 모두 덮습니다.
@@ -317,8 +317,8 @@ python3.12 scripts/demo4.py --auto     # 끝까지 자동
 | 내용 | 코드 |
 | --- | --- |
 | 시나리오 목록(INVALID·NONE 포함) | [L47-87](/scripts/demo4.py#L47) |
-| 실행 전 스냅샷(색인 복사) | [L146-156](/scripts/demo4.py#L146) |
-| 역색인 칸 | [L212-231](/scripts/demo4.py#L212) |
+| 실행 전 스냅샷(색인 복사) | [L147-157](/scripts/demo4.py#L147) |
+| 역색인 칸 | [L211-236](/scripts/demo4.py#L211) |
 
 ## TASK-005 시연 (demo5.py)
 
@@ -329,7 +329,7 @@ python3.12 scripts/demo5.py --auto     # 끝까지 자동
 
 [demo5.py](/scripts/demo5.py)는 demo3.py와 화면·색·조작·로그 형식, `{c1}` hash 자리표시가 같고, LOG 판정 `log_out`은 demo2.py와 같습니다. 바뀐 것은 두 가지입니다.
 
-- LOG 출력이 최대 6줄(커밋 3개 × 2줄)이라 출력 칸을 7줄로 늘렸습니다. 화면 높이는 32줄로 고정입니다.
+- LOG 출력이 최대 6줄(커밋 3개 × 2줄)이라 출력 칸을 7줄로 늘렸습니다. 브랜치 칸은 2줄, 커밋 목록은 최근 3개만 잡아 화면 높이는 24줄로 고정입니다.
 - demo4의 역색인 칸은 뺐습니다(정렬은 색인을 바꾸지 않음).
 
 시나리오 2개에 단계 18개이고, [TASK-005](/docs/tasks/TASK-005.md) 완료 기준 1~5를 모두 덮습니다.
@@ -376,7 +376,7 @@ python3.12 scripts/demo6.py --auto     # 끝까지 자동
 
 [demo6.py](/scripts/demo6.py)는 demo5.py와 화면·색·조작·로그 형식, `{c1}` hash 자리표시, LOG 판정 `log_out`이 같습니다. 바뀐 것은 세 가지입니다.
 
-- LOG 출력이 최대 8줄(커밋 4개 × 2줄)이라 출력 칸을 9줄로 늘렸습니다. 화면 높이는 34줄로 고정입니다.
+- LOG 출력이 최대 8줄(커밋 4개 × 2줄)이라 출력 칸을 9줄로 늘렸습니다. 브랜치 칸은 3줄, 커밋 목록은 최근 4개만 잡아 화면 높이는 28줄로 고정입니다.
 - 상태 칸의 부모 열을 13칸으로 넓혀 merge commit의 부모 2개(`hash,hash`)가 한 칸에 보입니다.
 - PATH 동률 판정 `path_tie_out`: 최단 경로가 둘일 때 어느 쪽이 사전순 최소인지는 실행마다 달라지는 hash에 달려 있어서, 실제 hash로 가운데 커밋(`min(c1, c4)`)을 계산해 비교합니다.
 

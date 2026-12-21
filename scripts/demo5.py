@@ -67,7 +67,7 @@ MISSION_LOG = [(1, "main", "Initial commit"), (2, "feature", "Add login feature"
 # (제목, [(명령, 설명, 기대값)])
 # 명령은 REPL에 입력한 것과 같이 실행한다. 기대값: 문자열이면 그대로 비교, 함수면 함수로 판정.
 SCENARIOS = [
-    ("LOG --sort-by: 미션 8절 흐름의 커밋 3개", [
+    ("LOG --sort-by: 날짜·작성자 기준 정렬", [
         ('init "Alice"', "저장소 초기화", init_out("Alice")),
         ('commit "Initial commit"', "루트 커밋 c1", commit_out("main", "Initial commit")),
         ("branch feature", "c1에서 feature 브랜치 생성", "Created branch: feature"),
@@ -77,11 +77,11 @@ SCENARIOS = [
         ('commit "Add payment feature"', "main 커밋 c3(부모 c1)", commit_out("main", "Add payment feature")),
         ("log", "옵션 없으면 그대로 위상 정렬(부모가 먼저)", log_out("Alice", MISSION_LOG)),
         ("log --sort-by=date", "병합 정렬, key=timestamp 오름차순", log_out("Alice", MISSION_LOG)),
-        ("log --sort-by=author", "key=author, 작성자가 같으면 안정 정렬이라 생성 순서 유지(미션 8절 예시)",
+        ("log --sort-by=author", "key=author, 작성자가 같으면 안정 정렬이라 생성 순서 유지",
          log_out("Alice", MISSION_LOG)),
         ("LOG --SORT-BY=Date", "명령어·옵션·값 대소문자 무시", log_out("Alice", MISSION_LOG)),
     ]),
-    ("에러 문구와 빈 결과 (미션 4절)", [
+    ("LOG --sort-by 에러 문구와 빈 결과", [
         ("log --sort-by=date", "INIT 전 명령", "Not initialized"),
         ('init "Alice"', "초기화", init_out("Alice")),
         ("log --sort-by=author", "커밋이 없으면", "No commits"),
@@ -95,7 +95,9 @@ SCENARIOS = [
 COLOR = TTY and "NO_COLOR" not in os.environ  # 터미널일 때만 색을 입힌다 (파이프·로그에는 색 코드가 섞이지 않음)
 CLEAR = "\033[2J\033[H"
 RULE = "─" * 72
-LIST_MAX = 6  # 커밋 목록은 최근 N개만 보여 화면 높이를 고정한다
+# 이 시연에서 생기는 최대 개수만큼만 칸을 잡아 화면 높이를 고정한다(터미널 높이 안에 들어오게).
+BRANCH_MAX = 2  # 브랜치 칸 줄 수
+COMMIT_MAX = 3  # 커밋 목록은 최근 N개만 보인다
 
 # 색은 두 가지만 쓴다: 명령어는 핑크, 실행으로 바뀐 상태는 초록
 PINK = "1;35"
@@ -177,7 +179,7 @@ def state_lines(repo, before=None):
     lines.append("  브랜치 → HEAD 커밋")
     old_branches = before["branches"] if before else repo.branches
     moved = before is not None and before["current"] != repo.current_branch
-    shown = list(repo.branches.items())[:LIST_MAX]
+    shown = list(repo.branches.items())[:BRANCH_MAX]
 
     for name, h in shown:
         is_new = name not in old_branches
@@ -185,24 +187,22 @@ def state_lines(repo, before=None):
         head_cell = mark(h or "(커밋 없음)", is_new or old_branches.get(name) != h)
         here = mark("   ← 현재", moved) if name == repo.current_branch else ""
         lines.append("  %s %s%s" % (name_cell, head_cell, here))
-    lines += [""] * (LIST_MAX - len(shown))
+    lines += [""] * (BRANCH_MAX - len(shown))
 
-    lines.append("  커밋 (생성 순서, 최근 %d개)" % LIST_MAX)
+    lines.append("  커밋 (생성 순서, 최근 %d개)" % COMMIT_MAX)
     lines.append("  %s %s %s %s" % (pad("hash", 6), pad("부모", 6), pad("브랜치", 8), "메시지"))
     commits = list(repo.commits.values())
     old_hashes = before["hashes"] if before else set(repo.commits)
 
-    for c in commits[-LIST_MAX:]:
+    for c in commits[-COMMIT_MAX:]:
         row = "%s %s %s %s" % (pad(c.hash, 6), pad(",".join(c.parents) or "-", 6), pad(c.branch, 8), c.message)
         lines.append("  " + mark(row, c.hash not in old_hashes))
-    lines += [""] * (LIST_MAX - len(commits[-LIST_MAX:]))
+    lines += [""] * (COMMIT_MAX - len(commits[-COMMIT_MAX:]))
 
-    if len(commits) > LIST_MAX:
-        hidden = len(commits) - LIST_MAX
-        old_hidden = max(0, len(old_hashes) - LIST_MAX)
+    if len(commits) > COMMIT_MAX:
+        hidden = len(commits) - COMMIT_MAX
+        old_hidden = max(0, len(old_hashes) - COMMIT_MAX)
         lines.append("  " + mark("… 앞의 %d개 생략" % hidden, hidden != old_hidden))
-    else:
-        lines.append("")
 
     return lines
 

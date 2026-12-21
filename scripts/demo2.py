@@ -82,7 +82,7 @@ SCENARIOS = [
         ("ancestors {c2}", "다른 브랜치에서도 분기점 c1까지 이어짐",
          "Ancestors of {c2}:\n- {c1}: Initial commit"),
     ]),
-    ("에러 문구와 빈 결과 (미션 4절)", [
+    ("LOG·ANCESTORS 에러 문구와 빈 결과", [
         ("log", "INIT 전 명령", "Not initialized"),
         ('init "Alice"', "초기화", init_out("Alice")),
         ("log", "커밋이 없을 때", "No commits"),

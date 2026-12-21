@@ -8,7 +8,7 @@ python3.12 scripts/demo4.py --auto  끝까지 자동
 같은 프로세스라서 Repository 내부(브랜치 HEAD, 부모 연결, 역색인)를 직접 읽어 보여 줄 수 있다.
 
 화면 형식은 demo3.py와 같다. 다른 점은 두 가지다:
-- 상태 칸 아래에 keyword·author 역색인 내용을 보여 준다(COMMIT 때 바뀐 키는 초록).
+- 상태 칸 아래에 keyword·author 역색인 내용을 보여 준다(COMMIT 때 바뀐 키는 초록, keyword는 두 열).
 - SEARCH 출력이 최대 5줄이라 출력 칸 높이를 6줄로 늘렸다.
 명령·기대값의 {c1}, {c2}...는 n번째로 만든 커밋의 hash로 바꿔 실행한다(hash가 실행마다 달라서).
 """
@@ -49,7 +49,7 @@ NONE = "No commits found"
 # 명령은 REPL에 입력한 것과 같이 실행한다. 기대값: 문자열이면 그대로 비교, 함수면 함수로 판정.
 # 미션 8절 흐름(c1 Initial commit, c2 Add login feature, c3 Add payment feature) 뒤에 검색한다.
 SCENARIOS = [
-    ("SEARCH: 미션 8절 흐름의 커밋 3개", [
+    ("SEARCH: 키워드·작성자로 커밋 검색", [
         ('init "Alice"', "저장소 초기화", init_out("Alice")),
         ('commit "Initial commit"', "c1 — 색인에 initial, commit, alice 추가", commit_out("main", "Initial commit")),
         ("branch feature", "c1에서 feature 브랜치 생성", "Created branch: feature"),
@@ -57,7 +57,7 @@ SCENARIOS = [
         ('commit "Add login feature"', "c2 — add, login, feature 추가", commit_out("feature", "Add login feature")),
         ("switch main", "HEAD를 main으로 이동", "Switched to branch: main"),
         ('commit "Add payment feature"', "c3 — add, feature 목록에 이어 붙고 payment 추가", commit_out("main", "Add payment feature")),
-        ('search "login"', "keyword 색인 조회 한 번(미션 8절 예시)", "Found 1 commit:\n\n- {c2}: Add login feature"),
+        ('search "login"', "keyword 색인 조회 한 번", "Found 1 commit:\n\n- {c2}: Add login feature"),
         ("SEARCH LOGIN", "명령어·키워드 대소문자 무시", "Found 1 commit:\n\n- {c2}: Add login feature"),
         ('search "add feature"', "여러 단어는 AND, 결과는 생성 순서",
          "Found 2 commits:\n\n- {c2}: Add login feature\n- {c3}: Add payment feature"),
@@ -75,7 +75,7 @@ SCENARIOS = [
         ("search fix", "결과가 중복되지 않음", "Found 1 commit:\n\n- {c1}: fix bug, fix test"),
         ('search --author="Alice Kim"', "따옴표로 감싼 공백 포함 이름", "Found 1 commit:\n\n- {c1}: fix bug, fix test"),
     ]),
-    ("에러 문구 (미션 4절)", [
+    ("SEARCH 에러 문구와 빈 결과", [
         ("search login", "INIT 전 명령", "Not initialized"),
         ('init "Alice"', "초기화", init_out("Alice")),
         ("search", "인자 없음", INVALID),
@@ -89,7 +89,9 @@ SCENARIOS = [
 COLOR = TTY and "NO_COLOR" not in os.environ  # 터미널일 때만 색을 입힌다 (파이프·로그에는 색 코드가 섞이지 않음)
 CLEAR = "\033[2J\033[H"
 RULE = "─" * 72
-LIST_MAX = 6  # 커밋 목록은 최근 N개만 보여 화면 높이를 고정한다
+# 이 시연에서 생기는 최대 개수만큼만 칸을 잡아 화면 높이를 고정한다(터미널 높이 안에 들어오게).
+BRANCH_MAX = 2  # 브랜치 칸 줄 수
+COMMIT_MAX = 3  # 커밋 목록은 최근 N개만 보인다
 INDEX_MAX = 6  # keyword 색인도 앞의 N개 키만 보인다
 
 # 색은 두 가지만 쓴다: 명령어는 핑크, 실행으로 바뀐 상태는 초록
@@ -175,7 +177,7 @@ def state_lines(repo, before=None):
     lines.append("  브랜치 → HEAD 커밋")
     old_branches = before["branches"] if before else repo.branches
     moved = before is not None and before["current"] != repo.current_branch
-    shown = list(repo.branches.items())[:LIST_MAX]
+    shown = list(repo.branches.items())[:BRANCH_MAX]
 
     for name, h in shown:
         is_new = name not in old_branches
@@ -183,24 +185,22 @@ def state_lines(repo, before=None):
         head_cell = mark(h or "(커밋 없음)", is_new or old_branches.get(name) != h)
         here = mark("   ← 현재", moved) if name == repo.current_branch else ""
         lines.append("  %s %s%s" % (name_cell, head_cell, here))
-    lines += [""] * (LIST_MAX - len(shown))
+    lines += [""] * (BRANCH_MAX - len(shown))
 
-    lines.append("  커밋 (생성 순서, 최근 %d개)" % LIST_MAX)
+    lines.append("  커밋 (생성 순서, 최근 %d개)" % COMMIT_MAX)
     lines.append("  %s %s %s %s" % (pad("hash", 6), pad("부모", 6), pad("브랜치", 8), "메시지"))
     commits = list(repo.commits.values())
     old_hashes = before["hashes"] if before else set(repo.commits)
 
-    for c in commits[-LIST_MAX:]:
+    for c in commits[-COMMIT_MAX:]:
         row = "%s %s %s %s" % (pad(c.hash, 6), pad(",".join(c.parents) or "-", 6), pad(c.branch, 8), c.message)
         lines.append("  " + mark(row, c.hash not in old_hashes))
-    lines += [""] * (LIST_MAX - len(commits[-LIST_MAX:]))
+    lines += [""] * (COMMIT_MAX - len(commits[-COMMIT_MAX:]))
 
-    if len(commits) > LIST_MAX:
-        hidden = len(commits) - LIST_MAX
-        old_hidden = max(0, len(old_hashes) - LIST_MAX)
+    if len(commits) > COMMIT_MAX:
+        hidden = len(commits) - COMMIT_MAX
+        old_hidden = max(0, len(old_hashes) - COMMIT_MAX)
         lines.append("  " + mark("… 앞의 %d개 생략" % hidden, hidden != old_hidden))
-    else:
-        lines.append("")
 
     lines.append("")
     lines += index_lines(repo, before, mark)
@@ -210,7 +210,7 @@ def state_lines(repo, before=None):
 
 def index_lines(repo, before, mark):
     """역색인 두 개(키 → hash 목록). 실행 전과 목록이 달라진 키만 초록으로 칠한다.
-    keyword 칸은 INDEX_MAX줄로 고정하고, 넘치면 생략 줄을 남긴다."""
+    keyword는 INDEX_MAX개 키를 두 열로(INDEX_MAX/2줄 고정), author는 1줄. 넘치면 생략 줄을 붙인다."""
     lines = []
 
     for title, table, old in (("keyword", repo.index.keyword, before["keyword"] if before else None),
@@ -218,14 +218,20 @@ def index_lines(repo, before, mark):
         lines.append("  역색인 %s → hash 목록" % title)
         rows = list(table.items())
         limit = INDEX_MAX if title == "keyword" else 1
+        per_line = 2 if title == "keyword" else 1
 
+        # 칸마다 폭을 맞춘 뒤 색을 입힌다(색 코드가 폭 계산에 섞이지 않게).
+        cells = []
         for key, hashes in rows[:limit]:
-            row = "%s %s" % (pad(key, 10), ", ".join(hashes))
-            lines.append("  " + mark(row, old is not None and old.get(key) != hashes))
+            cell = pad("%s %s" % (pad(key, 8), ", ".join(hashes)), 30)
+            cells.append(mark(cell, old is not None and old.get(key) != hashes))
+
+        for i in range(0, limit, per_line):
+            lines.append(("  " + "  ".join(cells[i:i + per_line])).rstrip())
 
         extra = len(rows) - limit
-        lines.append("  … 키 %d개 생략" % extra if extra > 0 else "")
-        lines += [""] * (limit - len(rows[:limit]))
+        if extra > 0:
+            lines.append("  … 키 %d개 생략" % extra)
 
     return lines
 
