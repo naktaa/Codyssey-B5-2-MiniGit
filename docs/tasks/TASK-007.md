@@ -34,4 +34,4 @@
 
 - 된 것: `python/diff.py`의 `diff_lines`(LCS 표로 공통 줄 최대, `  `/`- `/`+ ` 출력)와 `main.py`의 `read_lines`·`diff` 분기, 시연 `scripts/demo7.py` 17단계.
 - 남은 것: hunk(`@@`)·큰 파일용 알고리즘(Myers)은 범위 밖.
-- 학습 파일: [study-note.md](/docs/study-note.md) 3절(LCS 개념), 4-10절.
+- 학습 파일: [study-note.md](/docs/study-note.md) 4-10절.

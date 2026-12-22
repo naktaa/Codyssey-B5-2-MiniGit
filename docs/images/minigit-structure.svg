@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="minigit-structure-title minigit-structure-desc" id="minigit-structure-root">
+        <title id="minigit-structure-title">Mini Git 구조</title>
+        <desc id="minigit-structure-desc">입력 한 줄이 토큰으로 나뉘어 execute에서 Repository, graph, sorting, diff 모듈로 분기되고 출력 문자열로 돌아오는 구조</desc>
+        <defs>
+      <style>#minigit-structure-root { --color-paper:   #f5f5f5;   
+      --color-ink:     #2d3142;   
+      --color-muted:   #4f5d75;   
+      --color-accent:  #bf4520;   
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #minigit-structure-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #minigit-structure-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#minigit-structure-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="minigit-structure-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="minigit-structure-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="minigit-structure-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+          <!-- OPTIONAL: dot-pattern background. Uncomment the <pattern> and the second <rect> below if you want the dotted paper look. -->
+          <!--
+          <pattern id="minigit-structure-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          -->
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="144" y1="270" x2="208" y2="270" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-structure-arrow)"/>
+<line x1="320" y1="270" x2="384" y2="270" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-structure-arrow)"/>
+<line x1="760" y1="92" x2="808" y2="92" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-structure-arrow)"/>
+<path d="M 504,240 H 532 Q 540,240 540,232 V 100 Q 540,92 548,92 H 592" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-structure-arrow)" />
+<path d="M 504,260 H 556 Q 564,260 564,252 V 220 Q 564,212 572,212 H 592" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-structure-arrow)" />
+<path d="M 504,280 H 556 Q 564,280 564,288 V 320 Q 564,328 572,328 H 592" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-structure-arrow)" />
+<path d="M 504,300 H 532 Q 540,300 540,308 V 440 Q 540,448 548,448 H 592" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-structure-arrow)" />
+<path d="M 444,318 V 360 Q 444,368 436,368 H 96 Q 88,368 88,360 V 302" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#minigit-structure-arrow)" stroke-dasharray="5,4"/>
+<rect x="156" y="244" width="40" height="16" fill="#f5f5f5"/>
+<text x="176" y="256" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">한 줄</text>
+<rect x="336" y="244" width="32" height="16" fill="#f5f5f5"/>
+<text x="352" y="256" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">토큰</text>
+<rect x="228" y="378" width="72" height="16" fill="#f5f5f5"/>
+<text x="264" y="390" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">출력 문자열</text>
+<rect x="32" y="238" width="112" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="32" y="238" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="88" y="267" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">main</text>
+<text x="88" y="285" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">REPL</text>
+<rect x="208" y="238" width="112" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="208" y="238" width="112" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="264" y="267" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">parse_line</text>
+<text x="264" y="285" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">shlex</text>
+<rect x="384" y="222" width="120" height="96" rx="6" fill="#f5f5f5"/>
+<rect x="384" y="222" width="120" height="96" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+<text x="444" y="267" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">execute</text>
+<text x="444" y="285" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">main.py</text>
+<rect x="592" y="56" width="168" height="72" rx="6" fill="#f5f5f5"/>
+<rect x="592" y="56" width="168" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="676" y="81" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Repository</text>
+<text x="676" y="99" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">INIT BRANCH SWITCH</text>
+<text x="676" y="115" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">COMMIT MERGE</text>
+<rect x="592" y="180" width="168" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="592" y="180" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="676" y="209" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">graph.py</text>
+<text x="676" y="227" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">LOG ANCESTORS PATH</text>
+<rect x="592" y="296" width="168" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="592" y="296" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="676" y="325" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">sorting.py</text>
+<text x="676" y="343" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">LOG --sort-by</text>
+<rect x="592" y="416" width="168" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="592" y="416" width="168" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="676" y="445" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">diff.py</text>
+<text x="676" y="463" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DIFF</text>
+<rect x="808" y="60" width="120" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="808" y="60" width="120" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="868" y="89" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">InvertedIndex</text>
+<text x="868" y="107" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SEARCH</text>
+</svg>

@@ -36,4 +36,4 @@
 
 - 된 것: `Repository.merge`(부모 `[현재 HEAD, 대상 HEAD]`, 현재 브랜치만 이동)와 `commit`·`merge` 공통 `_add_commit`, 시연 `scripts/demo6.py` 23단계. LOG·ANCESTORS·PATH는 바꾸지 않고 merge 그래프 처리.
 - 남은 것: 충돌·fast-forward·조상 판단은 범위 밖.
-- 학습 파일: [study-note.md](/docs/study-note.md) 3절(merge commit), 4-9절.
+- 학습 파일: [study-note.md](/docs/study-note.md) 4-9절.

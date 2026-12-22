@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="minigit-bfs-title minigit-bfs-desc" id="minigit-bfs-root">
+        <title id="minigit-bfs-title">BFS 조상 탐색 흐름</title>
+        <desc id="minigit-bfs-desc">merge commit c4에서 부모를 따라가며 c3, c2, c1을 한 번씩만 방문하는 네 단계</desc>
+        <defs>
+      <style>#minigit-bfs-root { --color-paper:   #f5f5f5;   
+      --color-ink:     #2d3142;   
+      --color-muted:   #4f5d75;   
+      --color-accent:  #bf4520;   
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #minigit-bfs-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #minigit-bfs-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#minigit-bfs-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="minigit-bfs-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="minigit-bfs-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="minigit-bfs-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+          <!-- OPTIONAL: dot-pattern background. Uncomment the <pattern> and the second <rect> below if you want the dotted paper look. -->
+          <!--
+          <pattern id="minigit-bfs-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          -->
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="236" y1="270" x2="260" y2="270" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)"/>
+<line x1="468" y1="270" x2="492" y2="270" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)"/>
+<line x1="700" y1="270" x2="724" y2="270" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)"/>
+<rect x="28" y="28" width="208" height="484" rx="8" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1" />
+<text x="132" y="64" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1. c4 꺼냄</text>
+<path d="M 100,112 H 88 Q 80,112 80,120 V 184" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#minigit-bfs-arrow-accent)" />
+<path d="M 164,112 H 176 Q 184,112 184,120 V 184" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#minigit-bfs-arrow-accent)" />
+<path d="M 80,232 V 296 Q 80,304 88,304 H 100" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<path d="M 184,232 V 296 Q 184,304 176,304 H 164" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<rect x="100" y="88" width="64" height="48" rx="6" fill="#f8e6e0" stroke="#bf4520" stroke-width="1" />
+<text x="132" y="110" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c4</text>
+<text x="132" y="127" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">시작</text>
+<rect x="48" y="184" width="64" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" />
+<text x="80" y="206" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<text x="80" y="223" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<rect x="152" y="184" width="64" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" />
+<text x="184" y="206" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<text x="184" y="223" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<rect x="100" y="280" width="64" height="48" rx="6" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="132" y="302" fill="#4f5d75" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<text x="132" y="319" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">미방문</text>
+<text x="44" y="400" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">큐</text>
+<rect x="80" y="384" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="96" y="401" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<rect x="116" y="384" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="132" y="401" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<text x="44" y="448" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">결과</text>
+<rect x="80" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="96" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<rect x="116" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="132" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<rect x="260" y="28" width="208" height="484" rx="8" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1" />
+<text x="364" y="64" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2. c3 꺼냄</text>
+<path d="M 332,112 H 320 Q 312,112 312,120 V 184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<path d="M 396,112 H 408 Q 416,112 416,120 V 184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<path d="M 312,232 V 296 Q 312,304 320,304 H 332" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#minigit-bfs-arrow-accent)" />
+<path d="M 416,232 V 296 Q 416,304 408,304 H 396" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<rect x="332" y="88" width="64" height="48" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" />
+<text x="364" y="110" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c4</text>
+<text x="364" y="127" fill="#ffffff" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">시작</text>
+<rect x="280" y="184" width="64" height="48" rx="6" fill="#f8e6e0" stroke="#bf4520" stroke-width="1" />
+<text x="312" y="206" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<text x="312" y="223" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<rect x="384" y="184" width="64" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" />
+<text x="416" y="206" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<text x="416" y="223" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<rect x="332" y="280" width="64" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" />
+<text x="364" y="302" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<text x="364" y="319" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<text x="276" y="400" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">큐</text>
+<rect x="312" y="384" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="328" y="401" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<rect x="348" y="384" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="364" y="401" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<text x="276" y="448" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">결과</text>
+<rect x="312" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="328" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<rect x="348" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="364" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<rect x="384" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="400" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<rect x="492" y="28" width="208" height="484" rx="8" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1" />
+<text x="596" y="64" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">3. c2 꺼냄</text>
+<path d="M 564,112 H 552 Q 544,112 544,120 V 184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<path d="M 628,112 H 640 Q 648,112 648,120 V 184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<path d="M 544,232 V 296 Q 544,304 552,304 H 564" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<path d="M 648,232 V 296 Q 648,304 640,304 H 628" fill="none" stroke="#bf4520" stroke-width="1.6" marker-end="url(#minigit-bfs-arrow-accent)" stroke-dasharray="5,4"/>
+<rect x="564" y="88" width="64" height="48" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" />
+<text x="596" y="110" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c4</text>
+<text x="596" y="127" fill="#ffffff" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">시작</text>
+<rect x="512" y="184" width="64" height="48" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" />
+<text x="544" y="206" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<text x="544" y="223" fill="#ffffff" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<rect x="616" y="184" width="64" height="48" rx="6" fill="#f8e6e0" stroke="#bf4520" stroke-width="1" />
+<text x="648" y="206" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<text x="648" y="223" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<rect x="564" y="280" width="64" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" />
+<text x="596" y="302" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<text x="596" y="319" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<text x="508" y="400" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">큐</text>
+<rect x="544" y="384" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="560" y="401" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<text x="508" y="448" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">결과</text>
+<rect x="544" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="560" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<rect x="580" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="596" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<rect x="616" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="632" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<text x="596" y="356" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1은 이미 방문, 건너뜀</text>
+<rect x="724" y="28" width="208" height="484" rx="8" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1" />
+<text x="828" y="64" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">4. c1 꺼냄</text>
+<path d="M 796,112 H 784 Q 776,112 776,120 V 184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<path d="M 860,112 H 872 Q 880,112 880,120 V 184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<path d="M 776,232 V 296 Q 776,304 784,304 H 796" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<path d="M 880,232 V 296 Q 880,304 872,304 H 860" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#minigit-bfs-arrow)" />
+<rect x="796" y="88" width="64" height="48" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" />
+<text x="828" y="110" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c4</text>
+<text x="828" y="127" fill="#ffffff" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">시작</text>
+<rect x="744" y="184" width="64" height="48" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" />
+<text x="776" y="206" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<text x="776" y="223" fill="#ffffff" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<rect x="848" y="184" width="64" height="48" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" />
+<text x="880" y="206" fill="#ffffff" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<text x="880" y="223" fill="#ffffff" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<rect x="796" y="280" width="64" height="48" rx="6" fill="#f8e6e0" stroke="#bf4520" stroke-width="1" />
+<text x="828" y="302" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<text x="828" y="319" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">방문</text>
+<text x="740" y="400" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">큐</text>
+<text x="780" y="400" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">비어 있음</text>
+<text x="740" y="448" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">결과</text>
+<rect x="776" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="792" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<rect x="812" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="828" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<rect x="848" y="432" width="32" height="24" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-width="1" />
+<text x="864" y="449" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+</svg>
