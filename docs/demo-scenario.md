@@ -1,5 +1,48 @@
 # Mini Git 시연 시나리오
 
+시연 스크립트는 두 종류입니다. 전체를 보여 줄 때는 통합 시연 [demo.py](/scripts/demo.py)를, 기능 하나를 에러 문구와 경계 상황까지 자세히 확인할 때는 TASK별 시연 `demo1.py`~`demo7.py`를 씁니다.
+
+## 통합 시연 (demo.py)
+
+```bash
+python3.12 scripts/demo.py                               # 엔터로 한 단계씩
+python3.12 scripts/demo.py --auto                        # 끝까지 자동
+python3.12 scripts/demo.py --auto | tee build/demo.log   # 한 줄 로그로 저장
+```
+
+핵심 기능 21단계를 저장소 하나로 이어서 보여 줍니다. 엔터·`a`·Ctrl+C 조작과 색은 아래 TASK별 시연과 같습니다. 한 단계에 엔터를 두 번 칩니다(실행 → 다음 단계).
+
+```text
+c1 ─┬─ c2 (feature) ─┐
+    └─ c3 (main) ────┴─ c4 (merge commit)
+```
+
+| 구간 | 단계 | 명령 | 확인할 것 |
+| --- | --- | --- | --- |
+| 1. 저장소와 브랜치 | 1-7 | `init` → `COMMIT` → `branch` → `switch` → `commit` → `switch` → `commit` | HEAD 이동, 새 커밋의 부모, c1에서 그래프가 갈라짐 |
+| 2. 로그와 정렬 | 8-10 | `log` → `log --sort-by=date` → `log --sort-by=author` | 부모가 자식보다 먼저 출력(위상 정렬), 직접 구현한 병합 정렬 |
+| 3. 경로와 검색 | 11-13 | `path c2 c3` → `search "login"` → `search --author=Alice` | c1을 거치는 최단 경로, 역색인에서 바로 조회 |
+| 4. 병합 (보너스) | 14-16 | `merge feature` → `log` → `ancestors c4` | 부모가 2개인 커밋, 두 부모 뒤에 출력, 조상은 한 번씩만 |
+| 5. 대표 에러 | 17-19 | `switch nope` → `path c1 zzzzzz` → `commit Add login` | `Unknown branch`, `Unknown commit`, `Invalid args` |
+| 6. 파일 비교와 정렬 성능 (보너스) | 20-21 | `diff a.txt b.txt` → `python/benchmark.py` | 줄 단위 추가·삭제·공통, 입력 크기별 정렬 시간 |
+
+- `c1`~`c4`는 n번째로 만든 커밋입니다. 명령에는 실제 hash가 들어가고, 화면의 커밋 목록에도 같은 번호가 붙습니다.
+- 작성자가 한 명이고 커밋을 시간순으로 만들어서 8~10단계의 출력 순서는 같습니다. 정렬 기준의 차이는 말로 설명합니다.
+- 화면은 모든 단계가 31줄로 같아서 구분선과 상태 칸의 위치가 움직이지 않습니다. 터미널 높이는 31줄 이상이어야 합니다.
+- 역색인은 검색 단계(12-13)에서 표와 브랜치 자리에, 비교할 파일 내용은 DIFF 단계(20)에서만 보여 줍니다. DIFF용 파일은 `build/tmp/demo/`에 만듭니다.
+- 21단계는 REPL 명령이 아니라 별도 스크립트입니다. 시간은 매번 달라서 정상 종료했는지만 판정합니다.
+- 통합 시연에서 뺀 `No path`(루트가 2개인 저장소)는 [demo3.py](/scripts/demo3.py), 나머지 에러 문구와 경계 상황은 해당 TASK의 시연에서 보여 줍니다.
+
+| 내용 | 코드 |
+| --- | --- |
+| 단계 목록(명령·설명·기대값) | [L74-112](/scripts/demo.py#L74) |
+| 단계 실행 | [L138-154](/scripts/demo.py#L138) |
+| 정렬 성능 비교 실행 | [L131-135](/scripts/demo.py#L131) |
+| 단계별로 보여 줄 상태 고르기 | [L267-278](/scripts/demo.py#L267) |
+| 전체 진행 | [L333-371](/scripts/demo.py#L333) |
+
+## TASK별 시연
+
 [demo1.py](/scripts/demo1.py)는 미리 정한 명령을 엔터를 칠 때마다 하나씩 실행하고, 실행 전후의 저장소 내부 상태(현재 브랜치, 브랜치별 HEAD, 커밋 그래프)를 한 화면에 보여 줍니다. 명령 1개가 TASK 1개이고, 지금은 시나리오 2개에 TASK 15개입니다. REPL에 실제로 입력하는 명령과 그 결과만 다루고, TASK 완료 기준의 정상 동작과 에러 문구를 모두 확인합니다(종료는 제외). 결과는 기대값과 비교해 판정합니다.
 
 명령은 [main.py](/python/main.py)의 `parse_line`·`execute`로 실행합니다. CLI에 직접 입력했을 때와 파싱·출력이 같고, 같은 프로세스 안이라 Repository 내부를 바로 읽어 화면에 그릴 수 있습니다.

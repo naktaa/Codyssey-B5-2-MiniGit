@@ -15,7 +15,7 @@
 │   ├── benchmark.py     # 보너스: 정렬 3종 실행 시간 비교
 │   └── diff.py          # 보너스: 줄 단위 비교
 ├── cpp-practice/        # 그래프 알고리즘 C++ 학습 구현 (Python으로 포팅)
-├── scripts/             # TASK별 시연 스크립트 (demo1.py, demo2.py ...)
+├── scripts/             # 시연 스크립트: 통합 demo.py, TASK별 demo1.py~demo7.py
 └── docs/
 ```
 

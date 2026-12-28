@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 504" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="minigit-benchmark-title minigit-benchmark-desc">
+<title id="minigit-benchmark-title">정렬 실행 시간 비교</title>
+<desc id="minigit-benchmark-desc">입력 4000개에서 삽입 450.03ms, 힙 14.01ms, 병합 11.69ms. 크기가 2배면 삽입은 약 4배, 병합과 힙은 2배 남짓 늘어남</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="40" y="72" width="880" height="376" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<text x="60" y="98" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">시간(ms)</text>
+<line x1="100" y1="400.0" x2="720" y2="400.0" stroke="#bfc0c0" stroke-width="1"/>
+<text x="90" y="404.0" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">0</text>
+<line x1="100" y1="343.2" x2="720" y2="343.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="90" y="347.2" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">100</text>
+<line x1="100" y1="286.4" x2="720" y2="286.4" stroke="#e6e6e6" stroke-width="1"/>
+<text x="90" y="290.4" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">200</text>
+<line x1="100" y1="229.6" x2="720" y2="229.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="90" y="233.6" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">300</text>
+<line x1="100" y1="172.8" x2="720" y2="172.8" stroke="#e6e6e6" stroke-width="1"/>
+<text x="90" y="176.8" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">400</text>
+<line x1="100" y1="116.0" x2="720" y2="116.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="90" y="120.0" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">500</text>
+<text x="115.5" y="420" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">100</text>
+<text x="177.5" y="420" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">500</text>
+<text x="255.0" y="420" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1,000</text>
+<text x="410.0" y="420" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2,000</text>
+<text x="720.0" y="420" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">4,000</text>
+<text x="410.0" y="440" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">입력 크기(개)</text>
+<polyline points="115.5,399.5 177.5,399.4 255.0,398.6 410.0,396.9 720.0,393.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="115.5" cy="399.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="177.5" cy="399.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="255.0" cy="398.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="410.0" cy="396.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="720.0" cy="393.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="115.5,399.9 177.5,399.3 255.0,398.4 410.0,396.4 720.0,392.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="115.5" cy="399.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="177.5" cy="399.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="255.0" cy="398.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="410.0" cy="396.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="720.0" cy="392.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="115.5,399.9 177.5,396.4 255.0,384.0 410.0,335.4 720.0,144.4" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="115.5" cy="399.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="177.5" cy="396.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="255.0" cy="384.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="410.0" cy="335.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="720.0" cy="144.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="734" y="148.4" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">삽입 450.03ms</text>
+<text x="734" y="382.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">힙 14.01ms</text>
+<text x="734" y="400.0" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">병합 11.69ms</text>
+<line x1="40" y1="40" x2="64" y2="40" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="52" cy="40" r="4" fill="#257de0"/>
+<text x="72" y="45" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">병합 O(n log n)</text>
+<line x1="192" y1="40" x2="216" y2="40" stroke="#f47230" stroke-width="2" stroke-linecap="round"/><circle cx="204" cy="40" r="4" fill="#f47230"/>
+<text x="224" y="45" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">힙 O(n log n)</text>
+<line x1="344" y1="40" x2="368" y2="40" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><circle cx="356" cy="40" r="4" fill="#00b894"/>
+<text x="376" y="45" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">삽입 O(n²)</text>
+<text x="40" y="480" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">입력 2,000개 → 4,000개일 때 시간: 삽입 4.0배, 병합·힙 2.2배</text>
+</svg>
