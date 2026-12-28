@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="minigit-lcs-title minigit-lcs-desc">
+<title id="minigit-lcs-title">LCS로 DIFF를 만드는 과정</title>
+<desc id="minigit-lcs-desc">ABCD와 ACDE의 LCS 표를 왼쪽 위부터 따라가며 같음, 삭제, 추가를 정하는 과정</desc>
+<defs><marker id="minigit-lcs-same" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#2d3142"/></marker><marker id="minigit-lcs-del" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#bf4520"/></marker><marker id="minigit-lcs-add" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#2e5aa8"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="28" y="28" width="548" height="464" rx="8" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="592" y="28" width="340" height="464" rx="8" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<text x="48" y="60" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">왼쪽 위에서 출발. 같으면 대각선, 다르면 큰 숫자 쪽으로</text>
+<text x="612" y="60" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">이동한 순서대로 출력</text>
+<text x="92" y="108" fill="#4f5d75" font-size="13" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">a＼b</text>
+<text x="152.0" y="108" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">A</text>
+<text x="84" y="158" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">A</text>
+<text x="240.0" y="108" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">C</text>
+<text x="84" y="222" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">B</text>
+<text x="328.0" y="108" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">D</text>
+<text x="84" y="286" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">C</text>
+<text x="416.0" y="108" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">E</text>
+<text x="84" y="350" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">D</text>
+<text x="504.0" y="108" fill="#4f5d75" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">끝</text>
+<text x="84" y="414" fill="#4f5d75" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">끝</text>
+<rect x="108" y="120" width="88" height="64" rx="0" fill="#dfe5f0" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="196" y="120" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="284" y="120" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="372" y="120" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="460" y="120" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="108" y="184" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="196" y="184" width="88" height="64" rx="0" fill="#dfe5f0" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="284" y="184" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="372" y="184" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="460" y="184" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="108" y="248" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="196" y="248" width="88" height="64" rx="0" fill="#dfe5f0" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="284" y="248" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="372" y="248" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="460" y="248" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="108" y="312" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="196" y="312" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="284" y="312" width="88" height="64" rx="0" fill="#dfe5f0" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="372" y="312" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="460" y="312" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="108" y="376" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="196" y="376" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="284" y="376" width="88" height="64" rx="0" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="372" y="376" width="88" height="64" rx="0" fill="#dfe5f0" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="460" y="376" width="88" height="64" rx="0" fill="#dfe5f0" stroke="#bfc0c0" stroke-width="1"/>
+<line x1="166" y1="162" x2="225" y2="205" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-lcs-same)"/>
+<circle cx="212.0" cy="173.0" r="10" fill="#2d3142"/>
+<text x="212.0" y="177.0" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<line x1="240" y1="229" x2="240" y2="266" stroke="#bf4520" stroke-width="2" marker-end="url(#minigit-lcs-del)"/>
+<circle cx="258.0" cy="248.0" r="10" fill="#bf4520"/>
+<text x="258.0" y="252.0" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<line x1="254" y1="290" x2="313" y2="333" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-lcs-same)"/>
+<circle cx="300.0" cy="301.0" r="10" fill="#2d3142"/>
+<text x="300.0" y="305.0" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">3</text>
+<line x1="342" y1="354" x2="401" y2="397" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-lcs-same)"/>
+<circle cx="388.0" cy="365.0" r="10" fill="#2d3142"/>
+<text x="388.0" y="369.0" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">4</text>
+<line x1="430" y1="408" x2="490" y2="408" stroke="#2e5aa8" stroke-width="2" marker-end="url(#minigit-lcs-add)"/>
+<circle cx="460.0" cy="392.0" r="10" fill="#2e5aa8"/>
+<text x="460.0" y="396.0" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">5</text>
+<text x="152.0" y="158.0" fill="#2d3142" font-size="17" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">3</text>
+<text x="240.0" y="158.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<text x="328.0" y="158.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<text x="416.0" y="158.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="504.0" y="158.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="152.0" y="222.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<text x="240.0" y="222.0" fill="#2d3142" font-size="17" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<text x="328.0" y="222.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<text x="416.0" y="222.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="504.0" y="222.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="152.0" y="286.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<text x="240.0" y="286.0" fill="#2d3142" font-size="17" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<text x="328.0" y="286.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<text x="416.0" y="286.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="504.0" y="286.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="152.0" y="350.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<text x="240.0" y="350.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<text x="328.0" y="350.0" fill="#2d3142" font-size="17" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<text x="416.0" y="350.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="504.0" y="350.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="152.0" y="414.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="240.0" y="414.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="328.0" y="414.0" fill="#4f5d75" font-size="17" font-weight="400" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="416.0" y="414.0" fill="#2d3142" font-size="17" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="504.0" y="414.0" fill="#2d3142" font-size="17" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">0</text>
+<text x="48" y="470" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">숫자 = 그 칸부터 끝까지 남길 수 있는 같은 글자 수</text>
+<rect x="612" y="84" width="300" height="56" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<circle cx="640" cy="112" r="10" fill="#2d3142"/>
+<text x="640" y="116" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">1</text>
+<text x="704" y="118" fill="#2d3142" font-size="18" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">A</text>
+<text x="892" y="117" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">같음 ↘</text>
+<rect x="612" y="156" width="300" height="56" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<circle cx="640" cy="184" r="10" fill="#bf4520"/>
+<text x="640" y="188" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">2</text>
+<text x="676" y="190" fill="#bf4520" font-size="18" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">-</text>
+<text x="704" y="190" fill="#bf4520" font-size="18" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">B</text>
+<text x="892" y="189" fill="#bf4520" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">삭제 ↓</text>
+<rect x="612" y="228" width="300" height="56" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<circle cx="640" cy="256" r="10" fill="#2d3142"/>
+<text x="640" y="260" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">3</text>
+<text x="704" y="262" fill="#2d3142" font-size="18" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">C</text>
+<text x="892" y="261" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">같음 ↘</text>
+<rect x="612" y="300" width="300" height="56" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<circle cx="640" cy="328" r="10" fill="#2d3142"/>
+<text x="640" y="332" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">4</text>
+<text x="704" y="334" fill="#2d3142" font-size="18" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">D</text>
+<text x="892" y="333" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">같음 ↘</text>
+<rect x="612" y="372" width="300" height="56" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<circle cx="640" cy="400" r="10" fill="#2e5aa8"/>
+<text x="640" y="404" fill="#ffffff" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">5</text>
+<text x="676" y="406" fill="#2e5aa8" font-size="18" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">+</text>
+<text x="704" y="406" fill="#2e5aa8" font-size="18" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">E</text>
+<text x="892" y="405" fill="#2e5aa8" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">추가 →</text>
+<text x="612" y="470" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">- 는 a에만, + 는 b에만 있음</text>
+</svg>

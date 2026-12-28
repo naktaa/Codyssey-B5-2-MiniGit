@@ -350,6 +350,18 @@ c1 ─┬─ c2 (feature) ─┐
 - 두 줄이 같으면 `dp[i+1][j+1] + 1`
 - 다르면 `dp[i+1][j]`와 `dp[i][j+1]` 중 큰 값
 
+a가 `A B C D`, b가 `A C D E`일 때(글자 하나가 파일의 한 줄):
+
+**표 채우기**
+
+![LCS 알고리즘](/docs/images/minigit-lcs-fill.svg)
+
+**완성된 표를 따라가며 DIFF 만들기**
+
+![LCS로 DIFF를 만드는 과정](/docs/images/minigit-lcs.svg)
+
+실제 출력 예시:
+
 ```text
   init main
 - commit login
