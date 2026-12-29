@@ -223,6 +223,12 @@ merge 뒤 그래프([4-9](#4-9-merge))에서 `ancestors c4`. c4의 부모는 c3�
 | 5 | 거리가 1 작은 이웃 중 최소 hash로 이동 | [L112-128](/python/graph.py#L112) |
 | 6 | 경로 출력. 빈 목록이면 `No path` | [L128-131](/python/main.py#L128) |
 
+**무방향 간선이 필요한 이유:** `path c2 c3` 예시
+
+![PATH에 무방향 간선이 필요한 이유](/docs/images/minigit-path-undirected.svg)
+
+저장된 간선은 자식 → 부모뿐이라, 다른 브랜치로 내려가려면 부모 → 자식 방향도 필요 ([L89-93](/python/graph.py#L89)).
+
 `path r0 m0` 예시:
 
 ```text
@@ -265,6 +271,10 @@ c3 "Add payment feature"   add:[c2,c3]   payment:[c3] feature:[c2,c3]
 search "add feature"  → add와 feature에 모두 있는 c2, c3
 search log            → "log" 키가 없어 No commits found
 ```
+
+**`search "feature payment"`의 검색 과정**
+
+![역색인 검색 과정](/docs/images/minigit-inverted-index.svg)
 
 - **여러 단어(AND):** 첫 단어의 목록을 후보로 두고 나머지 단어는 `set`으로 포함 여부 확인 ([L36-45](/python/index.py#L36))
 - **결과 순서:** 목록이 생성 순서로 쌓여 별도 정렬 불필요

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="minigit-index-title minigit-index-desc">
+<title id="minigit-index-title">역색인 검색 과정</title>
+<desc id="minigit-index-desc">커밋 메시지를 단어로 나눠 단어별 커밋 목록을 만들고, feature와 payment 목록의 교집합으로 c3을 찾는 과정</desc>
+<defs><marker id="minigit-index-ink" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#2d3142"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="28" y="28" width="288" height="360" rx="8" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<text x="48" y="60" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">1. COMMIT: 메시지를 단어로 나누기</text>
+<rect x="336" y="28" width="288" height="360" rx="8" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<text x="356" y="60" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">2. 역색인: 단어 → 커밋 목록</text>
+<rect x="644" y="28" width="288" height="360" rx="8" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="1"/>
+<text x="664" y="60" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">3. SEARCH: 꺼내서 교집합</text>
+<rect x="48" y="88" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="68" y="109" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<text x="100" y="102" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">Initial commit</text>
+<text x="100" y="124" fill="#4f5d75" font-size="13" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">→ initial, commit</text>
+<rect x="48" y="172" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="68" y="193" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<text x="100" y="186" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">Add login feature</text>
+<text x="100" y="208" fill="#4f5d75" font-size="13" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">→ add, login, feature</text>
+<rect x="48" y="256" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="68" y="277" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<text x="100" y="270" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">Add payment feature</text>
+<text x="100" y="292" fill="#4f5d75" font-size="13" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">→ add, payment, feature</text>
+<text x="48" y="362" fill="#4f5d75" font-size="13" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">소문자로 바꿔 대소문자 무시</text>
+<rect x="356" y="80" width="96" height="32" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<text x="404" y="101" fill="#2d3142" font-size="14" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">initial</text>
+<line x1="460" y1="96" x2="488" y2="96" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-index-ink)"/>
+<rect x="496" y="80" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="516" y="101" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<rect x="356" y="122" width="96" height="32" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<text x="404" y="143" fill="#2d3142" font-size="14" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">commit</text>
+<line x1="460" y1="138" x2="488" y2="138" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-index-ink)"/>
+<rect x="496" y="122" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="516" y="143" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c1</text>
+<rect x="356" y="164" width="96" height="32" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<text x="404" y="185" fill="#2d3142" font-size="14" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">add</text>
+<line x1="460" y1="180" x2="488" y2="180" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-index-ink)"/>
+<rect x="496" y="164" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="516" y="185" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<rect x="544" y="164" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="564" y="185" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<rect x="356" y="206" width="96" height="32" rx="6" fill="#ffffff" stroke="#bfc0c0" stroke-width="1"/>
+<text x="404" y="227" fill="#2d3142" font-size="14" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">login</text>
+<line x1="460" y1="222" x2="488" y2="222" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-index-ink)"/>
+<rect x="496" y="206" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="516" y="227" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<rect x="356" y="248" width="96" height="32" rx="6" fill="#dfe5f0" stroke="#2d3142" stroke-width="1"/>
+<text x="404" y="269" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">feature</text>
+<line x1="460" y1="264" x2="488" y2="264" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-index-ink)"/>
+<rect x="496" y="248" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="516" y="269" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<rect x="544" y="248" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="564" y="269" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<rect x="356" y="290" width="96" height="32" rx="6" fill="#dfe5f0" stroke="#2d3142" stroke-width="1"/>
+<text x="404" y="311" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">payment</text>
+<line x1="460" y1="306" x2="488" y2="306" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-index-ink)"/>
+<rect x="496" y="290" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="516" y="311" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<text x="356" y="362" fill="#4f5d75" font-size="13" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">목록은 커밋 생성 순서로 쌓임</text>
+<text x="664" y="98" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">search "feature payment"</text>
+<rect x="664" y="116" width="80" height="32" rx="6" fill="#dfe5f0" stroke="#2d3142" stroke-width="1"/>
+<text x="704" y="137" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">feature</text>
+<line x1="750" y1="132" x2="774" y2="132" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-index-ink)"/>
+<rect x="780" y="116" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="800" y="137" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<rect x="826" y="116" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="846" y="137" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<text x="912" y="137" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">후보</text>
+<rect x="664" y="158" width="80" height="32" rx="6" fill="#dfe5f0" stroke="#2d3142" stroke-width="1"/>
+<text x="704" y="179" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">payment</text>
+<line x1="750" y1="174" x2="774" y2="174" stroke="#2d3142" stroke-width="2" marker-end="url(#minigit-index-ink)"/>
+<rect x="780" y="158" width="40" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="800" y="179" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<text x="912" y="179" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">set으로 확인</text>
+<text x="664" y="226" fill="#4f5d75" font-size="13" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">후보를 하나씩 확인</text>
+<rect x="664" y="240" width="40" height="32" rx="6" fill="#ffffff" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="684" y="261" fill="#bf4520" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c2</text>
+<text x="716" y="261" fill="#bf4520" font-size="14" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">payment에 없음 → 제외</text>
+<rect x="664" y="284" width="40" height="32" rx="6" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/>
+<text x="684" y="305" fill="#2e5aa8" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">c3</text>
+<text x="716" y="305" fill="#2e5aa8" font-size="14" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">payment에도 있음 → 결과</text>
+<text x="664" y="362" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">결과 = c3</text>
+<text x="28" y="420" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">모든 커밋의 메시지를 읽지 않고, 단어로 목록을 바로 꺼내므로 빠름</text>
+</svg>
